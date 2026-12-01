@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scrum 入門</title>
+  <script src="assets/site.js"></script><link rel="stylesheet" href="assets/style.css">
+  <style>
+  /* 本頁專用：筆記本速查表（⑦）＋手繪圖（⑧）。全部限定在 body.nt-page，不影響其他課程。 */
+  .nt-page{--n-desk:#E7E1D5;--n-paper:#FFFDF7;--n-rule:#DDE7F1;--n-margin:#EFA3A3;--n-ink:#2B2B33;--n-muted:#6B6B78;--n-teal:#17807C;--n-red:#D2423F;--n-hl:rgba(255,112,166,.32);
+    --n-sticky:#FFE679;--n-sticky-ink:#3A3320;--n-on:#fff;--n-shadow:rgba(60,48,30,.22);
+    --n-blue:#3F7FD0;--n-blue-bg:#EAF2FC;--n-green:#2F9459;--n-green-bg:#E8F6EC;--n-orange:#DB7A1F;--n-orange-bg:#FFF1E2;--n-purple:#7454C2;--n-purple-bg:#F2EDFC;
+    --n-code-line:#8FB4E3;--n-code-bg:#F5F9FF;--n-tline:#C9D3DE;
+    --n-sk-bg:#FFFFFF;--n-sk-ink:#1F2328;--n-sk-mut:#646B75;--n-sk-box:#FFFFFF;--n-sk-off:#F1F2F4;--n-sk-zone:#7D848E;--n-sk-q:#EAF1FC;
+    --n-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Cpath d='M0 6 Q7.5 0 15 6 T30 6' fill='none' stroke='%2317807C' stroke-width='2.6'/%3E%3C/svg%3E");
+    --n-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='58'%3E%3Crect x='6' y='20' width='62' height='18' rx='9' fill='none' stroke='%238D9099' stroke-width='4'/%3E%3Ccircle cx='57' cy='29' r='4' fill='%234C4741'/%3E%3C/svg%3E");
+    --n-sheet:linear-gradient(90deg,transparent 112px,var(--n-margin) 112px 114px,transparent 114px),repeating-linear-gradient(180deg,transparent 0 43px,var(--n-rule) 43px 44px),var(--n-paper);
+    background:var(--n-desk);color:var(--n-ink)}
+  [data-theme="dark"] .nt-page{--n-desk:#0E1013;--n-paper:var(--nb-sf);--n-rule:rgba(255,255,255,.07);--n-margin:rgba(239,140,140,.38);--n-ink:var(--nb-ink);--n-muted:var(--nb-mut);--n-teal:#5CC4BE;--n-red:#FF8682;--n-hl:rgba(255,112,166,.28);
+    --n-sticky:#5A5228;--n-sticky-ink:#F4EDC6;--n-on:#15171B;--n-shadow:rgba(0,0,0,.5);
+    --n-blue:#86B4EE;--n-blue-bg:#1B2533;--n-green:#74CC95;--n-green-bg:#16271E;--n-orange:#F0A55E;--n-orange-bg:#2D2216;--n-purple:#B09AF2;--n-purple-bg:#231F35;
+    --n-code-line:#4E6E99;--n-code-bg:#18202B;--n-tline:#3A414B;
+    --n-sk-bg:#1A1D22;--n-sk-ink:#E4E7EB;--n-sk-mut:#A3ABB5;--n-sk-box:#22262D;--n-sk-off:#2E333B;--n-sk-zone:#8A929C;--n-sk-q:#1D2A40;
+    --n-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Cpath d='M0 6 Q7.5 0 15 6 T30 6' fill='none' stroke='%235CC4BE' stroke-width='2.6'/%3E%3C/svg%3E");
+    --n-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='58'%3E%3Crect x='6' y='20' width='62' height='18' rx='9' fill='none' stroke='%236B707A' stroke-width='4'/%3E%3Ccircle cx='57' cy='29' r='4' fill='%23000'/%3E%3C/svg%3E")}
+  .nt-page .hand{font-family:"Ink Free","Segoe Print","Microsoft JhengHei",cursive}
+  .nt-page .kai{font-family:"DFKai-SB","標楷體","BiauKai","Kaiti TC",serif;font-weight:700}
+  .nt-page>header,.nt-page .lx-meta,.nt-page main{position:relative;box-sizing:border-box;max-width:1088px;margin-left:auto;margin-right:auto;background:var(--n-sheet)}
+  .nt-page>header::before,.nt-page .lx-meta::before,.nt-page main::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:80px;background:var(--n-ring) 0 0/80px 58px;background-repeat:no-repeat round;pointer-events:none}
+  .nt-page>header{margin-top:112px;padding:46px 300px 26px 150px;color:var(--n-ink);border-radius:16px 16px 0 0;border-bottom:0}
+  .nt-page>header p,.nt-page>header div{color:inherit;font-size:1.05rem;max-width:none}
+  .nt-page>header .kick{margin:0 0 4px;color:var(--n-muted);font-size:.95rem}
+  .nt-page>header h1{display:inline-block;margin:0 0 10px;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--n-teal);letter-spacing:.06em;line-height:1.3;padding-bottom:12px;background:var(--n-wave) left bottom/30px 10px repeat-x}
+  .nt-page>header .sub{margin:4px 0 16px;color:var(--n-muted)}
+  .nt-page .lx-meta{margin-top:0;padding:4px 52px 20px 150px}
+  .nt-page main{padding:18px 52px 56px 150px;border-radius:0 0 16px 16px;box-shadow:0 26px 30px -20px var(--n-shadow);margin-bottom:28px}
+  .nt-page .sticky{position:absolute;right:40px;top:40px;width:210px;box-sizing:border-box;padding:24px 18px 16px;background:var(--n-sticky);color:var(--n-sticky-ink);text-align:center;transform:rotate(2.5deg);box-shadow:0 10px 18px var(--n-shadow)}
+  .nt-page .sticky::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+  .nt-page .sticky b{display:block;font-size:1.05rem}
+  .nt-page .sticky .big{display:block;font-size:4.4rem;line-height:1.05;color:var(--n-red);font-weight:900}
+  .nt-page .sticky .big small{font-size:1.4rem;margin-left:4px;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .nt-page .sticky span:last-child{display:block;font-size:.95rem}
+  .nt-page .sum{position:relative;border:2.5px dashed var(--n-purple);border-radius:16px;background:color-mix(in srgb,var(--n-purple-bg) 70%,transparent);padding:12px 18px;margin:12px 0 18px;line-height:1.8}
+  .nt-page .sum .tag{display:inline-block;background:var(--n-purple);color:var(--n-on);font-weight:700;font-size:.9rem;border-radius:8px;padding:1px 10px;margin-right:10px;vertical-align:1px}
+  .nt-page .mk{background:linear-gradient(transparent 58%,var(--n-hl) 58%);padding:0 2px}
+  .nt-page .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0 4px}
+  .nt-page a.dl{display:inline-flex;align-items:center;gap:10px;background:var(--n-teal);color:var(--n-on);font-weight:700;font-size:1.08rem;text-decoration:none;padding:12px 24px;border-radius:14px 18px 12px 20px;box-shadow:3px 4px 0 var(--n-ink)}
+  .nt-page a.dl:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--n-ink)}
+  .nt-page a.dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .nt-page .dlrow small{color:var(--n-muted);font-size:.92rem}
+  /* 左側目錄選單 */
+  .nt-page .seg,.nt-page .ex,.nt-page>header{scroll-margin-top:72px}
+  .nt-page .side-toc{position:fixed;left:16px;top:var(--st-top,112px);z-index:60;width:240px;max-height:calc(100vh - var(--st-top,112px) - 16px);overflow:auto;box-sizing:border-box;padding:12px 10px 12px;background:var(--n-paper);color:var(--n-ink);border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px/16px 12px 18px 14px;box-shadow:4px 5px 0 var(--n-shadow);font-size:.93rem;line-height:1.35;scrollbar-width:thin}
+  .nt-page .st-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 8px;padding-bottom:6px;font-size:1.25rem;color:var(--n-teal);border-bottom:2px dashed var(--n-tline)}
+  .nt-page .st-h small{font:700 .85rem "Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--n-red)}
+  .nt-page .side-toc ol{list-style:none;margin:0;padding:0}
+  .nt-page .side-toc li{margin:0 0 2px}
+  .nt-page .side-toc li.st-gap{margin-top:8px;padding-top:8px;border-top:2px dashed var(--n-tline)}
+  .nt-page .side-toc a{display:flex;align-items:baseline;gap:8px;padding:6px 8px;border-radius:10px;color:var(--n-ink);text-decoration:none}
+  .nt-page .side-toc a b{flex:none;width:1.3em;text-align:center;color:var(--n-teal);font-size:1.15rem;font-weight:900}
+  .nt-page .side-toc a span{flex:1}
+  .nt-page .side-toc a em{flex:none;font-style:normal;font-size:.8rem;font-weight:700;color:var(--n-red)}
+  .nt-page .side-toc a.sub{padding:4px 8px 4px 37px;font-size:.84rem;color:var(--n-muted)}
+  .nt-page .side-toc a:hover{background:color-mix(in srgb,var(--n-teal) 10%,transparent);color:var(--n-teal)}
+  .nt-page .side-toc a.on{background:var(--n-teal);color:var(--n-on);font-weight:700}
+  .nt-page .side-toc a.on b,.nt-page .side-toc a.on em{color:var(--n-on)}
+  .nt-page .side-toc a.sub.on{background:color-mix(in srgb,var(--n-teal) 16%,transparent);color:var(--n-teal);box-shadow:inset 3px 0 0 var(--n-teal)}
+  .nt-page .side-toc a:focus-visible,.nt-page .st-btn:focus-visible{outline:3px solid var(--n-orange);outline-offset:2px}
+  .nt-page .st-btn{display:none;position:fixed;left:12px;bottom:16px;z-index:61;align-items:center;gap:6px;padding:10px 16px;border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px;background:var(--n-teal);color:var(--n-on);font:700 1rem "Noto Sans TC","Microsoft JhengHei",sans-serif;box-shadow:3px 4px 0 var(--n-shadow);cursor:pointer}
+  .nt-page .st-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+  @media(min-width:1240px){
+    .nt-page>header,.nt-page .lx-meta,.nt-page main{margin-left:max(292px,calc((100vw - 1088px)/2));margin-right:auto;max-width:min(1088px,calc(100vw - 316px))}
+  }
+  @media(max-width:1239px){
+    .nt-page .st-btn{display:inline-flex}
+    .nt-page .side-toc{top:auto;bottom:72px;left:12px;width:min(280px,calc(100vw - 24px));max-height:calc(100vh - 150px);transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .2s ease,visibility 0s .2s}
+    .nt-page .side-toc.open{transform:none;visibility:visible;transition:transform .2s ease}
+  }
+  @media(prefers-reduced-motion:reduce){.nt-page .side-toc{transition:none!important}}
+  @media print{.nt-page .side-toc,.nt-page .st-btn{display:none!important}}
+  /* 段落 */
+  .nt-page .seg{margin:0 0 20px;padding:24px 0 8px;border-top:2px dashed var(--n-tline)}
+  .nt-page .seg>h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px;font-size:1.75rem;color:var(--n-teal);font-weight:700;line-height:1.35}
+  .nt-page .seg>h2 .tt{padding-bottom:10px;background:var(--n-wave) left bottom/30px 10px repeat-x}
+  .nt-page .seg>h2 .sn{font-size:2.2rem;color:var(--n-red);font-weight:900;line-height:1}
+  .nt-page .seg>h2 .tm{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:.95rem;font-weight:700;color:var(--n-red);border:2px solid var(--n-red);border-radius:999px;padding:0 12px;white-space:nowrap}
+  .nt-page .ph{display:flex;align-items:center;gap:10px;margin:22px 0 8px;font-size:1.15rem;color:var(--n-ink);font-weight:700}
+  .nt-page .ph i{font-style:normal;display:inline-grid;place-items:center;min-width:2.6em;height:1.8em;border:2px solid var(--n-teal);color:var(--n-teal);border-radius:999px;font-size:.9rem}
+  .nt-page p,.nt-page li{line-height:1.8}
+  /* 色卡：藍＝事實／介面，綠＝做對時你會看到，橘＝卡住怎麼辦，紫＝規則／提醒 */
+  .nt-page .nc{--c:var(--n-blue);--bg:var(--n-blue-bg);position:relative;border:2.5px solid var(--c);background:var(--bg);border-radius:16px;padding:24px 20px 12px;margin:30px 0 18px}
+  .nt-page .nc.green{--c:var(--n-green);--bg:var(--n-green-bg)}.nt-page .nc.orange{--c:var(--n-orange);--bg:var(--n-orange-bg)}.nt-page .nc.purple{--c:var(--n-purple);--bg:var(--n-purple-bg)}
+  .nt-page .nc>h3:first-child,.nt-page .nc>h4:first-child{position:absolute;top:-17px;left:16px;margin:0;background:var(--c);color:var(--n-on);font-size:1rem;font-weight:700;padding:3px 14px;border-radius:10px;line-height:1.6}
+  .nt-page .nc>p:first-of-type{margin-top:0}.nt-page .nc>:last-child{margin-bottom:4px}
+  .nt-page .nc ul:not(.checks){padding-left:1.3em;margin:4px 0}
+  /* 步驟、檢核 */
+  .nt-page ol.steps{list-style:none;padding:0;margin:10px 0 16px;counter-reset:st}
+  .nt-page ol.steps>li{position:relative;counter-increment:st;padding:3px 0 14px 50px}
+  .nt-page ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--n-teal);color:var(--n-on);display:grid;place-items:center;font:900 1.2rem "Ink Free","Microsoft JhengHei",sans-serif}
+  .nt-page ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:2px;border-left:2px dashed var(--n-tline)}
+  .nt-page .see{display:block;margin-top:4px;padding:4px 12px;border-radius:8px;background:var(--n-green-bg);color:var(--n-ink);font-size:.95rem}
+  .nt-page .see b{color:var(--n-green);margin-right:6px}
+  .nt-page ul.checks{list-style:none;padding:0;margin:6px 0 10px}
+  .nt-page ul.checks>li{position:relative;padding:3px 0 3px 32px}
+  .nt-page ul.checks>li::before{content:"";position:absolute;left:2px;top:.5em;width:15px;height:15px;border:2px solid var(--n-green);border-radius:4px}
+  .nt-page ul.checks.ok>li::before{content:"✓";border:0;top:.1em;color:var(--n-green);font-weight:900;font-size:1.15rem}
+  .nt-page ul.checks.warn>li::before{content:"!";border:0;top:.35em;width:20px;height:20px;border-radius:50%;background:var(--n-orange);color:var(--n-on);display:grid;place-items:center;font-weight:900;font-size:.8rem}
+  .nt-page .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+  .nt-page .two h4{margin:4px 0 0;font-size:1rem}
+  /* 流程 */
+  .nt-page .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0 14px;padding:0}
+  .nt-page .flow .st{--fc:var(--n-purple);flex:1 1 130px;border:2px solid var(--fc);background:var(--n-paper);border-radius:12px;padding:8px 12px;text-align:center;line-height:1.5}
+  .nt-page .flow .st:nth-of-type(2){--fc:var(--n-blue)}.nt-page .flow .st:nth-of-type(3){--fc:var(--n-green)}.nt-page .flow .st:nth-of-type(4){--fc:var(--n-orange)}
+  .nt-page .flow .st b{display:block;color:var(--fc);font-size:1.05rem}
+  .nt-page .flow .st small{color:var(--n-muted);font-size:.9rem}
+  .nt-page .flow .ar{align-self:center;color:var(--n-muted);font-weight:700}
+  /* 提示詞：⑦ 虛線程式框 */
+  .nt-page .prompt{border:2px dashed var(--n-code-line);background:var(--n-code-bg);border-radius:12px;margin:10px 0 16px}
+  .nt-page .prompt-h{background:transparent;border-bottom:1.5px dashed var(--n-code-line);padding:6px 14px}
+  .nt-page .prompt-h b{color:var(--n-blue)}.nt-page .prompt-h small{color:var(--n-muted)}
+  .nt-page .prompt-h button{background:var(--n-blue);color:var(--n-on)}
+  .nt-page .prompt pre{background:transparent;color:var(--n-ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:1rem;line-height:1.75;padding:10px 16px;margin:0}
+  /* 練習框 */
+  .nt-page .ex{position:relative;margin:40px 0 22px;padding:30px 22px 14px;background:var(--n-paper)}
+  .nt-page .ex::before{content:"";position:absolute;inset:0;border:2.6px solid var(--n-ink);border-radius:16px 22px 14px 24px/22px 14px 24px 16px;pointer-events:none}
+  .nt-page .ex>h3:first-child{position:absolute;top:-24px;left:18px;margin:0;background:var(--n-paper);padding:0 12px;display:flex;align-items:baseline;gap:10px;font-size:1.15rem;color:var(--n-ink)}
+  .nt-page .ex>h3 .no{color:var(--n-red);font-size:1.05rem}.nt-page .ex>h3 .no b{font-size:2rem;margin-left:4px}
+  .nt-page .ex .nc{margin-top:28px}
+  /* 參考答案 */
+  .nt-page details.ref{border:2px dashed var(--n-teal);border-radius:12px;background:transparent;margin:10px 0 8px}
+  .nt-page details.ref>summary{color:var(--n-teal)}
+  .nt-page details.ref[open]>summary{border-bottom:2px dashed var(--n-teal)}
+  .nt-page .ref .ref-b p,.nt-page .ref .ref-b li{margin:2px 0}
+  /* 表格 */
+  .nt-page .tbl{width:100%;border-collapse:collapse;background:var(--n-paper);font-size:.98rem}
+  .nt-page .tbl th,.nt-page .tbl td{border:1.5px solid var(--n-tline);padding:7px 12px;text-align:left;vertical-align:top;line-height:1.65}
+  .nt-page .tbl th{background:var(--n-blue-bg);color:var(--n-ink);white-space:nowrap}
+  .nt-page .tbl.help th{background:var(--n-orange-bg)}
+  .nt-page .x .tbl.help,.nt-page .x .tbl.wide{min-width:640px}
+  .nt-page .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:0}
+  .nt-page .dot.g{background:#2F9459}.nt-page .dot.y{background:#E2B007}.nt-page .dot.r{background:#D2423F}
+  .nt-page .note{color:var(--n-muted);font-size:.92rem}
+  .nt-page .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px}
+  .nt-page .duo>div{border:2px solid var(--n-tline);border-radius:14px;padding:12px 16px;background:var(--n-paper)}
+  .nt-page .duo>div.good{border-color:var(--n-teal)}
+  .nt-page .duo h4{margin:0 0 6px;font-size:1rem}.nt-page .duo .good h4{color:var(--n-teal)}
+  .nt-page .duo p{margin:4px 0}
+  .nt-page .cite{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--n-blue);color:var(--n-on);font-size:.75rem;font-weight:700;vertical-align:.15em;margin-left:2px}
+  .nt-page .case{background:var(--n-paper)}
+  .nt-page .mock{margin-top:12px}
+  .nt-page .mock figcaption b{color:var(--n-red)}
+  /* ⑧ 手繪圖 */
+  .nt-page .sk{margin:14px 0 18px;padding:12px 12px 6px;background:var(--n-sk-bg);border-radius:14px;border:1.5px solid var(--n-tline)}
+  .nt-page .sk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .nt-page .sk-canvas{position:relative;min-width:720px}
+  .nt-page .sk-canvas>svg{display:block;width:100%;height:auto}
+  .nt-page .sk-canvas>svg.wires{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
+  .nt-page svg.wires path{fill:none;stroke-linecap:round;filter:url(#nt-rough-l)}
+  .nt-page .sk text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;fill:var(--n-sk-ink)}
+  .nt-page .sk .tb{font-size:23px;font-weight:700}.nt-page .sk .ts{font-size:17px;fill:var(--n-sk-mut)}.nt-page .sk .tm{font-size:18px;paint-order:stroke;stroke:var(--n-sk-bg);stroke-width:6px;stroke-linejoin:round}
+  .nt-page .sk .th{font-family:"Ink Free","Microsoft JhengHei",sans-serif;font-weight:700}
+  .nt-page .sk .fr{fill:var(--n-sk-box);stroke:var(--n-sk-ink);stroke-width:2.6;filter:url(#nt-rough)}
+  .nt-page .sk .fr.off{fill:var(--n-sk-off);stroke:#8C939C}
+  .nt-page .sk .zn{fill:none;stroke:var(--n-sk-zone);stroke-width:2.4;stroke-dasharray:9 7;filter:url(#nt-rough)}
+  .nt-page .sk .lb{fill:var(--n-sk-bg)}
+  .nt-page .sk .ln{fill:none;stroke:var(--n-sk-ink);stroke-width:2.2}
+  .nt-page .sk .ic{fill:none;stroke:var(--n-sk-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nt-page .sk .q{fill:var(--n-sk-q);stroke:#2F6FDB;stroke-width:1.5}
+  .nt-page .sk .soft{fill:var(--n-sk-off);stroke:none}
+  .nt-page .sk .dash{fill:none;stroke:var(--n-sk-mut);stroke-width:1.8;stroke-dasharray:6 5}
+  .nt-page .sk .red{fill:#D63B3B}.nt-page .sk .blue{fill:#2F6FDB}.nt-page .sk .green{fill:#2E9A55}.nt-page .sk .orange{fill:#DD7716}.nt-page .sk .mut{fill:var(--n-sk-mut)}.nt-page .sk .w{fill:#fff}
+  [data-theme="dark"] .nt-page .sk .red{fill:#FF7B78}[data-theme="dark"] .nt-page .sk .blue{fill:#7FAEF2}[data-theme="dark"] .nt-page .sk .green{fill:#6CCB8F}[data-theme="dark"] .nt-page .sk .orange{fill:#F2A65E}
+  .nt-page .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 10px;padding:8px 14px;border:2px solid var(--n-tline);border-radius:12px;font-size:.92rem;color:var(--n-sk-ink)}
+  .nt-page .legend b{font-family:"Ink Free","Microsoft JhengHei",sans-serif;margin-right:4px}
+  .nt-page .legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .nt-page .legend svg{width:44px;height:16px;flex:none;overflow:visible}
+  .nt-page .sk figcaption{font-size:.95rem;color:var(--n-sk-ink);padding:6px 4px 4px}
+.nt-page .sk figcaption .note{display:inline-block;margin-top:10px}
+  .nt-page .sk .hint{display:none;font-size:.85rem;color:var(--n-sk-mut);margin:0 0 6px}
+  .nt-page .nums{list-style:none;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+  .nt-page .nums li{position:relative;padding-left:34px}
+  .nt-page .nums li i{position:absolute;left:0;top:.25em;width:24px;height:24px;border-radius:50%;color:#fff;font:900 .9rem "Ink Free","Microsoft JhengHei",sans-serif;font-style:normal;display:grid;place-items:center}
+  .nt-page .nums li.full{grid-column:1/-1}
+  .nt-page .nums i.b{background:#2F6FDB}.nt-page .nums i.g{background:#2E9A55}.nt-page .nums i.o{background:#DD7716}.nt-page .nums i.r{background:#D63B3B}.nt-page .nums i.k{background:var(--n-sk-ink);color:var(--n-sk-bg)}
+  .nt-page .recap{border:0;background:transparent}
+  .nt-page .recap h2::before{display:none}
+  @media(max-width:860px){.nt-page>header{padding-right:52px}.nt-page .sticky{position:static;transform:none;width:auto;margin:16px 0 4px;display:flex;align-items:center;justify-content:center;gap:4px 16px;flex-wrap:wrap;padding:12px 16px}.nt-page .sticky::before{display:none}.nt-page .sticky .big{font-size:2.6rem}}
+  @media(max-width:760px){
+    .nt-page{--n-sheet:linear-gradient(90deg,transparent 10px,var(--n-margin) 10px 12px,transparent 12px),repeating-linear-gradient(180deg,transparent 0 43px,var(--n-rule) 43px 44px),var(--n-paper)}
+    .nt-page>header::before,.nt-page .lx-meta::before,.nt-page main::before{display:none}
+    .nt-page>header,.nt-page .lx-meta,.nt-page main{margin-left:8px;margin-right:8px}
+    .nt-page>header{margin-top:80px;padding:28px 16px 18px 26px}
+    .nt-page .lx-meta{padding:2px 12px 14px 22px}
+    .nt-page main{padding:14px 14px 40px 24px}
+    .nt-page .two,.nt-page .duo,.nt-page .nums{grid-template-columns:1fr}
+    .nt-page .seg>h2{font-size:1.45rem}
+    .nt-page .ex{padding:30px 14px 12px}.nt-page .nc{padding:24px 14px 10px}
+    .nt-page ol.steps>li{padding-left:44px}
+    .nt-page .sk .hint{display:block}
+  }
+  .nt-page figure.ill{margin:18px 0 22px}
+  .nt-page figure.ill img,.nt-page figure.ill video{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--n-tline);background:var(--n-paper)}
+  .nt-page figure.ill figcaption{margin-top:6px;color:var(--n-muted);font-size:.92rem;text-align:center}
+  .nt-page figure.ill.shot img{border-color:var(--n-code-line)}
+  </style>
+</head>
+<body class="nt-page">
+  <button type="button" class="st-btn" aria-controls="side-toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目錄</button>
+  <nav class="side-toc" id="side-toc" aria-label="本課目錄">
+    <p class="st-h kai">目錄<small>45 分</small></p>
+    <ol>
+      <li><a href="#top"><b class="hand">↑</b><span>開頭</span></a></li>
+      <li><a href="#s1"><b class="hand">1</b><span>一週一個衝刺</span><em>6 分</em></a></li>
+      <li><a href="#s2"><b class="hand">2</b><span>三個角色</span><em>8 分</em></a><a class="sub" href="#ex1">練習 1　對號入座</a></li>
+      <li><a href="#s3"><b class="hand">3</b><span>三份清單</span><em>8 分</em></a><a class="sub" href="#ex2">練習 2　排優先順序</a></li>
+      <li><a href="#s4"><b class="hand">4</b><span>四個會議</span><em>8 分</em></a><a class="sub" href="#ex3">練習 3　寫一次回顧</a></li>
+      <li><a href="#s5"><b class="hand">5</b><span>看板與燃盡圖</span><em>7 分</em></a><a class="sub" href="#ex4">練習 4　讀燃盡圖</a></li>
+      <li><a href="#s6"><b class="hand">6</b><span>業務怎麼用</span><em>8 分</em></a><a class="sub" href="#ex5">小測驗</a></li>
+      <li class="st-gap"><a href="#recap"><b class="hand">✓</b><span>重點回顧</span></a></li>
+    </ol>
+  </nav>
+  <header id="top">
+    <p class="kick">第 3 級 · 進階 · 補充教材</p>
+    <h1 class="kai">Scrum 入門</h1>
+    <p class="sub">6 段，用業務的日常看懂 Scrum：一週一個衝刺、三個角色、四個會議。</p>
+    <p class="sum"><span class="tag">一句話</span>把大工作切成一週一週來做，<span class="mk">每週交出看得到的成果，再一起檢討改進</span>。</p>
+    <aside class="sticky" aria-label="本課長度"><b class="hand">本課長度</b><span class="big hand">45<small>分</small></span><span>6 段 · 5 個練習</span></aside>
+  </header>
+  <main>
+    <section class="seg" id="s1">
+      <h2 class="kai"><span class="sn hand">1</span><span class="tt">一週一個衝刺</span><small class="tm">第 1 段 · 6 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>Scrum 是一種團隊做事的方法：<span class="mk">短短一段時間，做完一小塊，馬上檢查</span>。</p>
+
+      <div class="nc blue">
+        <h3>先認識 2 個詞</h3>
+        <ul>
+          <li><b>Scrum</b>（唸「斯刻蘭」）：原本是橄欖球隊圍成一圈搶球的陣形。用在工作上，指一個小團隊一起往同一個目標衝。</li>
+          <li><b>Sprint（衝刺）</b>：一段固定的工作時間，通常 1～4 週。本課用 1 週：週一開始，週五結束。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/scrum/s1.webp" alt="衝刺示意：人偶團隊一起往終點線衝" loading="lazy" width="1200" height="669"><figcaption>一週一個衝刺，週五過終點線。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>為什麼要切成一週一週</h3>
+      <div class="duo">
+        <div><h4>一次規劃 3 個月</h4><p>做到一半，客戶需求變了，前面白做。</p><p>3 個月後才發現方向錯。</p></div>
+        <div class="good"><h4>一週一個衝刺</h4><p>每週交出一小塊成果，客戶或主管馬上看。</p><p>方向錯了，最多只浪費一週。</p></div>
+      </div>
+      <p>業務其實早就在用類似做法：每週例會看業績、調整拜訪名單。Scrum 只是把它整理成一套固定的規則。</p>
+    </section>
+
+    <section class="seg" id="s2">
+      <h2 class="kai"><span class="sn hand">2</span><span class="tt">三個角色</span><small class="tm">第 2 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>一個人決定「做什麼」，一個人讓團隊「做得順」，團隊負責「做出來」。</p>
+
+      <div class="nc blue">
+        <h3>先認識 3 個角色</h3>
+        <ul>
+          <li><b>Product Owner（產品負責人，簡稱 PO）</b>：決定要做什麼、哪件先做，最後驗收成果。</li>
+          <li><b>Scrum Master（流程教練）</b>：不做事、不下命令，負責排除障礙，讓大家照規則順利做。</li>
+          <li><b>Developers（開發團隊）</b>：真正動手做事的人。不一定是寫程式，做簡報、寫文件也算。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/scrum/s2.webp" alt="三角色示意：產品負責人、流程教練和團隊人偶" loading="lazy" width="1200" height="669"><figcaption>決定做什麼、讓流程順、動手做，三種角色。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>對應到 AI 團隊</h3>
+      <div class="x"><table class="tbl">
+        <tr><th>Scrum 角色</th><th>在 AI 團隊裡是誰</th><th>做什麼</th></tr>
+        <tr><td>Product Owner</td><td>你</td><td>交辦工作、排優先順序、審核成果</td></tr>
+        <tr><td>Scrum Master</td><td>AI 總管</td><td>分派工作、巡檢卡關、提醒你審核</td></tr>
+        <tr><td>Developers</td><td>AI 小組長和組員</td><td>實際做出文件、簡報、報告</td></tr>
+      </table></div>
+
+      <div class="ex" id="ex1">
+        <h3><span class="no hand">練習<b>1</b></span>對號入座</h3>
+        <p>下面 3 句話，各是哪個角色會說的？</p>
+        <ol>
+          <li>「這週先做客戶提案，週報下週再做。」</li>
+          <li>「資料庫連不上，我先找 IT 處理，大家照常做。」</li>
+          <li>「提案簡報做好了，請審核。」</li>
+        </ol>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>1. Product Owner（決定先做什麼）。2. Scrum Master（排除障礙）。3. Developers（做出成果、送審）。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s3">
+      <h2 class="kai"><span class="sn hand">3</span><span class="tt">三份清單</span><small class="tm">第 3 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>大清單放所有想做的事，<span class="mk">本週清單只放這週做得完的</span>，做出來的叫成果。</p>
+
+      <div class="nc blue">
+        <h3>先認識 3 個詞</h3>
+        <ul>
+          <li><b>Product Backlog（待辦總表）</b>：所有想做、還沒做的工作，依重要性排好。隨時可以加新的。</li>
+          <li><b>Sprint Backlog（本週工作）</b>：從總表最上面挑出、這週要做完的幾件。</li>
+          <li><b>Increment（成果）</b>：這週真的做完、可以拿去用的東西。例如一份簡報、一張報表。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/scrum/s3.webp" alt="三份清單示意：大清單、本週清單和完成的成果" loading="lazy" width="1200" height="669"><figcaption>從大清單挑幾件放進本週，做完變成果。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>工作怎麼流動</h3>
+      <ol class="steps">
+        <li><b>想到新工作</b>，先放進待辦總表。<span class="see"><b>例如</b>「整理 Q3 客戶名單」「做新方案簡報」。</span></li>
+        <li><b>排順序</b>：最重要、最急的放最上面。<span class="see"><b>由誰</b>Product Owner，也就是你。</span></li>
+        <li><b>週一挑工作</b>：從最上面挑這週做得完的。<span class="see"><b>原則</b>寧可少挑，做完再加。</span></li>
+        <li><b>做完變成果</b>：通過審核的才算。<span class="see"><b>沒做完</b>的放回總表，下週再排。</span></li>
+      </ol>
+
+      <div class="ex" id="ex2">
+        <h3><span class="no hand">練習<b>2</b></span>排優先順序</h3>
+        <p>下週三要跟客戶開會。請把下面 4 件工作排出順序：</p>
+        <p>（甲）整理年度業績統計　（乙）做客戶會議簡報　（丙）更新名片　（丁）準備會議要用的報價單</p>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>乙 → 丁 → 甲 → 丙。下週三的會議最急，簡報和報價單排前面；年度統計和名片不急，可以放到下個衝刺。</p><p>排序沒有唯一答案，重點是說得出理由。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s4">
+      <h2 class="kai"><span class="sn hand">4</span><span class="tt">四個會議</span><small class="tm">第 4 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>週一規劃、每天站會、週五審查和回顧；<span class="mk">每個會都很短，有固定目的</span>。</p>
+
+      <div class="nc blue">
+        <h3>先認識 1 個詞</h3>
+        <ul>
+          <li><b>站會</b>：站著開的短會，15 分鐘內。站著是為了讓大家不想拖。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/scrum/s4.webp" alt="四個會議示意：人偶圍著看板開短會" loading="lazy" width="1200" height="669"><figcaption>四個會議，一週一輪。</figcaption></figure>
+
+      <div class="x"><table class="tbl">
+        <tr><th>會議</th><th>什麼時候</th><th>要回答的問題</th><th>AI 團隊怎麼做</th></tr>
+        <tr><td>衝刺規劃 Sprint Planning</td><td>週一</td><td>這週要做哪幾件？目標是什麼？</td><td>你跟總管說本週目標，總管排工作</td></tr>
+        <tr><td>每日站會 Daily Scrum</td><td>每天</td><td>昨天做了什麼？今天做什麼？有卡住嗎？</td><td>各組自動寫進看板的「每日站會」</td></tr>
+        <tr><td>衝刺審查 Sprint Review</td><td>週五</td><td>這週做出什麼？客戶或主管滿意嗎？</td><td>你在看板上審核成果</td></tr>
+        <tr><td>衝刺回顧 Retrospective</td><td>週五</td><td>做法上哪裡好、哪裡要改？</td><td>寫進看板的「回顧」區</td></tr>
+      </table></div>
+
+      <div class="nc green">
+        <h3>審查和回顧不一樣</h3>
+        <ul>
+          <li><b>審查</b>看「東西」：成果做得好不好。</li>
+          <li><b>回顧</b>看「做法」：下次怎麼做會更順。</li>
+        </ul>
+      </div>
+
+      <div class="ex" id="ex3">
+        <h3><span class="no hand">練習<b>3</b></span>寫一次回顧</h3>
+        <p>想想你上一週的工作，各寫一句：</p>
+        <div class="prompt"><div class="prompt-h"><b>回顧三句話</b><small>按右邊「複製」</small></div><pre>做得好：＿＿
+要改進：＿＿
+下週試試：＿＿</pre></div>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>做得好：拜訪前先整理客戶資料，會議很順。要改進：報價單臨時才做，加班趕。下週試試：週一就先把報價單排進本週工作。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s5">
+      <h2 class="kai"><span class="sn hand">5</span><span class="tt">看板與燃盡圖</span><small class="tm">第 5 段 · 7 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>看板看「每件工作在哪一格」，燃盡圖看「整週有沒有落後」。</p>
+
+      <div class="nc blue">
+        <h3>先認識 2 個詞</h3>
+        <ul>
+          <li><b>看板</b>：把工作寫成卡片，依狀態排成幾欄：待辦、進行中、送審、完成。卡片往右移，代表有進展。</li>
+          <li><b>燃盡圖</b>：一條往下走的線，表示「剩下的工作量」。理想上週一最高，週五歸零，像蠟燭燒完。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/scrum/s5.webp" alt="看板與燃盡圖示意：卡片往右移，折線往下走" loading="lazy" width="1200" height="669"><figcaption>卡片往右移，線往下走，就是有進展。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>燃盡圖怎麼讀</h3>
+      <ul class="checks ok">
+        <li><b>灰線</b>是理想進度：每天平均減少一點。</li>
+        <li><b>實際線在灰線下面</b>：比預期快，很好。</li>
+        <li><b>實際線在灰線上面</b>：落後了，要找原因，例如有工作卡關。</li>
+        <li><b>實際線變平</b>：好幾天沒有工作完成，要注意。</li>
+      </ul>
+      <p class="note">在 <a href="ai-team-dashboard.html#s4">工作儀表板</a> 上，燃盡圖就在 4 個大數字旁邊。</p>
+
+      <div class="ex" id="ex4">
+        <h3><span class="no hand">練習<b>4</b></span>讀燃盡圖</h3>
+        <p>週三時，實際線比灰線高很多，而且週一到週三都是平的。代表什麼？你會怎麼做？</p>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>代表這 3 天都沒有工作完成，已經落後。</p><p>先看看板上有沒有「卡關」或「待審核」：常見原因是成果做好了，但還沒人審核。審核掉，線就會往下掉。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s6">
+      <h2 class="kai"><span class="sn hand">6</span><span class="tt">業務怎麼用</span><small class="tm">第 6 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>不用整套照搬，<span class="mk">先從「週一定目標、週五看成果」開始</span>就有效。</p>
+
+      <figure class="ill"><img src="assets/img/scrum/s6.webp" alt="業務應用示意：業務人偶看著一週的工作看板" loading="lazy" width="1200" height="669"><figcaption>從一個小習慣開始，慢慢加。</figcaption></figure>
+
+      <h3 class="ph"><i>做</i>三步開始</h3>
+      <ol class="steps">
+        <li><b>週一寫一句本週目標</b>。<span class="see"><b>例如</b>「完成 A 客戶提案，週四送出」。</span></li>
+        <li><b>把工作寫成卡片</b>，放到看板上。<span class="see"><b>可以用</b>便利貼、Excel，或 AI 工作儀表板。</span></li>
+        <li><b>週五花 10 分鐘</b>看成果、寫回顧。<span class="see"><b>只要</b>做得好、要改進、下週試試各一句。</span></li>
+      </ol>
+
+      <div class="nc orange">
+        <h3>常見的 3 個誤會</h3>
+        <ul>
+          <li><b>「Scrum 只有工程師在用」</b>：任何需要團隊合作、需求常變的工作都能用。</li>
+          <li><b>「要開很多會」</b>：四個會議都很短，加起來一週不到 2 小時。</li>
+          <li><b>「一定要照書做」</b>：先挑對你有用的部分，再慢慢加。</li>
+        </ul>
+      </div>
+
+      <div class="ex" id="ex5">
+        <h3><span class="no hand">小測驗</span>5 題，答對 4 題就過關</h3>
+        <ol>
+          <li>Sprint 是什麼？</li>
+          <li>誰決定工作的優先順序？</li>
+          <li>Product Backlog 和 Sprint Backlog 差在哪？</li>
+          <li>審查和回顧，哪個是在檢討「做法」？</li>
+          <li>燃盡圖的實際線在灰線上面，代表什麼？</li>
+        </ol>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>1. 一段固定的工作時間，本課是 1 週。2. Product Owner。3. 前者是所有待辦，後者是本週要做完的幾件。4. 回顧。5. 進度落後。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg recap" id="recap">
+      <h2 class="kai"><span class="sn hand">✓</span><span class="tt">重點回顧</span></h2>
+      <ul>
+        <li>Scrum 把大工作切成一週一個衝刺，每週交出成果、馬上檢查。</li>
+        <li>三個角色：Product Owner 決定做什麼，Scrum Master 讓流程順，Developers 動手做。</li>
+        <li>三份清單：待辦總表、本週工作、成果。</li>
+        <li>四個會議：週一規劃、每日站會、週五審查和回顧。</li>
+        <li>看板看每件工作的狀態，燃盡圖看整週有沒有落後。</li>
+        <li>業務先從「週一定目標、週五看成果」開始。</li>
+      </ul>
+      <p class="next">回到主課程：<a href="ai-team-dashboard.html">AI 團隊協作與工作儀表板</a>。</p>
+    </section>
+  </main>
+
+  <script>
+  (function(){
+    var nav=document.getElementById('side-toc'),btn=document.querySelector('.st-btn');if(!nav)return;
+    var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')),items=[];
+    links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)items.push({a:a,t:t,sub:a.classList.contains('sub')});});
+    function narrow(){return getComputedStyle(btn).display!=='none';}
+    function setOpen(v){nav.classList.toggle('open',v);btn.setAttribute('aria-expanded',v?'true':'false');}
+    btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!nav.classList.contains('open'));});
+    nav.addEventListener('click',function(e){if(e.target.closest('a')&&narrow())setOpen(false);});
+    document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target))setOpen(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);btn.focus();}});
+    var tick=0;
+    function spy(){
+      tick=0;nav.style.setProperty('--st-top',narrow()?'':Math.max(72,112-scrollY)+'px');var line=innerHeight*.3,main=null,sub=null;
+      items.forEach(function(it){var r=it.t.getBoundingClientRect();
+        if(it.sub){if(r.top<=line&&r.bottom>line)sub=it;}else if(r.top<=line)main=it;});
+      if(!main)main=items[0];
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)main=items[items.length-1],sub=null;
+      items.forEach(function(it){var on=it===main||it===sub;it.a.classList.toggle('on',on);if(on)it.a.setAttribute('aria-current','true');else it.a.removeAttribute('aria-current');});
+      var a=(sub||main).a,nt=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+      if(ar.top<nt.top+40||ar.bottom>nt.bottom-10)nav.scrollTop+=ar.top-nt.top-nav.clientHeight/2;
+    }
+    addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(spy);},{passive:true});
+    addEventListener('resize',spy);spy();
+  })();
+  </script>
+  <script src="assets/nav.js"></script><script src="assets/lesson.js"></script>
+</body>
+</html>

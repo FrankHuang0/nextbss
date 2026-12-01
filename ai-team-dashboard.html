@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 團隊協作與工作儀表板</title>
+  <script src="assets/site.js"></script><link rel="stylesheet" href="assets/style.css">
+  <style>
+  /* 本頁專用：筆記本速查表（⑦）＋手繪圖（⑧）。全部限定在 body.nt-page，不影響其他課程。 */
+  .nt-page{--n-desk:#E7E1D5;--n-paper:#FFFDF7;--n-rule:#DDE7F1;--n-margin:#EFA3A3;--n-ink:#2B2B33;--n-muted:#6B6B78;--n-teal:#17807C;--n-red:#D2423F;--n-hl:rgba(255,112,166,.32);
+    --n-sticky:#FFE679;--n-sticky-ink:#3A3320;--n-on:#fff;--n-shadow:rgba(60,48,30,.22);
+    --n-blue:#3F7FD0;--n-blue-bg:#EAF2FC;--n-green:#2F9459;--n-green-bg:#E8F6EC;--n-orange:#DB7A1F;--n-orange-bg:#FFF1E2;--n-purple:#7454C2;--n-purple-bg:#F2EDFC;
+    --n-code-line:#8FB4E3;--n-code-bg:#F5F9FF;--n-tline:#C9D3DE;
+    --n-sk-bg:#FFFFFF;--n-sk-ink:#1F2328;--n-sk-mut:#646B75;--n-sk-box:#FFFFFF;--n-sk-off:#F1F2F4;--n-sk-zone:#7D848E;--n-sk-q:#EAF1FC;
+    --n-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Cpath d='M0 6 Q7.5 0 15 6 T30 6' fill='none' stroke='%2317807C' stroke-width='2.6'/%3E%3C/svg%3E");
+    --n-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='58'%3E%3Crect x='6' y='20' width='62' height='18' rx='9' fill='none' stroke='%238D9099' stroke-width='4'/%3E%3Ccircle cx='57' cy='29' r='4' fill='%234C4741'/%3E%3C/svg%3E");
+    --n-sheet:linear-gradient(90deg,transparent 112px,var(--n-margin) 112px 114px,transparent 114px),repeating-linear-gradient(180deg,transparent 0 43px,var(--n-rule) 43px 44px),var(--n-paper);
+    background:var(--n-desk);color:var(--n-ink)}
+  [data-theme="dark"] .nt-page{--n-desk:#0E1013;--n-paper:var(--nb-sf);--n-rule:rgba(255,255,255,.07);--n-margin:rgba(239,140,140,.38);--n-ink:var(--nb-ink);--n-muted:var(--nb-mut);--n-teal:#5CC4BE;--n-red:#FF8682;--n-hl:rgba(255,112,166,.28);
+    --n-sticky:#5A5228;--n-sticky-ink:#F4EDC6;--n-on:#15171B;--n-shadow:rgba(0,0,0,.5);
+    --n-blue:#86B4EE;--n-blue-bg:#1B2533;--n-green:#74CC95;--n-green-bg:#16271E;--n-orange:#F0A55E;--n-orange-bg:#2D2216;--n-purple:#B09AF2;--n-purple-bg:#231F35;
+    --n-code-line:#4E6E99;--n-code-bg:#18202B;--n-tline:#3A414B;
+    --n-sk-bg:#1A1D22;--n-sk-ink:#E4E7EB;--n-sk-mut:#A3ABB5;--n-sk-box:#22262D;--n-sk-off:#2E333B;--n-sk-zone:#8A929C;--n-sk-q:#1D2A40;
+    --n-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Cpath d='M0 6 Q7.5 0 15 6 T30 6' fill='none' stroke='%235CC4BE' stroke-width='2.6'/%3E%3C/svg%3E");
+    --n-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='58'%3E%3Crect x='6' y='20' width='62' height='18' rx='9' fill='none' stroke='%236B707A' stroke-width='4'/%3E%3Ccircle cx='57' cy='29' r='4' fill='%23000'/%3E%3C/svg%3E")}
+  .nt-page .hand{font-family:"Ink Free","Segoe Print","Microsoft JhengHei",cursive}
+  .nt-page .kai{font-family:"DFKai-SB","標楷體","BiauKai","Kaiti TC",serif;font-weight:700}
+  .nt-page>header,.nt-page .lx-meta,.nt-page main{position:relative;box-sizing:border-box;max-width:1088px;margin-left:auto;margin-right:auto;background:var(--n-sheet)}
+  .nt-page>header::before,.nt-page .lx-meta::before,.nt-page main::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:80px;background:var(--n-ring) 0 0/80px 58px;background-repeat:no-repeat round;pointer-events:none}
+  .nt-page>header{margin-top:112px;padding:46px 300px 26px 150px;color:var(--n-ink);border-radius:16px 16px 0 0;border-bottom:0}
+  .nt-page>header p,.nt-page>header div{color:inherit;font-size:1.05rem;max-width:none}
+  .nt-page>header .kick{margin:0 0 4px;color:var(--n-muted);font-size:.95rem}
+  .nt-page>header h1{display:inline-block;margin:0 0 10px;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--n-teal);letter-spacing:.06em;line-height:1.3;padding-bottom:12px;background:var(--n-wave) left bottom/30px 10px repeat-x}
+  .nt-page>header .sub{margin:4px 0 16px;color:var(--n-muted)}
+  .nt-page .lx-meta{margin-top:0;padding:4px 52px 20px 150px}
+  .nt-page main{padding:18px 52px 56px 150px;border-radius:0 0 16px 16px;box-shadow:0 26px 30px -20px var(--n-shadow);margin-bottom:28px}
+  .nt-page .sticky{position:absolute;right:40px;top:40px;width:210px;box-sizing:border-box;padding:24px 18px 16px;background:var(--n-sticky);color:var(--n-sticky-ink);text-align:center;transform:rotate(2.5deg);box-shadow:0 10px 18px var(--n-shadow)}
+  .nt-page .sticky::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+  .nt-page .sticky b{display:block;font-size:1.05rem}
+  .nt-page .sticky .big{display:block;font-size:4.4rem;line-height:1.05;color:var(--n-red);font-weight:900}
+  .nt-page .sticky .big small{font-size:1.4rem;margin-left:4px;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .nt-page .sticky span:last-child{display:block;font-size:.95rem}
+  .nt-page .sum{position:relative;border:2.5px dashed var(--n-purple);border-radius:16px;background:color-mix(in srgb,var(--n-purple-bg) 70%,transparent);padding:12px 18px;margin:12px 0 18px;line-height:1.8}
+  .nt-page .sum .tag{display:inline-block;background:var(--n-purple);color:var(--n-on);font-weight:700;font-size:.9rem;border-radius:8px;padding:1px 10px;margin-right:10px;vertical-align:1px}
+  .nt-page .mk{background:linear-gradient(transparent 58%,var(--n-hl) 58%);padding:0 2px}
+  .nt-page .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0 4px}
+  .nt-page a.dl{display:inline-flex;align-items:center;gap:10px;background:var(--n-teal);color:var(--n-on);font-weight:700;font-size:1.08rem;text-decoration:none;padding:12px 24px;border-radius:14px 18px 12px 20px;box-shadow:3px 4px 0 var(--n-ink)}
+  .nt-page a.dl:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--n-ink)}
+  .nt-page a.dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .nt-page .dlrow small{color:var(--n-muted);font-size:.92rem}
+  /* 左側目錄選單 */
+  .nt-page .seg,.nt-page .ex,.nt-page>header{scroll-margin-top:72px}
+  .nt-page .side-toc{position:fixed;left:16px;top:var(--st-top,112px);z-index:60;width:240px;max-height:calc(100vh - var(--st-top,112px) - 16px);overflow:auto;box-sizing:border-box;padding:12px 10px 12px;background:var(--n-paper);color:var(--n-ink);border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px/16px 12px 18px 14px;box-shadow:4px 5px 0 var(--n-shadow);font-size:.93rem;line-height:1.35;scrollbar-width:thin}
+  .nt-page .st-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 8px;padding-bottom:6px;font-size:1.25rem;color:var(--n-teal);border-bottom:2px dashed var(--n-tline)}
+  .nt-page .st-h small{font:700 .85rem "Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--n-red)}
+  .nt-page .side-toc ol{list-style:none;margin:0;padding:0}
+  .nt-page .side-toc li{margin:0 0 2px}
+  .nt-page .side-toc li.st-gap{margin-top:8px;padding-top:8px;border-top:2px dashed var(--n-tline)}
+  .nt-page .side-toc a{display:flex;align-items:baseline;gap:8px;padding:6px 8px;border-radius:10px;color:var(--n-ink);text-decoration:none}
+  .nt-page .side-toc a b{flex:none;width:1.3em;text-align:center;color:var(--n-teal);font-size:1.15rem;font-weight:900}
+  .nt-page .side-toc a span{flex:1}
+  .nt-page .side-toc a em{flex:none;font-style:normal;font-size:.8rem;font-weight:700;color:var(--n-red)}
+  .nt-page .side-toc a.sub{padding:4px 8px 4px 37px;font-size:.84rem;color:var(--n-muted)}
+  .nt-page .side-toc a:hover{background:color-mix(in srgb,var(--n-teal) 10%,transparent);color:var(--n-teal)}
+  .nt-page .side-toc a.on{background:var(--n-teal);color:var(--n-on);font-weight:700}
+  .nt-page .side-toc a.on b,.nt-page .side-toc a.on em{color:var(--n-on)}
+  .nt-page .side-toc a.sub.on{background:color-mix(in srgb,var(--n-teal) 16%,transparent);color:var(--n-teal);box-shadow:inset 3px 0 0 var(--n-teal)}
+  .nt-page .side-toc a:focus-visible,.nt-page .st-btn:focus-visible{outline:3px solid var(--n-orange);outline-offset:2px}
+  .nt-page .st-btn{display:none;position:fixed;left:12px;bottom:16px;z-index:61;align-items:center;gap:6px;padding:10px 16px;border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px;background:var(--n-teal);color:var(--n-on);font:700 1rem "Noto Sans TC","Microsoft JhengHei",sans-serif;box-shadow:3px 4px 0 var(--n-shadow);cursor:pointer}
+  .nt-page .st-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+  @media(min-width:1240px){
+    .nt-page>header,.nt-page .lx-meta,.nt-page main{margin-left:max(292px,calc((100vw - 1088px)/2));margin-right:auto;max-width:min(1088px,calc(100vw - 316px))}
+  }
+  @media(max-width:1239px){
+    .nt-page .st-btn{display:inline-flex}
+    .nt-page .side-toc{top:auto;bottom:72px;left:12px;width:min(280px,calc(100vw - 24px));max-height:calc(100vh - 150px);transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .2s ease,visibility 0s .2s}
+    .nt-page .side-toc.open{transform:none;visibility:visible;transition:transform .2s ease}
+  }
+  @media(prefers-reduced-motion:reduce){.nt-page .side-toc{transition:none!important}}
+  @media print{.nt-page .side-toc,.nt-page .st-btn{display:none!important}}
+  /* 段落 */
+  .nt-page .seg{margin:0 0 20px;padding:24px 0 8px;border-top:2px dashed var(--n-tline)}
+  .nt-page .seg>h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px;font-size:1.75rem;color:var(--n-teal);font-weight:700;line-height:1.35}
+  .nt-page .seg>h2 .tt{padding-bottom:10px;background:var(--n-wave) left bottom/30px 10px repeat-x}
+  .nt-page .seg>h2 .sn{font-size:2.2rem;color:var(--n-red);font-weight:900;line-height:1}
+  .nt-page .seg>h2 .tm{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:.95rem;font-weight:700;color:var(--n-red);border:2px solid var(--n-red);border-radius:999px;padding:0 12px;white-space:nowrap}
+  .nt-page .ph{display:flex;align-items:center;gap:10px;margin:22px 0 8px;font-size:1.15rem;color:var(--n-ink);font-weight:700}
+  .nt-page .ph i{font-style:normal;display:inline-grid;place-items:center;min-width:2.6em;height:1.8em;border:2px solid var(--n-teal);color:var(--n-teal);border-radius:999px;font-size:.9rem}
+  .nt-page p,.nt-page li{line-height:1.8}
+  /* 色卡：藍＝事實／介面，綠＝做對時你會看到，橘＝卡住怎麼辦，紫＝規則／提醒 */
+  .nt-page .nc{--c:var(--n-blue);--bg:var(--n-blue-bg);position:relative;border:2.5px solid var(--c);background:var(--bg);border-radius:16px;padding:24px 20px 12px;margin:30px 0 18px}
+  .nt-page .nc.green{--c:var(--n-green);--bg:var(--n-green-bg)}.nt-page .nc.orange{--c:var(--n-orange);--bg:var(--n-orange-bg)}.nt-page .nc.purple{--c:var(--n-purple);--bg:var(--n-purple-bg)}
+  .nt-page .nc>h3:first-child,.nt-page .nc>h4:first-child{position:absolute;top:-17px;left:16px;margin:0;background:var(--c);color:var(--n-on);font-size:1rem;font-weight:700;padding:3px 14px;border-radius:10px;line-height:1.6}
+  .nt-page .nc>p:first-of-type{margin-top:0}.nt-page .nc>:last-child{margin-bottom:4px}
+  .nt-page .nc ul:not(.checks){padding-left:1.3em;margin:4px 0}
+  /* 步驟、檢核 */
+  .nt-page ol.steps{list-style:none;padding:0;margin:10px 0 16px;counter-reset:st}
+  .nt-page ol.steps>li{position:relative;counter-increment:st;padding:3px 0 14px 50px}
+  .nt-page ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--n-teal);color:var(--n-on);display:grid;place-items:center;font:900 1.2rem "Ink Free","Microsoft JhengHei",sans-serif}
+  .nt-page ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:2px;border-left:2px dashed var(--n-tline)}
+  .nt-page .see{display:block;margin-top:4px;padding:4px 12px;border-radius:8px;background:var(--n-green-bg);color:var(--n-ink);font-size:.95rem}
+  .nt-page .see b{color:var(--n-green);margin-right:6px}
+  .nt-page ul.checks{list-style:none;padding:0;margin:6px 0 10px}
+  .nt-page ul.checks>li{position:relative;padding:3px 0 3px 32px}
+  .nt-page ul.checks>li::before{content:"";position:absolute;left:2px;top:.5em;width:15px;height:15px;border:2px solid var(--n-green);border-radius:4px}
+  .nt-page ul.checks.ok>li::before{content:"✓";border:0;top:.1em;color:var(--n-green);font-weight:900;font-size:1.15rem}
+  .nt-page ul.checks.warn>li::before{content:"!";border:0;top:.35em;width:20px;height:20px;border-radius:50%;background:var(--n-orange);color:var(--n-on);display:grid;place-items:center;font-weight:900;font-size:.8rem}
+  .nt-page .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+  .nt-page .two h4{margin:4px 0 0;font-size:1rem}
+  /* 流程 */
+  .nt-page .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0 14px;padding:0}
+  .nt-page .flow .st{--fc:var(--n-purple);flex:1 1 130px;border:2px solid var(--fc);background:var(--n-paper);border-radius:12px;padding:8px 12px;text-align:center;line-height:1.5}
+  .nt-page .flow .st:nth-of-type(2){--fc:var(--n-blue)}.nt-page .flow .st:nth-of-type(3){--fc:var(--n-green)}.nt-page .flow .st:nth-of-type(4){--fc:var(--n-orange)}
+  .nt-page .flow .st b{display:block;color:var(--fc);font-size:1.05rem}
+  .nt-page .flow .st small{color:var(--n-muted);font-size:.9rem}
+  .nt-page .flow .ar{align-self:center;color:var(--n-muted);font-weight:700}
+  /* 提示詞：⑦ 虛線程式框 */
+  .nt-page .prompt{border:2px dashed var(--n-code-line);background:var(--n-code-bg);border-radius:12px;margin:10px 0 16px}
+  .nt-page .prompt-h{background:transparent;border-bottom:1.5px dashed var(--n-code-line);padding:6px 14px}
+  .nt-page .prompt-h b{color:var(--n-blue)}.nt-page .prompt-h small{color:var(--n-muted)}
+  .nt-page .prompt-h button{background:var(--n-blue);color:var(--n-on)}
+  .nt-page .prompt pre{background:transparent;color:var(--n-ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:1rem;line-height:1.75;padding:10px 16px;margin:0}
+  /* 練習框 */
+  .nt-page .ex{position:relative;margin:40px 0 22px;padding:30px 22px 14px;background:var(--n-paper)}
+  .nt-page .ex::before{content:"";position:absolute;inset:0;border:2.6px solid var(--n-ink);border-radius:16px 22px 14px 24px/22px 14px 24px 16px;pointer-events:none}
+  .nt-page .ex>h3:first-child{position:absolute;top:-24px;left:18px;margin:0;background:var(--n-paper);padding:0 12px;display:flex;align-items:baseline;gap:10px;font-size:1.15rem;color:var(--n-ink)}
+  .nt-page .ex>h3 .no{color:var(--n-red);font-size:1.05rem}.nt-page .ex>h3 .no b{font-size:2rem;margin-left:4px}
+  .nt-page .ex .nc{margin-top:28px}
+  /* 參考答案 */
+  .nt-page details.ref{border:2px dashed var(--n-teal);border-radius:12px;background:transparent;margin:10px 0 8px}
+  .nt-page details.ref>summary{color:var(--n-teal)}
+  .nt-page details.ref[open]>summary{border-bottom:2px dashed var(--n-teal)}
+  .nt-page .ref .ref-b p,.nt-page .ref .ref-b li{margin:2px 0}
+  /* 表格 */
+  .nt-page .tbl{width:100%;border-collapse:collapse;background:var(--n-paper);font-size:.98rem}
+  .nt-page .tbl th,.nt-page .tbl td{border:1.5px solid var(--n-tline);padding:7px 12px;text-align:left;vertical-align:top;line-height:1.65}
+  .nt-page .tbl th{background:var(--n-blue-bg);color:var(--n-ink);white-space:nowrap}
+  .nt-page .tbl.help th{background:var(--n-orange-bg)}
+  .nt-page .x .tbl.help,.nt-page .x .tbl.wide{min-width:640px}
+  .nt-page .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:0}
+  .nt-page .dot.g{background:#2F9459}.nt-page .dot.y{background:#E2B007}.nt-page .dot.r{background:#D2423F}
+  .nt-page .note{color:var(--n-muted);font-size:.92rem}
+  .nt-page .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px}
+  .nt-page .duo>div{border:2px solid var(--n-tline);border-radius:14px;padding:12px 16px;background:var(--n-paper)}
+  .nt-page .duo>div.good{border-color:var(--n-teal)}
+  .nt-page .duo h4{margin:0 0 6px;font-size:1rem}.nt-page .duo .good h4{color:var(--n-teal)}
+  .nt-page .duo p{margin:4px 0}
+  .nt-page .cite{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--n-blue);color:var(--n-on);font-size:.75rem;font-weight:700;vertical-align:.15em;margin-left:2px}
+  .nt-page .case{background:var(--n-paper)}
+  .nt-page .mock{margin-top:12px}
+  .nt-page .mock figcaption b{color:var(--n-red)}
+  /* ⑧ 手繪圖 */
+  .nt-page .sk{margin:14px 0 18px;padding:12px 12px 6px;background:var(--n-sk-bg);border-radius:14px;border:1.5px solid var(--n-tline)}
+  .nt-page .sk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .nt-page .sk-canvas{position:relative;min-width:720px}
+  .nt-page .sk-canvas>svg{display:block;width:100%;height:auto}
+  .nt-page .sk-canvas>svg.wires{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
+  .nt-page svg.wires path{fill:none;stroke-linecap:round;filter:url(#nt-rough-l)}
+  .nt-page .sk text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;fill:var(--n-sk-ink)}
+  .nt-page .sk .tb{font-size:23px;font-weight:700}.nt-page .sk .ts{font-size:17px;fill:var(--n-sk-mut)}.nt-page .sk .tm{font-size:18px;paint-order:stroke;stroke:var(--n-sk-bg);stroke-width:6px;stroke-linejoin:round}
+  .nt-page .sk .th{font-family:"Ink Free","Microsoft JhengHei",sans-serif;font-weight:700}
+  .nt-page .sk .fr{fill:var(--n-sk-box);stroke:var(--n-sk-ink);stroke-width:2.6;filter:url(#nt-rough)}
+  .nt-page .sk .fr.off{fill:var(--n-sk-off);stroke:#8C939C}
+  .nt-page .sk .zn{fill:none;stroke:var(--n-sk-zone);stroke-width:2.4;stroke-dasharray:9 7;filter:url(#nt-rough)}
+  .nt-page .sk .lb{fill:var(--n-sk-bg)}
+  .nt-page .sk .ln{fill:none;stroke:var(--n-sk-ink);stroke-width:2.2}
+  .nt-page .sk .ic{fill:none;stroke:var(--n-sk-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nt-page .sk .q{fill:var(--n-sk-q);stroke:#2F6FDB;stroke-width:1.5}
+  .nt-page .sk .soft{fill:var(--n-sk-off);stroke:none}
+  .nt-page .sk .dash{fill:none;stroke:var(--n-sk-mut);stroke-width:1.8;stroke-dasharray:6 5}
+  .nt-page .sk .red{fill:#D63B3B}.nt-page .sk .blue{fill:#2F6FDB}.nt-page .sk .green{fill:#2E9A55}.nt-page .sk .orange{fill:#DD7716}.nt-page .sk .mut{fill:var(--n-sk-mut)}.nt-page .sk .w{fill:#fff}
+  [data-theme="dark"] .nt-page .sk .red{fill:#FF7B78}[data-theme="dark"] .nt-page .sk .blue{fill:#7FAEF2}[data-theme="dark"] .nt-page .sk .green{fill:#6CCB8F}[data-theme="dark"] .nt-page .sk .orange{fill:#F2A65E}
+  .nt-page .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 10px;padding:8px 14px;border:2px solid var(--n-tline);border-radius:12px;font-size:.92rem;color:var(--n-sk-ink)}
+  .nt-page .legend b{font-family:"Ink Free","Microsoft JhengHei",sans-serif;margin-right:4px}
+  .nt-page .legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .nt-page .legend svg{width:44px;height:16px;flex:none;overflow:visible}
+  .nt-page .sk figcaption{font-size:.95rem;color:var(--n-sk-ink);padding:6px 4px 4px}
+.nt-page .sk figcaption .note{display:inline-block;margin-top:10px}
+  .nt-page .sk .hint{display:none;font-size:.85rem;color:var(--n-sk-mut);margin:0 0 6px}
+  .nt-page .nums{list-style:none;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+  .nt-page .nums li{position:relative;padding-left:34px}
+  .nt-page .nums li i{position:absolute;left:0;top:.25em;width:24px;height:24px;border-radius:50%;color:#fff;font:900 .9rem "Ink Free","Microsoft JhengHei",sans-serif;font-style:normal;display:grid;place-items:center}
+  .nt-page .nums li.full{grid-column:1/-1}
+  .nt-page .nums i.b{background:#2F6FDB}.nt-page .nums i.g{background:#2E9A55}.nt-page .nums i.o{background:#DD7716}.nt-page .nums i.r{background:#D63B3B}.nt-page .nums i.k{background:var(--n-sk-ink);color:var(--n-sk-bg)}
+  .nt-page .recap{border:0;background:transparent}
+  .nt-page .recap h2::before{display:none}
+  @media(max-width:860px){.nt-page>header{padding-right:52px}.nt-page .sticky{position:static;transform:none;width:auto;margin:16px 0 4px;display:flex;align-items:center;justify-content:center;gap:4px 16px;flex-wrap:wrap;padding:12px 16px}.nt-page .sticky::before{display:none}.nt-page .sticky .big{font-size:2.6rem}}
+  @media(max-width:760px){
+    .nt-page{--n-sheet:linear-gradient(90deg,transparent 10px,var(--n-margin) 10px 12px,transparent 12px),repeating-linear-gradient(180deg,transparent 0 43px,var(--n-rule) 43px 44px),var(--n-paper)}
+    .nt-page>header::before,.nt-page .lx-meta::before,.nt-page main::before{display:none}
+    .nt-page>header,.nt-page .lx-meta,.nt-page main{margin-left:8px;margin-right:8px}
+    .nt-page>header{margin-top:80px;padding:28px 16px 18px 26px}
+    .nt-page .lx-meta{padding:2px 12px 14px 22px}
+    .nt-page main{padding:14px 14px 40px 24px}
+    .nt-page .two,.nt-page .duo,.nt-page .nums{grid-template-columns:1fr}
+    .nt-page .seg>h2{font-size:1.45rem}
+    .nt-page .ex{padding:30px 14px 12px}.nt-page .nc{padding:24px 14px 10px}
+    .nt-page ol.steps>li{padding-left:44px}
+    .nt-page .sk .hint{display:block}
+  }
+  .nt-page figure.ill{margin:18px 0 22px}
+  .nt-page figure.ill img,.nt-page figure.ill video{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--n-tline);background:var(--n-paper)}
+  .nt-page figure.ill figcaption{margin-top:6px;color:var(--n-muted);font-size:.92rem;text-align:center}
+  .nt-page figure.ill.shot img{border-color:var(--n-code-line)}
+  </style>
+</head>
+<body class="nt-page">
+  <button type="button" class="st-btn" aria-controls="side-toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目錄</button>
+  <nav class="side-toc" id="side-toc" aria-label="本課目錄">
+    <p class="st-h kai">目錄<small>70 分</small></p>
+    <ol>
+      <li><a href="#top"><b class="hand">↑</b><span>開頭</span></a></li>
+      <li><a href="#s1"><b class="hand">1</b><span>為什麼要 AI 團隊</span><em>8 分</em></a></li>
+      <li><a href="#s2"><b class="hand">2</b><span>團隊怎麼分工</span><em>10 分</em></a><a class="sub" href="#ex1">練習 1　把工作分組</a></li>
+      <li><a href="#s3"><b class="hand">3</b><span>怎麼交辦</span><em>10 分</em></a><a class="sub" href="#ex2">練習 2　寫一則交辦</a></li>
+      <li><a href="#s4"><b class="hand">4</b><span>工作儀表板導覽</span><em>8 分</em></a><a class="sub" href="#ex3">練習 3　看板找答案</a></li>
+      <li><a href="#s5"><b class="hand">5</b><span>工作從頭到尾</span><em>10 分</em></a><a class="sub" href="#ex4">練習 4　排出順序</a></li>
+      <li><a href="#s6"><b class="hand">6</b><span>自動巡檢</span><em>6 分</em></a></li>
+      <li><a href="#s7"><b class="hand">7</b><span>Skill 說明書</span><em>8 分</em></a><a class="sub" href="#ex5">練習 5　寫一個 Skill</a></li>
+      <li><a href="#s8"><b class="hand">8</b><span>自己架一套</span><em>10 分</em></a><a class="sub" href="#ex6">練習 6　準備清單</a></li>
+      <li class="st-gap"><a href="#help"><b class="hand">?</b><span>卡住怎麼辦</span><em>查表</em></a></li>
+      <li><a href="#recap"><b class="hand">✓</b><span>重點回顧</span></a></li>
+    </ol>
+  </nav>
+  <header id="top">
+    <p class="kick">第 3 級 · 進階 · 自學</p>
+    <h1 class="kai">AI 團隊協作<br>與工作儀表板</h1>
+    <p class="sub">8 段，帶你看懂怎麼把工作交給一群 AI，再用一張看板盯進度。</p>
+    <p class="sum"><span class="tag">一句話</span>你只跟一個 AI 總管講話，<span class="mk">它幫你分派、追進度，做完送你審核</span>。</p>
+    <aside class="sticky" aria-label="本課長度"><b class="hand">本課長度</b><span class="big hand">70<small>分</small></span><span>8 段 · 6 個練習</span></aside>
+  </header>
+  <main>
+    <section class="seg" id="s1">
+      <h2 class="kai"><span class="sn hand">1</span><span class="tt">為什麼要 AI 團隊</span><small class="tm">第 1 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>工作一多，全部丟在同一個對話框會亂；分給一個團隊，你只要管結果。</p>
+
+      <div class="nc blue">
+        <h3>先認識 3 個詞</h3>
+        <ul>
+          <li><b>AI 助理</b>：會聽懂中文、能幫你寫文件、查資料、做簡報的電腦程式。本課用的是 GitHub Copilot。</li>
+          <li><b>對話（工作階段）</b>：你和 AI 的一個聊天視窗。一個對話記得自己聊過的內容，但不知道別的對話在做什麼。</li>
+          <li><b>Agent</b>：會自己動手做事的 AI。它不只回答，還會開檔案、改文件、跑程式。本課把它叫做「AI 同事」。</li>
+        </ul>
+      </div>
+
+      <h3 class="ph"><i>看</i>一個對話框，裝不下所有工作</h3>
+      <figure class="ill"><img src="assets/img/ai-team/l1.webp" alt="AI 團隊示意：人偶們各自負責一部分工作" loading="lazy" width="1200" height="669"><figcaption>工作全堆在一個人身上，很快就亂；分給團隊，各做各的。</figcaption></figure>
+      <p>一開始，大家都是開一個對話，什麼都丟進去：今天寫 mail、明天做簡報、後天查資料。</p>
+      <p>工作一多就出問題：</p>
+      <div class="duo">
+        <div><h4>全部丟在一個對話</h4><p>不同工作的訊息穿插在一起，往回找很累。</p><p>AI 也會搞混：把 A 案的資料用到 B 案。</p><p>你記不得哪件做完、哪件還在等。</p></div>
+        <div class="good"><h4>交給一個 AI 團隊</h4><p>每件工作有自己的對話，不會混在一起。</p><p>你只跟<span class="mk">一個總管</span>講話，它幫你分派。</p><p>所有進度集中在一張看板，一眼看完。</p></div>
+      </div>
+
+      <h3 class="ph"><i>看</i>8 秒影片：一句話交辦，整個團隊動起來</h3>
+      <figure class="ill"><video controls preload="none" playsinline poster="assets/img/ai-team/video-l1.webp" width="1280" height="720"><source src="assets/img/ai-team/video-l1.mp4" type="video/mp4">你的瀏覽器不能播放影片。</video><figcaption>主管把工作交給總管，總管分給各組，組員坐下來開工；柴犬是來看熱鬧的。（無聲，8 秒）</figcaption></figure>
+      <p class="note">本課的圖片和影片，都是用 Google Flow 以 AI 產生的示意畫面。</p>
+
+      <h3 class="ph"><i>檢查</i>小測驗</h3>
+      <ul class="checks">
+        <li>說得出「對話」和「Agent」差在哪。</li>
+        <li>說得出全部丟在一個對話框，會有哪 2 個麻煩。</li>
+      </ul>
+      <details class="ref"><summary>為什麼 A 案的資料會跑到 B 案？（點開看答案）</summary>
+        <div class="ref-b"><p>同一個對話裡，AI 會參考前面聊過的所有內容。兩個案子混在一起，它就可能拿錯資料。</p><p>一件工作一個對話，就不會互相干擾。</p></div>
+      </details>
+    </section>
+
+    <section class="seg" id="s2">
+      <h2 class="kai"><span class="sn hand">2</span><span class="tt">團隊怎麼分工</span><small class="tm">第 2 段 · 10 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>你 → 總管 → 小組長 → 組員，一層管一層，你只要對總管下指令。</p>
+
+      <div class="nc blue">
+        <h3>先認識 3 個角色</h3>
+        <ul>
+          <li><b>總管</b>：你唯一要講話的 AI。它收下你的需求，交給對的小組，最後把成果整理給你。</li>
+          <li><b>小組長</b>：每一組有一個 AI 組長。它把工作拆小、派給組員、檢查品質，再回報總管。</li>
+          <li><b>組員</b>：實際動手做事的 AI，例如寫文件、做簡報、查資料。一件工作一個組員。</li>
+        </ul>
+      </div>
+
+      <h3 class="ph"><i>看</i>像一間小公司</h3>
+      <figure class="ill"><img src="assets/img/ai-team/l2.webp" alt="團隊分工示意：主管、小組長和組員人偶" loading="lazy" width="1200" height="669"><figcaption>你是老闆，只跟總管講話；總管再找各組組長。</figcaption></figure>
+      <p>把工作依「內容」分成幾組，每組一個組長。下表是一個例子，你可以照自己的工作改：</p>
+      <div class="x"><table class="tbl">
+        <tr><th>組別</th><th>負責什麼</th><th>例子</th></tr>
+        <tr><td>A 資料組</td><td>資料整理、需求文件</td><td>把一堆 Excel 整理成一份清單</td></tr>
+        <tr><td>B 簡報組</td><td>簡報、對外說明</td><td>做客戶提案簡報</td></tr>
+        <tr><td>C 進度組</td><td>週報、月報</td><td>彙整本週大家做了什麼</td></tr>
+        <tr><td>D 行政組</td><td>行政、表單</td><td>整理活動報名名單</td></tr>
+        <tr><td>E 知識組</td><td>教材、知識整理</td><td>把產品說明做成教學網頁</td></tr>
+      </table></div>
+
+      <div class="nc green">
+        <h3>為什麼要多一層小組長</h3>
+        <ul class="checks ok">
+          <li>總管不用管細節，你的對話就不會被細節塞滿。</li>
+          <li>組長會先檢查組員的成果，品質不好先退回重做，不會直接丟給你。</li>
+          <li>同一組的工作有共同規則，例如簡報組都用同一種風格。</li>
+        </ul>
+      </div>
+
+      <div class="ex" id="ex1">
+        <h3><span class="no hand">練習<b>1</b></span>把你手上的工作分組</h3>
+        <p>列出你最近一個月常做的 6～10 件事，分成 3～5 組，每組取一個名字。</p>
+        <div class="prompt"><div class="prompt-h"><b>可以直接問 AI</b><small>按右邊「複製」</small></div><pre>我是業務，最近常做這些事：
+1. 
+2. 
+3. 
+（繼續列）
+請幫我依工作內容分成 3～5 組，每組取一個名字，並說明這組負責什麼。用表格回答。</pre></div>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>例如：客戶組（拜訪紀錄、報價）、簡報組（提案簡報）、報告組（週報、業績統計）。</p><p>分組沒有標準答案，原則是「同一組的工作，用到的資料和規則差不多」。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s3">
+      <h2 class="kai"><span class="sn hand">3</span><span class="tt">怎麼交辦：先規劃，再動工</span><small class="tm">第 3 段 · 10 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>指令可以很短，但一定要 AI <span class="mk">先提規劃給你看，你點頭了才做</span>。</p>
+
+      <div class="nc blue">
+        <h3>先認識 2 個詞</h3>
+        <ul>
+          <li><b>指令（提示詞）</b>：你打給 AI 的那段話。不用客套，用 1. 2. 3. 分點最清楚。</li>
+          <li><b>規劃</b>：AI 動手前寫給你看的「我打算怎麼做」。先看規劃，方向錯了馬上改，不浪費時間。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/ai-team/l3.webp" alt="交辦示意：先拿計畫給主管看" loading="lazy" width="1200" height="669"><figcaption>先拿計畫來看，點頭了再開工。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>好的交辦有 4 個部分</h3>
+      <ol class="steps">
+        <li><b>要做什麼</b>：一句話講清楚目標。<span class="see"><b>例如</b>「做一份給客戶的方案比較表」。</span></li>
+        <li><b>資料在哪</b>：附上檔案，或說明去哪裡找。<span class="see"><b>例如</b>「方案資料在附件的型錄」。</span></li>
+        <li><b>要什麼格式</b>：表格、簡報、mail、網頁。<span class="see"><b>例如</b>「用表格，最多 5 欄」。</span></li>
+        <li><b>先提規劃</b>：最後一定加這句。<span class="see"><b>AI 會回</b>一份規劃，等你說「好」才開始做。</span></li>
+      </ol>
+
+      <div class="prompt"><div class="prompt-h"><b>交辦範本</b><small>按右邊「複製」，把＿＿換成你的內容</small></div><pre>新增一件工作給＿＿組：
+1. 目標：＿＿
+2. 資料：＿＿
+3. 產出格式：＿＿
+先提出你的規劃，我核准後再開始。</pre></div>
+
+      <div class="duo">
+        <div><h4>不好的交辦</h4><p>「幫我弄一下客戶資料。」</p><p>AI 不知道要弄成什麼，只能猜。</p></div>
+        <div class="good"><h4>好的交辦</h4><p>「把附件 20 位客戶依產業分組，做成表格。先提規劃。」</p><p>目標、資料、格式都有，還先看規劃。</p></div>
+      </div>
+
+      <div class="nc orange">
+        <h3>3 句常用的回話</h3>
+        <ul>
+          <li><b>「好，開始」</b>：規劃沒問題，請它動工。</li>
+          <li><b>「第 2 點改成……」</b>：只講要改的地方，其他照舊。</li>
+          <li><b>「小事你自己決定，不用問我」</b>：避免 AI 為了芝麻小事一直來問。</li>
+        </ul>
+      </div>
+
+      <div class="ex" id="ex2">
+        <h3><span class="no hand">練習<b>2</b></span>寫一則交辦</h3>
+        <p>挑你本週真的要做的一件事，用上面的範本寫一則交辦。</p>
+        <ul class="checks">
+          <li>有目標、資料、格式 3 項。</li>
+          <li>最後有「先提出你的規劃」。</li>
+          <li>沒有放客戶個資（姓名、電話、身分證號）。</li>
+        </ul>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>新增一件工作給簡報組：1. 目標：下週三客戶會議用的方案介紹簡報，10 頁內。2. 資料：附件的方案型錄。3. 產出格式：PowerPoint。先提出你的規劃，我核准後再開始。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s4">
+      <h2 class="kai"><span class="sn hand">4</span><span class="tt">工作儀表板導覽</span><small class="tm">第 4 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>所有 AI 在做什麼，都寫在同一張網頁看板上，<span class="mk">打開就看到最新進度</span>。</p>
+
+      <div class="nc blue">
+        <h3>先認識 3 個詞</h3>
+        <ul>
+          <li><b>儀表板（看板）</b>：一張網頁，把所有工作的狀態排在一起，像開車時看的儀表。</li>
+          <li><b>資料庫</b>：存資料的倉庫。本課用的叫 MongoDB，裝在自己的電腦上。AI 每更新一次工作，就寫進這個倉庫。</li>
+          <li><b>即時更新</b>：網頁一直讀倉庫裡的最新資料。AI 改了狀態，你不用重新整理就會看到。</li>
+        </ul>
+      </div>
+
+      <h3 class="ph"><i>看</i>看板長這樣</h3>
+      <figure class="ill shot"><img src="assets/img/ai-team/dashboard.webp" alt="工作儀表板畫面：上方是本週目標和 4 個數字，中間是每日站會和本週工作，下方是待辦清單、成果和回顧" loading="lazy" width="1240" height="940"><figcaption>實際畫面（工作名稱已換成範例）。</figcaption></figure>
+      <div class="x"><table class="tbl">
+        <tr><th>區塊</th><th>告訴你什麼</th><th>你要做什麼</th></tr>
+        <tr><td>Sprint 目標（黃色長條）</td><td>這一週最重要的一件事</td><td>週一寫一句話</td></tr>
+        <tr><td>4 個大數字</td><td>完成幾件、進行中、等審核、卡關</td><td>先看「待審核」和「卡關」</td></tr>
+        <tr><td>燃盡圖</td><td>剩下的工作有沒有照進度減少</td><td>紅線比灰線高就是落後</td></tr>
+        <tr><td>每日站會</td><td>每組昨天做了什麼、今天要做什麼</td><td>掃一眼就好</td></tr>
+        <tr><td>本週工作</td><td>每件工作的卡片，等你審核的排最前面</td><td>按「通過」或「退回」</td></tr>
+        <tr><td>Product Backlog</td><td>還沒排進本週的工作</td><td>決定先做哪件</td></tr>
+        <tr><td>成果 Increment</td><td>本週做出來的東西</td><td>點開看成果</td></tr>
+        <tr><td>回顧 Retro</td><td>做得好、要改進、下週試試</td><td>週五寫 1～2 句</td></tr>
+      </table></div>
+      <p class="note">看板上的 Sprint、Backlog、燃盡圖這些詞，來自一種叫 Scrum 的工作方法。看不懂沒關係，本課最後有<a href="scrum-basics.html">補充教材：Scrum 入門</a>。</p>
+
+      <div class="ex" id="ex3">
+        <h3><span class="no hand">練習<b>3</b></span>看上面的畫面找答案</h3>
+        <ol>
+          <li>現在有幾件工作在等審核？</li>
+          <li>有沒有工作卡關？</li>
+          <li>還沒排進本週的工作有幾件？</li>
+        </ol>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>1. 2 件（「待組長審核」寫 2）。2. 沒有（「卡關」是 0）。3. 1 件（Product Backlog 旁邊的數字是 1）。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s5">
+      <h2 class="kai"><span class="sn hand">5</span><span class="tt">一件工作從頭到尾</span><small class="tm">第 5 段 · 10 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>每件工作都有編號，從「待辦」一路走到「完成」；<span class="mk">只有你能按「完成」</span>。</p>
+
+      <div class="nc blue">
+        <h3>先認識 2 個詞</h3>
+        <ul>
+          <li><b>工作編號</b>：每件工作一個號碼，例如 T-013。跟 AI 說「T-013 改一下」，它就知道是哪件，不用重講一次。</li>
+          <li><b>送審</b>：AI 做完不能自己說完成，要先送給你看。你按「通過」才算完成，按「退回」它就重做。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/ai-team/l5.webp" alt="工作流程示意：便利貼一格一格往右移" loading="lazy" width="1200" height="669"><figcaption>工作像便利貼，一格一格往右移。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>5 個關卡</h3>
+      <ol class="steps">
+        <li><b>交辦</b>：你跟總管說要做什麼。<span class="see"><b>看板上</b>多一張卡片，拿到編號，例如 T-013。</span></li>
+        <li><b>待辦</b>：總管排進本週，交給某一組。<span class="see"><b>看板上</b>卡片在「本週工作」，標著哪一組。</span></li>
+        <li><b>進行中</b>：組員開始做。<span class="see"><b>看板上</b>卡片移到「進行中」。</span></li>
+        <li><b>送審</b>：做完了，組長檢查過，送給你。<span class="see"><b>看板上</b>卡片變黃色，排到最前面，有「通過／退回」按鈕。</span></li>
+        <li><b>完成</b>：你看過成果，按「通過」。<span class="see"><b>看板上</b>完成數加 1，成果出現在「成果 Increment」。</span></li>
+      </ol>
+
+      <h3 class="ph"><i>看</i>8 秒影片：便利貼接力，最後主管蓋章</h3>
+      <figure class="ill"><video controls preload="none" playsinline poster="assets/img/ai-team/video-l5.webp" width="1280" height="720"><source src="assets/img/ai-team/video-l5.mp4" type="video/mp4">你的瀏覽器不能播放影片。</video><figcaption>工作一棒接一棒往右傳，最後由主管蓋章才算完成。（無聲，8 秒）</figcaption></figure>
+
+      <div class="nc orange">
+        <h3>為什麼 AI 不能自己按完成</h3>
+        <p>AI 可能做錯，或做的和你想的不一樣。由你最後把關，錯誤才不會流到客戶手上。</p>
+        <p>退回時，直接說哪裡要改：「T-013 退回，第 3 頁的價格要用新的」。</p>
+      </div>
+
+      <div class="ex" id="ex4">
+        <h3><span class="no hand">練習<b>4</b></span>排出正確順序</h3>
+        <p>下面 5 件事被打亂了，請排出正確順序：</p>
+        <p>（甲）你按「通過」　（乙）組員開始做　（丙）你跟總管交辦　（丁）組長檢查後送審　（戊）總管排進本週</p>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>丙 → 戊 → 乙 → 丁 → 甲。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s6">
+      <h2 class="kai"><span class="sn hand">6</span><span class="tt">自動巡檢：AI 幫你盯</span><small class="tm">第 6 段 · 6 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>總管每 15 分鐘看一次看板，<span class="mk">只在需要你決定時才叫你</span>。</p>
+
+      <div class="nc blue">
+        <h3>先認識 1 個詞</h3>
+        <ul>
+          <li><b>排程</b>：讓電腦在固定時間自動做一件事，像手機的鬧鐘。這裡是每 15 分鐘提醒總管「去看一下看板」。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/ai-team/l6.webp" alt="巡檢示意：人偶定時巡看工作" loading="lazy" width="1200" height="669"><figcaption>總管定時巡一圈，有狀況才回報。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>總管巡檢時做 3 件事</h3>
+      <ul class="checks ok">
+        <li>有組長送審了 → 通知你去看板審核。</li>
+        <li>有工作卡關 → 先自己想辦法；真的需要你決定，才問你。</li>
+        <li>都沒事 → 不打擾你。</li>
+      </ul>
+      <p>回報一律簡短，3 行以內。你看一眼就知道要不要處理。</p>
+
+      <div class="prompt"><div class="prompt-h"><b>設定巡檢的指令</b><small>給總管</small></div><pre>每 15 分鐘巡一次工作看板：
+1. 有送審的，通知我審核。
+2. 有卡關的，先自己處理；需要我決定才問我。
+3. 回報 3 行以內，沒事不用回報。</pre></div>
+    </section>
+
+    <section class="seg" id="s7">
+      <h2 class="kai"><span class="sn hand">7</span><span class="tt">Skill：AI 的工作說明書</span><small class="tm">第 7 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>同樣的事做第 2 次，就把做法寫成 Skill，<span class="mk">AI 每次都照同一套做</span>。</p>
+
+      <div class="nc blue">
+        <h3>先認識 1 個詞</h3>
+        <ul>
+          <li><b>Skill</b>：一份寫給 AI 看的說明書，記錄「這種工作要怎麼做」。用的時候打斜線加名字，例如 <code>/write-as-me</code>。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/ai-team/l7.webp" alt="Skill 示意：把做法寫成說明書交給 AI" loading="lazy" width="1200" height="669"><figcaption>把做法寫成說明書，誰來做都一樣好。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>3 個常用的 Skill</h3>
+      <div class="x"><table class="tbl">
+        <tr><th>Skill</th><th>做什麼</th><th>什麼時候用</th></tr>
+        <tr><td>write-as-me</td><td>用你的語氣寫正式文件：結論先講、有表格、有依據</td><td>回覆主管、寫 mail、上報資料</td></tr>
+        <tr><td>report-styles</td><td>把資料做成有設計感的報告，8 種風格任選</td><td>月報、週報、提案（見 <a href="report-styles.html">工作報告風格包</a>）</td></tr>
+        <tr><td>duo-narrated-deck</td><td>幫簡報加上人偶語音導讀</td><td>做教材（見 <a href="duo-narrated-deck.html">人偶導讀簡報</a>）</td></tr>
+      </table></div>
+
+      <div class="duo">
+        <div><h4>沒有 Skill</h4><p>每次都要重講一次規則：「要用繁體、結論先講、加表格……」</p><p>講漏一條，成果就不一樣。</p></div>
+        <div class="good"><h4>有 Skill</h4><p>只要說「/write-as-me 回覆主管的問題」。</p><p>規則都寫在說明書裡，每次品質一樣。</p></div>
+      </div>
+
+      <div class="ex" id="ex5">
+        <h3><span class="no hand">練習<b>5</b></span>找一件可以寫成 Skill 的事</h3>
+        <p>想一件你每週都在做、而且有固定做法的事。用下面的指令請 AI 幫你寫成 Skill。</p>
+        <div class="prompt"><div class="prompt-h"><b>請 AI 寫 Skill</b><small>按右邊「複製」</small></div><pre>我每週都要做＿＿，做法是：
+1. 
+2. 
+3. 
+請幫我寫成一個 Skill，以後我打 /＿＿ 你就照這個做法做。先給我看草稿。</pre></div>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>適合的例子：每週業績週報、拜訪後寫紀錄、客訴回覆 mail。</p><p>不適合的例子：每次做法都不同的事，或一年只做一次的事。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s8">
+      <h2 class="kai"><span class="sn hand">8</span><span class="tt">自己架一套</span><small class="tm">第 8 段 · 10 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>軟體裝好、看板架好之後，<span class="mk">日常只要會下指令和按審核</span>；安裝請 IT 協助。</p>
+
+      <div class="nc blue">
+        <h3>先認識 2 個詞</h3>
+        <ul>
+          <li><b>本機</b>：就是你自己的電腦。看板和資料都放在本機，不會傳到外面。</li>
+          <li><b>localhost</b>：瀏覽器打開「自己電腦上的網頁」時用的網址，別人連不到。</li>
+        </ul>
+      </div>
+
+      <figure class="ill"><img src="assets/img/ai-team/l8.webp" alt="安裝示意：業務和 IT 人偶一起組裝看板" loading="lazy" width="1200" height="669"><figcaption>第一次安裝找 IT 一起做，之後自己用。</figcaption></figure>
+
+      <h3 class="ph"><i>做</i>需要準備的 4 樣東西</h3>
+      <div class="x"><table class="tbl">
+        <tr><th>項目</th><th>用途</th><th>誰來裝</th></tr>
+        <tr><td>GitHub Copilot 桌面 App</td><td>跟總管、各組 AI 對話</td><td>IT 協助申請帳號與安裝</td></tr>
+        <tr><td>MongoDB（資料庫）</td><td>存放所有工作的狀態</td><td>IT 安裝</td></tr>
+        <tr><td>工作儀表板程式</td><td>把資料庫的內容顯示成網頁</td><td>請 AI 依本課架構建立，IT 確認</td></tr>
+        <tr><td>Skill 說明書</td><td>讓 AI 照固定做法工作</td><td>自己慢慢累積</td></tr>
+      </table></div>
+
+      <div class="prompt"><div class="prompt-h"><b>第一次啟用：請總管建立團隊</b><small>App 裝好後貼給 AI</small></div><pre>你是 AI 總管理者。
+1. 我的工作分成這幾組：＿＿、＿＿、＿＿。每組設一個 AI 小組長。
+2. 我只對你下指令，你再交給小組長，小組長交給組員。
+3. 每件工作要有編號，狀態寫進工作看板。
+4. 做完送審，只有我能按完成。
+先提出你的規劃，我核准後再開始。</pre></div>
+
+      <div class="nc orange">
+        <h3>資料安全 3 原則</h3>
+        <ul class="checks warn">
+          <li>客戶個資（姓名、電話、身分證號）不要貼給 AI，先改成代號。</li>
+          <li>看板只放在自己電腦，不要分享網址給外部。</li>
+          <li>不確定能不能用，先問主管或 IT。</li>
+        </ul>
+      </div>
+
+      <div class="ex" id="ex6">
+        <h3><span class="no hand">練習<b>6</b></span>準備清單</h3>
+        <p>找 IT 之前，先把這張清單填好，溝通會快很多。</p>
+        <ul class="checks">
+          <li>我要分幾組？每組叫什麼？（練習 1 的答案）</li>
+          <li>我的電腦能不能安裝軟體？（問 IT）</li>
+          <li>公司允許用哪個 AI 帳號？（問主管或 IT）</li>
+          <li>第一件想交辦的工作是什麼？（練習 2 的答案）</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seg" id="help">
+      <h2 class="kai"><span class="sn hand">?</span><span class="tt">卡住怎麼辦</span><small class="tm">隨時查</small></h2>
+      <p class="sum"><span class="tag">一句話</span>照「先試這個」做；還是不行，再看右邊那欄。</p>
+      <div class="x"><table class="tbl help">
+        <tr><th>狀況</th><th>先試這個</th><th>還是不行</th></tr>
+        <tr><td>AI 一直問小事</td><td>跟它說「小事你自己決定，不用問我」。</td><td>寫進總管的規則，以後都照這樣做。</td></tr>
+        <tr><td>AI 沒先給規劃就做了</td><td>說「先停，給我看規劃」。</td><td>在每則交辦最後都加「先提出你的規劃」。</td></tr>
+        <tr><td>看板沒有更新</td><td>按 F5 重新整理網頁。</td><td>看板上方的「MongoDB 即時連線」不是綠燈，請 IT 檢查資料庫有沒有開。</td></tr>
+        <tr><td>成果和想的不一樣</td><td>按「退回」，寫清楚哪裡要改。</td><td>回頭檢查交辦：目標、資料、格式有沒有寫清楚。</td></tr>
+        <tr><td>忘記某件工作在做什麼</td><td>在看板找編號，點卡片看細節。</td><td>問總管：「T-013 現在進度？」</td></tr>
+      </table></div>
+    </section>
+
+    <section class="seg recap" id="recap">
+      <h2 class="kai"><span class="sn hand">✓</span><span class="tt">重點回顧</span></h2>
+      <ul>
+        <li>工作多了，不要全丟在一個對話；交給 AI 團隊：你 → 總管 → 小組長 → 組員。</li>
+        <li>交辦寫清楚目標、資料、格式，最後一定加「先提出你的規劃」。</li>
+        <li>每件工作有編號，在看板上從待辦走到完成；只有你能按完成。</li>
+        <li>總管每 15 分鐘巡檢，只在需要你決定時才叫你。</li>
+        <li>重複做的事寫成 Skill，品質每次都一樣。</li>
+        <li>客戶個資不給 AI，看板只放自己電腦。</li>
+      </ul>
+      <p class="next">補充教材：看板上的 Sprint、Backlog、燃盡圖是什麼？請看 <a href="scrum-basics.html">Scrum 入門（45 分）</a>。</p>
+    </section>
+  </main>
+
+  <script>
+  (function(){
+    var nav=document.getElementById('side-toc'),btn=document.querySelector('.st-btn');if(!nav)return;
+    var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')),items=[];
+    links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)items.push({a:a,t:t,sub:a.classList.contains('sub')});});
+    function narrow(){return getComputedStyle(btn).display!=='none';}
+    function setOpen(v){nav.classList.toggle('open',v);btn.setAttribute('aria-expanded',v?'true':'false');}
+    btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!nav.classList.contains('open'));});
+    nav.addEventListener('click',function(e){if(e.target.closest('a')&&narrow())setOpen(false);});
+    document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target))setOpen(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);btn.focus();}});
+    var tick=0;
+    function spy(){
+      tick=0;nav.style.setProperty('--st-top',narrow()?'':Math.max(72,112-scrollY)+'px');var line=innerHeight*.3,main=null,sub=null;
+      items.forEach(function(it){var r=it.t.getBoundingClientRect();
+        if(it.sub){if(r.top<=line&&r.bottom>line)sub=it;}else if(r.top<=line)main=it;});
+      if(!main)main=items[0];
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)main=items[items.length-1],sub=null;
+      items.forEach(function(it){var on=it===main||it===sub;it.a.classList.toggle('on',on);if(on)it.a.setAttribute('aria-current','true');else it.a.removeAttribute('aria-current');});
+      var a=(sub||main).a,nt=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+      if(ar.top<nt.top+40||ar.bottom>nt.bottom-10)nav.scrollTop+=ar.top-nt.top-nav.clientHeight/2;
+    }
+    addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(spy);},{passive:true});
+    addEventListener('resize',spy);spy();
+  })();
+  </script>
+  <script src="assets/nav.js"></script><script src="assets/lesson.js"></script>
+</body>
+</html>
