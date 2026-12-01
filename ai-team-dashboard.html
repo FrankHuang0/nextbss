@@ -198,7 +198,8 @@
     .nt-page ol.steps>li{padding-left:44px}
     .nt-page .sk .hint{display:block}
   }
-  .nt-page figure.ill{margin:18px 0 22px}
+  .nt-page figure.ill{margin:18px auto 22px;max-width:50%}
+  @media (max-width:720px){.nt-page figure.ill{max-width:100%}}
   .nt-page figure.ill img,.nt-page figure.ill video{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--n-tline);background:var(--n-paper)}
   .nt-page figure.ill figcaption{margin-top:6px;color:var(--n-muted);font-size:.92rem;text-align:center}
   .nt-page figure.ill.shot img{border-color:var(--n-code-line)}
@@ -210,13 +211,13 @@
     <p class="st-h kai">目錄<small>70 分</small></p>
     <ol>
       <li><a href="#top"><b class="hand">↑</b><span>開頭</span></a></li>
-      <li><a href="#s1"><b class="hand">1</b><span>為什麼要 AI 團隊</span><em>8 分</em></a></li>
-      <li><a href="#s2"><b class="hand">2</b><span>團隊怎麼分工</span><em>10 分</em></a><a class="sub" href="#ex1">練習 1　把工作分組</a></li>
-      <li><a href="#s3"><b class="hand">3</b><span>怎麼交辦</span><em>10 分</em></a><a class="sub" href="#ex2">練習 2　寫一則交辦</a></li>
-      <li><a href="#s4"><b class="hand">4</b><span>工作儀表板導覽</span><em>8 分</em></a><a class="sub" href="#ex3">練習 3　看板找答案</a></li>
-      <li><a href="#s5"><b class="hand">5</b><span>工作從頭到尾</span><em>10 分</em></a><a class="sub" href="#ex4">練習 4　排出順序</a></li>
-      <li><a href="#s6"><b class="hand">6</b><span>自動巡檢</span><em>6 分</em></a></li>
-      <li><a href="#s7"><b class="hand">7</b><span>Skill 說明書</span><em>8 分</em></a><a class="sub" href="#ex5">練習 5　寫一個 Skill</a></li>
+      <li><a href="#s1"><b class="hand">1</b><span>你平常怎麼用 AI</span><em>6 分</em></a></li>
+      <li><a href="#s2"><b class="hand">2</b><span>用久了的 3 個麻煩</span><em>6 分</em></a></li>
+      <li><a href="#s3"><b class="hand">3</b><span>解法：組 AI 團隊</span><em>10 分</em></a><a class="sub" href="#ex1">練習 1　把工作分組</a></li>
+      <li><a href="#s4"><b class="hand">4</b><span>怎麼交辦</span><em>10 分</em></a><a class="sub" href="#ex2">練習 2　寫一則交辦</a></li>
+      <li><a href="#s5"><b class="hand">5</b><span>工作儀表板導覽</span><em>8 分</em></a><a class="sub" href="#ex3">練習 3　看板找答案</a></li>
+      <li><a href="#s6"><b class="hand">6</b><span>工作從頭到尾</span><em>10 分</em></a><a class="sub" href="#ex4">練習 4　排出順序</a></li>
+      <li><a href="#s7"><b class="hand">7</b><span>自動巡檢＋Skill</span><em>10 分</em></a><a class="sub" href="#ex5">練習 5　寫一個 Skill</a></li>
       <li><a href="#s8"><b class="hand">8</b><span>自己架一套</span><em>10 分</em></a><a class="sub" href="#ex6">練習 6　準備清單</a></li>
       <li class="st-gap"><a href="#help"><b class="hand">?</b><span>卡住怎麼辦</span><em>查表</em></a></li>
       <li><a href="#recap"><b class="hand">✓</b><span>重點回顧</span></a></li>
@@ -225,70 +226,113 @@
   <header id="top">
     <p class="kick">第 3 級 · 進階 · 自學</p>
     <h1 class="kai">AI 團隊協作<br>與工作儀表板</h1>
-    <p class="sub">8 段，帶你看懂怎麼把工作交給一群 AI，再用一張看板盯進度。</p>
+    <p class="sub">8 段，跟著業務小美，從「平常怎麼用 AI」開始，一步步組出自己的 AI 團隊。</p>
     <p class="sum"><span class="tag">一句話</span>你只跟一個 AI 總管講話，<span class="mk">它幫你分派、追進度，做完送你審核</span>。</p>
     <aside class="sticky" aria-label="本課長度"><b class="hand">本課長度</b><span class="big hand">70<small>分</small></span><span>8 段 · 6 個練習</span></aside>
   </header>
   <main>
     <section class="seg" id="s1">
-      <h2 class="kai"><span class="sn hand">1</span><span class="tt">為什麼要 AI 團隊</span><small class="tm">第 1 段 · 8 分</small></h2>
-      <p class="sum"><span class="tag">一句話</span>工作一多，全部丟在同一個對話框會亂；分給一個團隊，你只要管結果。</p>
+      <h2 class="kai"><span class="sn hand">1</span><span class="tt">你平常怎麼用 AI</span><small class="tm">第 1 段 · 6 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>大部分人用 AI，是<span class="mk">問一句、拿一個答案</span>；一次做一件事，很好用。</p>
+
+      <h3 class="ph"><i>看</i>先看結果：學完這課，你也能這樣交辦</h3>
+      <figure class="ill"><video controls preload="none" playsinline poster="assets/img/ai-team/video-l1.webp" width="1280" height="720"><source src="assets/img/ai-team/video-l1.mp4" type="video/mp4">你的瀏覽器不能播放影片。</video><figcaption>主管一句話交辦，整個團隊動起來。（無聲，8 秒）</figcaption></figure>
+      <p>影片裡每個人偶是誰、在做什麼，現在看不懂沒關係。上完這課，第 8 段會再看一次。</p>
+
+      <div class="nc green">
+        <h3>本課主角：小美</h3>
+        <p>小美是業務，每天要拜訪客戶、做報價、回 mail、寫週報。她已經會用 AI，但只用來「問一句、拿一個答案」。</p>
+        <p>接下來每一段，都從小美遇到的事開始講。</p>
+      </div>
 
       <div class="nc blue">
-        <h3>先認識 3 個詞</h3>
+        <h3>先認識 2 個詞</h3>
         <ul>
           <li><b>AI 助理</b>：會聽懂中文、能幫你寫文件、查資料、做簡報的電腦程式。本課用的是 GitHub Copilot。</li>
           <li><b>對話（工作階段）</b>：你和 AI 的一個聊天視窗。一個對話記得自己聊過的內容，但不知道別的對話在做什麼。</li>
-          <li><b>Agent</b>：會自己動手做事的 AI。它不只回答，還會開檔案、改文件、跑程式。本課把它叫做「AI 同事」。</li>
         </ul>
       </div>
 
-      <h3 class="ph"><i>看</i>一個對話框，裝不下所有工作</h3>
-      <figure class="ill"><img src="assets/img/ai-team/l1.webp" alt="AI 團隊示意：人偶們各自負責一部分工作" loading="lazy" width="1200" height="669"><figcaption>工作全堆在一個人身上，很快就亂；分給團隊，各做各的。</figcaption></figure>
-      <p>一開始，大家都是開一個對話，什麼都丟進去：今天寫 mail、明天做簡報、後天查資料。</p>
-      <p>工作一多就出問題：</p>
-      <div class="duo">
-        <div><h4>全部丟在一個對話</h4><p>不同工作的訊息穿插在一起，往回找很累。</p><p>AI 也會搞混：把 A 案的資料用到 B 案。</p><p>你記不得哪件做完、哪件還在等。</p></div>
-        <div class="good"><h4>交給一個 AI 團隊</h4><p>每件工作有自己的對話，不會混在一起。</p><p>你只跟<span class="mk">一個總管</span>講話，它幫你分派。</p><p>所有進度集中在一張看板，一眼看完。</p></div>
-      </div>
+      <h3 class="ph"><i>看</i>小美平常這樣用 AI</h3>
+      <figure class="ill"><img src="assets/img/ai-team/mei-1.webp" alt="小美坐在桌前，對著一台筆電問問題，旁邊出現一份文件" loading="lazy" width="1200" height="670"><figcaption>一次問一件事，答案馬上來。</figcaption></figure>
+      <div class="x"><table class="tbl">
+        <tr><th>用法</th><th>小美怎麼說</th><th>AI 給她什麼</th></tr>
+        <tr><td>問問題</td><td>「5G 和 4G 方案差在哪？用 3 點說明。」</td><td>3 點說明</td></tr>
+        <tr><td>寫 mail</td><td>「幫我回覆客戶，說報價下週一給。」</td><td>一封 mail 草稿</td></tr>
+        <tr><td>整理資料</td><td>「把這 20 筆拜訪紀錄依客戶分類。」</td><td>一張整理好的表</td></tr>
+        <tr><td>想點子</td><td>「給我 5 個年終促銷的標題。」</td><td>5 個標題</td></tr>
+      </table></div>
+      <p>這樣用的共同點：<b>一次一件事，做完就結束</b>。事情少的時候，這樣完全夠用。</p>
 
-      <h3 class="ph"><i>看</i>8 秒影片：一句話交辦，整個團隊動起來</h3>
-      <figure class="ill"><video controls preload="none" playsinline poster="assets/img/ai-team/video-l1.webp" width="1280" height="720"><source src="assets/img/ai-team/video-l1.mp4" type="video/mp4">你的瀏覽器不能播放影片。</video><figcaption>主管把工作交給總管，總管分給各組，組員坐下來開工；柴犬是來看熱鬧的。（無聲，8 秒）</figcaption></figure>
-      <p class="note">本課的圖片和影片，都是用 Google Flow 以 AI 產生的示意畫面。</p>
-
-      <h3 class="ph"><i>檢查</i>小測驗</h3>
+      <h3 class="ph"><i>檢查</i>想一想</h3>
       <ul class="checks">
-        <li>說得出「對話」和「Agent」差在哪。</li>
-        <li>說得出全部丟在一個對話框，會有哪 2 個麻煩。</li>
+        <li>你最常用 AI 做哪 3 件事？</li>
+        <li>你有沒有在同一個對話框裡，問過好幾件不相關的事？</li>
       </ul>
-      <details class="ref"><summary>為什麼 A 案的資料會跑到 B 案？（點開看答案）</summary>
-        <div class="ref-b"><p>同一個對話裡，AI 會參考前面聊過的所有內容。兩個案子混在一起，它就可能拿錯資料。</p><p>一件工作一個對話，就不會互相干擾。</p></div>
-      </details>
+      <p class="note">本課的圖片和影片，都是用 Google Flow 以 AI 產生的示意畫面。</p>
     </section>
 
     <section class="seg" id="s2">
-      <h2 class="kai"><span class="sn hand">2</span><span class="tt">團隊怎麼分工</span><small class="tm">第 2 段 · 10 分</small></h2>
-      <p class="sum"><span class="tag">一句話</span>你 → 總管 → 小組長 → 組員，一層管一層，你只要對總管下指令。</p>
+      <h2 class="kai"><span class="sn hand">2</span><span class="tt">用久了的 3 個麻煩</span><small class="tm">第 2 段 · 6 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>工作一多、一次交辦好幾件，<span class="mk">一個對話框就開始亂</span>。</p>
+
+      <h3 class="ph"><i>看</i>小美的週一</h3>
+      <p>週一早上，小美在同一個對話框裡，一口氣交辦 5 件事：甲客戶的報價、乙客戶的提案簡報、上週週報、活動報名名單、一封客訴回覆 mail。</p>
+      <figure class="ill"><img src="assets/img/ai-team/mei-2.webp" alt="小美被好幾台筆電、一堆文件和纏在一起的便利貼包圍，抱著頭很苦惱" loading="lazy" width="1200" height="670"><figcaption>到了週三，事情全纏在一起。</figcaption></figure>
+      <p>到了週三，她遇到 3 個麻煩：</p>
+      <ol class="steps">
+        <li><b>對話混在一起</b>：5 件事的訊息穿插，往回找很累。<span class="see"><b>更糟的是</b>AI 把甲客戶的價格，用進乙客戶的簡報。</span></li>
+        <li><b>忘記進度</b>：哪件做完、哪件還在等，要一直往上翻。<span class="see"><b>結果</b>週報忘了交，主管來問才想起來。</span></li>
+        <li><b>品質不一樣</b>：同樣是回 mail，這次有「結論先講」，下次又忘了交代。<span class="see"><b>結果</b>每次都要重講一遍規則。</span></li>
+      </ol>
+
+      <details class="ref"><summary>為什麼甲客戶的價格會跑到乙客戶？（點開看答案）</summary>
+        <div class="ref-b"><p>同一個對話裡，AI 會參考前面聊過的所有內容。兩個案子混在一起，它就可能拿錯資料。</p><p>一件工作一個對話，就不會互相干擾。</p></div>
+      </details>
+
+      <h3 class="ph"><i>檢查</i>想一想</h3>
+      <ul class="checks">
+        <li>這 3 個麻煩，你遇過哪一個？</li>
+        <li>說得出「對話混在一起」為什麼會讓 AI 拿錯資料。</li>
+      </ul>
+      <p class="note">下一段：小美怎麼解決這 3 個麻煩。</p>
+    </section>
+
+    <section class="seg" id="s3">
+      <h2 class="kai"><span class="sn hand">3</span><span class="tt">解法：組一個 AI 團隊</span><small class="tm">第 3 段 · 10 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>一件工作一個對話，再請一個總管來管；<span class="mk">你 → 總管 → 小組長 → 組員</span>，你只對總管下指令。</p>
+
+      <h3 class="ph"><i>看</i>小美的改變</h3>
+      <p>主管建議小美：「把 AI 當成一個團隊來用。」她設了 1 個 AI 總管，底下分 3 組：客戶組、簡報組、報告組。從此她只跟總管講話。</p>
 
       <div class="nc blue">
-        <h3>先認識 3 個角色</h3>
+        <h3>先認識 4 個詞</h3>
         <ul>
+          <li><b>Agent</b>：會自己動手做事的 AI。它不只回答，還會開檔案、改文件、跑程式。本課把它叫做「AI 同事」。</li>
           <li><b>總管</b>：你唯一要講話的 AI。它收下你的需求，交給對的小組，最後把成果整理給你。</li>
           <li><b>小組長</b>：每一組有一個 AI 組長。它把工作拆小、派給組員、檢查品質，再回報總管。</li>
-          <li><b>組員</b>：實際動手做事的 AI，例如寫文件、做簡報、查資料。一件工作一個組員。</li>
+          <li><b>組員</b>：實際動手做事的 AI。一件工作一個組員，各自有自己的對話。</li>
         </ul>
       </div>
 
+      <figure class="ill"><img src="assets/img/ai-team/l1.webp" alt="AI 團隊示意：人偶們各自負責一部分工作" loading="lazy" width="1200" height="669"><figcaption>工作不再堆在一個人身上，分給團隊，各做各的。</figcaption></figure>
+
+      <h3 class="ph"><i>看</i>3 個麻煩，團隊怎麼解</h3>
+      <div class="x"><table class="tbl">
+        <tr><th>麻煩</th><th>團隊的做法</th></tr>
+        <tr><td>對話混在一起</td><td>一件工作一個組員、一個對話，不會互相干擾。</td></tr>
+        <tr><td>忘記進度</td><td>所有進度寫在同一張看板，打開就看到（第 5 段）。</td></tr>
+        <tr><td>品質不一樣</td><td>組長先檢查再交給你；固定做法寫成說明書（第 7 段）。</td></tr>
+      </table></div>
+
       <h3 class="ph"><i>看</i>像一間小公司</h3>
       <figure class="ill"><img src="assets/img/ai-team/l2.webp" alt="團隊分工示意：主管、小組長和組員人偶" loading="lazy" width="1200" height="669"><figcaption>你是老闆，只跟總管講話；總管再找各組組長。</figcaption></figure>
-      <p>把工作依「內容」分成幾組，每組一個組長。下表是一個例子，你可以照自己的工作改：</p>
+      <p>依「工作內容」分組，每組一個組長。小美是這樣分的：</p>
       <div class="x"><table class="tbl">
         <tr><th>組別</th><th>負責什麼</th><th>例子</th></tr>
-        <tr><td>A 資料組</td><td>資料整理、需求文件</td><td>把一堆 Excel 整理成一份清單</td></tr>
-        <tr><td>B 簡報組</td><td>簡報、對外說明</td><td>做客戶提案簡報</td></tr>
-        <tr><td>C 進度組</td><td>週報、月報</td><td>彙整本週大家做了什麼</td></tr>
-        <tr><td>D 行政組</td><td>行政、表單</td><td>整理活動報名名單</td></tr>
-        <tr><td>E 知識組</td><td>教材、知識整理</td><td>把產品說明做成教學網頁</td></tr>
+        <tr><td>客戶組</td><td>報價、拜訪紀錄</td><td>做客戶的報價比較表</td></tr>
+        <tr><td>簡報組</td><td>提案簡報、對外說明</td><td>做乙客戶的提案簡報</td></tr>
+        <tr><td>報告組</td><td>週報、業績統計</td><td>彙整本週拜訪了幾家客戶</td></tr>
       </table></div>
 
       <div class="nc green">
@@ -310,14 +354,17 @@
 （繼續列）
 請幫我依工作內容分成 3～5 組，每組取一個名字，並說明這組負責什麼。用表格回答。</pre></div>
         <details class="ref"><summary>參考答案（做完再點開）</summary>
-          <div class="ref-b"><p>例如：客戶組（拜訪紀錄、報價）、簡報組（提案簡報）、報告組（週報、業績統計）。</p><p>分組沒有標準答案，原則是「同一組的工作，用到的資料和規則差不多」。</p></div>
+          <div class="ref-b"><p>例如小美的分法：客戶組（報價、拜訪紀錄）、簡報組（提案簡報）、報告組（週報、業績統計）。</p><p>分組沒有標準答案，原則是「同一組的工作，用到的資料和規則差不多」。</p></div>
         </details>
       </div>
     </section>
 
-    <section class="seg" id="s3">
-      <h2 class="kai"><span class="sn hand">3</span><span class="tt">怎麼交辦：先規劃，再動工</span><small class="tm">第 3 段 · 10 分</small></h2>
+    <section class="seg" id="s4">
+      <h2 class="kai"><span class="sn hand">4</span><span class="tt">怎麼交辦：先規劃，再動工</span><small class="tm">第 4 段 · 10 分</small></h2>
       <p class="sum"><span class="tag">一句話</span>指令可以很短，但一定要 AI <span class="mk">先提規劃給你看，你點頭了才做</span>。</p>
+
+      <h3 class="ph"><i>看</i>小美要一份報價比較表</h3>
+      <p>甲客戶在 3 個方案之間猶豫，小美想做一張比較表給客戶看。以前她直接打「幫我做比較表」，AI 做出來的常常不是她要的。這次她改用下面的方法。</p>
 
       <div class="nc blue">
         <h3>先認識 2 個詞</h3>
@@ -331,9 +378,9 @@
 
       <h3 class="ph"><i>看</i>好的交辦有 4 個部分</h3>
       <ol class="steps">
-        <li><b>要做什麼</b>：一句話講清楚目標。<span class="see"><b>例如</b>「做一份給客戶的方案比較表」。</span></li>
-        <li><b>資料在哪</b>：附上檔案，或說明去哪裡找。<span class="see"><b>例如</b>「方案資料在附件的型錄」。</span></li>
-        <li><b>要什麼格式</b>：表格、簡報、mail、網頁。<span class="see"><b>例如</b>「用表格，最多 5 欄」。</span></li>
+        <li><b>要做什麼</b>：一句話講清楚目標。<span class="see"><b>小美寫</b>「給甲客戶的 3 個方案比較表」。</span></li>
+        <li><b>資料在哪</b>：附上檔案，或說明去哪裡找。<span class="see"><b>小美寫</b>「方案資料在附件的型錄」。</span></li>
+        <li><b>要什麼格式</b>：表格、簡報、mail、網頁。<span class="see"><b>小美寫</b>「用表格，最多 5 欄」。</span></li>
         <li><b>先提規劃</b>：最後一定加這句。<span class="see"><b>AI 會回</b>一份規劃，等你說「好」才開始做。</span></li>
       </ol>
 
@@ -344,8 +391,8 @@
 先提出你的規劃，我核准後再開始。</pre></div>
 
       <div class="duo">
-        <div><h4>不好的交辦</h4><p>「幫我弄一下客戶資料。」</p><p>AI 不知道要弄成什麼，只能猜。</p></div>
-        <div class="good"><h4>好的交辦</h4><p>「把附件 20 位客戶依產業分組，做成表格。先提規劃。」</p><p>目標、資料、格式都有，還先看規劃。</p></div>
+        <div><h4>不好的交辦</h4><p>「幫我做一下比較表。」</p><p>AI 不知道比什麼、給誰看，只能猜。</p></div>
+        <div class="good"><h4>好的交辦</h4><p>「給甲客戶比較附件 3 個方案的月租、速度、合約期，做成表格。先提規劃。」</p><p>目標、資料、格式都有，還先看規劃。</p></div>
       </div>
 
       <div class="nc orange">
@@ -371,9 +418,12 @@
       </div>
     </section>
 
-    <section class="seg" id="s4">
-      <h2 class="kai"><span class="sn hand">4</span><span class="tt">工作儀表板導覽</span><small class="tm">第 4 段 · 8 分</small></h2>
+    <section class="seg" id="s5">
+      <h2 class="kai"><span class="sn hand">5</span><span class="tt">工作儀表板導覽</span><small class="tm">第 5 段 · 8 分</small></h2>
       <p class="sum"><span class="tag">一句話</span>所有 AI 在做什麼，都寫在同一張網頁看板上，<span class="mk">打開就看到最新進度</span>。</p>
+
+      <h3 class="ph"><i>看</i>小美的週二早上</h3>
+      <p>以前小美要翻好幾個對話，才知道事情做到哪。現在她打開看板，10 秒就看完：報價比較表在進行中，週報在等她審核。</p>
 
       <div class="nc blue">
         <h3>先認識 3 個詞</h3>
@@ -385,7 +435,7 @@
       </div>
 
       <h3 class="ph"><i>看</i>看板長這樣</h3>
-      <figure class="ill shot"><img src="assets/img/ai-team/dashboard.webp" alt="工作儀表板畫面：上方是本週目標和 4 個數字，中間是每日站會和本週工作，下方是待辦清單、成果和回顧" loading="lazy" width="1240" height="940"><figcaption>實際畫面（工作名稱已換成範例）。</figcaption></figure>
+      <figure class="ill shot"><a href="assets/img/ai-team/dashboard.webp" target="_blank" rel="noopener"><img src="assets/img/ai-team/dashboard.webp" alt="工作儀表板畫面：上方是本週目標和 4 個數字，中間是每日站會和本週工作，下方是待辦清單、成果和回顧" loading="lazy" width="1240" height="940"></a><figcaption>實際畫面（工作名稱已換成範例）。點圖可看大圖。</figcaption></figure>
       <div class="x"><table class="tbl">
         <tr><th>區塊</th><th>告訴你什麼</th><th>你要做什麼</th></tr>
         <tr><td>Sprint 目標（黃色長條）</td><td>這一週最重要的一件事</td><td>週一寫一句話</td></tr>
@@ -412,37 +462,38 @@
       </div>
     </section>
 
-    <section class="seg" id="s5">
-      <h2 class="kai"><span class="sn hand">5</span><span class="tt">一件工作從頭到尾</span><small class="tm">第 5 段 · 10 分</small></h2>
+    <section class="seg" id="s6">
+      <h2 class="kai"><span class="sn hand">6</span><span class="tt">一件工作從頭到尾</span><small class="tm">第 6 段 · 10 分</small></h2>
       <p class="sum"><span class="tag">一句話</span>每件工作都有編號，從「待辦」一路走到「完成」；<span class="mk">只有你能按「完成」</span>。</p>
 
       <div class="nc blue">
         <h3>先認識 2 個詞</h3>
         <ul>
-          <li><b>工作編號</b>：每件工作一個號碼，例如 T-013。跟 AI 說「T-013 改一下」，它就知道是哪件，不用重講一次。</li>
+          <li><b>工作編號</b>：每件工作一個號碼，例如 T-021。跟 AI 說「T-021 改一下」，它就知道是哪件，不用重講一次。</li>
           <li><b>送審</b>：AI 做完不能自己說完成，要先送給你看。你按「通過」才算完成，按「退回」它就重做。</li>
         </ul>
       </div>
 
       <figure class="ill"><img src="assets/img/ai-team/l5.webp" alt="工作流程示意：便利貼一格一格往右移" loading="lazy" width="1200" height="669"><figcaption>工作像便利貼，一格一格往右移。</figcaption></figure>
 
-      <h3 class="ph"><i>看</i>5 個關卡</h3>
+      <h3 class="ph"><i>看</i>跟著小美的報價比較表走 5 關</h3>
       <ol class="steps">
-        <li><b>交辦</b>：你跟總管說要做什麼。<span class="see"><b>看板上</b>多一張卡片，拿到編號，例如 T-013。</span></li>
-        <li><b>待辦</b>：總管排進本週，交給某一組。<span class="see"><b>看板上</b>卡片在「本週工作」，標著哪一組。</span></li>
+        <li><b>交辦</b>：小美跟總管說要做比較表。<span class="see"><b>看板上</b>多一張卡片，拿到編號 T-021。</span></li>
+        <li><b>待辦</b>：總管排進本週，交給客戶組。<span class="see"><b>看板上</b>卡片在「本週工作」，標著客戶組。</span></li>
         <li><b>進行中</b>：組員開始做。<span class="see"><b>看板上</b>卡片移到「進行中」。</span></li>
-        <li><b>送審</b>：做完了，組長檢查過，送給你。<span class="see"><b>看板上</b>卡片變黃色，排到最前面，有「通過／退回」按鈕。</span></li>
-        <li><b>完成</b>：你看過成果，按「通過」。<span class="see"><b>看板上</b>完成數加 1，成果出現在「成果 Increment」。</span></li>
+        <li><b>送審</b>：做完了，組長檢查過，送給小美。<span class="see"><b>看板上</b>卡片變黃色，排到最前面，有「通過／退回」按鈕。</span></li>
+        <li><b>完成</b>：小美看過成果，按「通過」。<span class="see"><b>看板上</b>完成數加 1，成果出現在「成果 Increment」。</span></li>
       </ol>
+
+      <div class="nc orange">
+        <h3>中途被退回一次</h3>
+        <p>第一次送審時，小美發現表裡的月租還是舊價格。她按「退回」，寫：「T-021 退回，月租改用本月新價格」。</p>
+        <p>卡片回到「進行中」，組員改好再送審，小美才按「通過」。</p>
+        <p><b>為什麼 AI 不能自己按完成？</b>AI 可能做錯，或做的和你想的不一樣。由你最後把關，錯誤才不會流到客戶手上。</p>
+      </div>
 
       <h3 class="ph"><i>看</i>8 秒影片：便利貼接力，最後主管蓋章</h3>
       <figure class="ill"><video controls preload="none" playsinline poster="assets/img/ai-team/video-l5.webp" width="1280" height="720"><source src="assets/img/ai-team/video-l5.mp4" type="video/mp4">你的瀏覽器不能播放影片。</video><figcaption>工作一棒接一棒往右傳，最後由主管蓋章才算完成。（無聲，8 秒）</figcaption></figure>
-
-      <div class="nc orange">
-        <h3>為什麼 AI 不能自己按完成</h3>
-        <p>AI 可能做錯，或做的和你想的不一樣。由你最後把關，錯誤才不會流到客戶手上。</p>
-        <p>退回時，直接說哪裡要改：「T-013 退回，第 3 頁的價格要用新的」。</p>
-      </div>
 
       <div class="ex" id="ex4">
         <h3><span class="no hand">練習<b>4</b></span>排出正確順序</h3>
@@ -454,58 +505,46 @@
       </div>
     </section>
 
-    <section class="seg" id="s6">
-      <h2 class="kai"><span class="sn hand">6</span><span class="tt">自動巡檢：AI 幫你盯</span><small class="tm">第 6 段 · 6 分</small></h2>
-      <p class="sum"><span class="tag">一句話</span>總管每 15 分鐘看一次看板，<span class="mk">只在需要你決定時才叫你</span>。</p>
+    <section class="seg" id="s7">
+      <h2 class="kai"><span class="sn hand">7</span><span class="tt">自動巡檢＋Skill：不用盯、不用重講</span><small class="tm">第 7 段 · 10 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>總管定時幫你看看板，<span class="mk">有事才叫你</span>；重複的工作寫成 Skill，<span class="mk">每次都照同一套做</span>。</p>
+
+      <h3 class="ph"><i>看</i>小美的週三</h3>
+      <p>週三小美整天在外面拜訪客戶，沒空看看板。總管每 15 分鐘巡一次，下午只傳了一則短訊息：「T-021 已送審，請審核。」</p>
+      <p>晚上回來，她想到：報價比較表每週都要做，乾脆把做法寫成一份說明書，以後 AI 照著做就好。</p>
 
       <div class="nc blue">
-        <h3>先認識 1 個詞</h3>
+        <h3>先認識 2 個詞</h3>
         <ul>
           <li><b>排程</b>：讓電腦在固定時間自動做一件事，像手機的鬧鐘。這裡是每 15 分鐘提醒總管「去看一下看板」。</li>
+          <li><b>Skill</b>：一份寫給 AI 看的說明書，記錄「這種工作要怎麼做」。用的時候打斜線加名字，例如 <code>/write-as-me</code>。</li>
         </ul>
       </div>
 
+      <h3 class="ph"><i>看</i>巡檢：總管每次做 3 件事</h3>
       <figure class="ill"><img src="assets/img/ai-team/l6.webp" alt="巡檢示意：人偶定時巡看工作" loading="lazy" width="1200" height="669"><figcaption>總管定時巡一圈，有狀況才回報。</figcaption></figure>
-
-      <h3 class="ph"><i>看</i>總管巡檢時做 3 件事</h3>
       <ul class="checks ok">
         <li>有組長送審了 → 通知你去看板審核。</li>
         <li>有工作卡關 → 先自己想辦法；真的需要你決定，才問你。</li>
         <li>都沒事 → 不打擾你。</li>
       </ul>
-      <p>回報一律簡短，3 行以內。你看一眼就知道要不要處理。</p>
-
       <div class="prompt"><div class="prompt-h"><b>設定巡檢的指令</b><small>給總管</small></div><pre>每 15 分鐘巡一次工作看板：
 1. 有送審的，通知我審核。
 2. 有卡關的，先自己處理；需要我決定才問我。
 3. 回報 3 行以內，沒事不用回報。</pre></div>
-    </section>
 
-    <section class="seg" id="s7">
-      <h2 class="kai"><span class="sn hand">7</span><span class="tt">Skill：AI 的工作說明書</span><small class="tm">第 7 段 · 8 分</small></h2>
-      <p class="sum"><span class="tag">一句話</span>同樣的事做第 2 次，就把做法寫成 Skill，<span class="mk">AI 每次都照同一套做</span>。</p>
-
-      <div class="nc blue">
-        <h3>先認識 1 個詞</h3>
-        <ul>
-          <li><b>Skill</b>：一份寫給 AI 看的說明書，記錄「這種工作要怎麼做」。用的時候打斜線加名字，例如 <code>/write-as-me</code>。</li>
-        </ul>
-      </div>
-
+      <h3 class="ph"><i>看</i>Skill：把做法寫成說明書</h3>
       <figure class="ill"><img src="assets/img/ai-team/l7.webp" alt="Skill 示意：把做法寫成說明書交給 AI" loading="lazy" width="1200" height="669"><figcaption>把做法寫成說明書，誰來做都一樣好。</figcaption></figure>
-
-      <h3 class="ph"><i>看</i>3 個常用的 Skill</h3>
-      <div class="x"><table class="tbl">
-        <tr><th>Skill</th><th>做什麼</th><th>什麼時候用</th></tr>
-        <tr><td>write-as-me</td><td>用你的語氣寫正式文件：結論先講、有表格、有依據</td><td>回覆主管、寫 mail、上報資料</td></tr>
-        <tr><td>report-styles</td><td>把資料做成有設計感的報告，8 種風格任選</td><td>月報、週報、提案（見 <a href="report-styles.html">工作報告風格包</a>）</td></tr>
-        <tr><td>duo-narrated-deck</td><td>幫簡報加上人偶語音導讀</td><td>做教材（見 <a href="duo-narrated-deck.html">人偶導讀簡報</a>）</td></tr>
-      </table></div>
-
       <div class="duo">
         <div><h4>沒有 Skill</h4><p>每次都要重講一次規則：「要用繁體、結論先講、加表格……」</p><p>講漏一條，成果就不一樣。</p></div>
         <div class="good"><h4>有 Skill</h4><p>只要說「/write-as-me 回覆主管的問題」。</p><p>規則都寫在說明書裡，每次品質一樣。</p></div>
       </div>
+      <div class="x"><table class="tbl">
+        <tr><th>常用 Skill</th><th>做什麼</th><th>什麼時候用</th></tr>
+        <tr><td>write-as-me</td><td>用你的語氣寫正式文件：結論先講、有表格、有依據</td><td>回覆主管、寫 mail、上報資料</td></tr>
+        <tr><td>report-styles</td><td>把資料做成有設計感的報告，8 種風格任選</td><td>月報、週報、提案（見 <a href="report-styles.html">工作報告風格包</a>）</td></tr>
+        <tr><td>duo-narrated-deck</td><td>幫簡報加上人偶語音導讀</td><td>做教材（見 <a href="duo-narrated-deck.html">人偶導讀簡報</a>）</td></tr>
+      </table></div>
 
       <div class="ex" id="ex5">
         <h3><span class="no hand">練習<b>5</b></span>找一件可以寫成 Skill 的事</h3>
@@ -516,7 +555,7 @@
 3. 
 請幫我寫成一個 Skill，以後我打 /＿＿ 你就照這個做法做。先給我看草稿。</pre></div>
         <details class="ref"><summary>參考答案（做完再點開）</summary>
-          <div class="ref-b"><p>適合的例子：每週業績週報、拜訪後寫紀錄、客訴回覆 mail。</p><p>不適合的例子：每次做法都不同的事，或一年只做一次的事。</p></div>
+          <div class="ref-b"><p>小美的例子：報價比較表，做法是「1. 比月租、速度、合約期 3 項；2. 價格用本月新價；3. 最後一列寫推薦方案和理由」。</p><p>其他適合的例子：每週業績週報、拜訪後寫紀錄、客訴回覆 mail。不適合的例子：每次做法都不同的事，或一年只做一次的事。</p></div>
         </details>
       </div>
     </section>
@@ -524,6 +563,18 @@
     <section class="seg" id="s8">
       <h2 class="kai"><span class="sn hand">8</span><span class="tt">自己架一套</span><small class="tm">第 8 段 · 10 分</small></h2>
       <p class="sum"><span class="tag">一句話</span>軟體裝好、看板架好之後，<span class="mk">日常只要會下指令和按審核</span>；安裝請 IT 協助。</p>
+
+      <h3 class="ph"><i>看</i>再看一次開頭的影片</h3>
+      <figure class="ill"><video controls preload="none" playsinline poster="assets/img/ai-team/video-l1.webp" width="1280" height="720"><source src="assets/img/ai-team/video-l1.mp4" type="video/mp4">你的瀏覽器不能播放影片。</video><figcaption>和第 1 段同一支影片。（無聲，8 秒）</figcaption></figure>
+      <p>現在你看得懂每一步了：</p>
+      <div class="x"><table class="tbl">
+        <tr><th>影片裡</th><th>就是</th></tr>
+        <tr><td>一開始交辦工作的男生</td><td>你</td></tr>
+        <tr><td>拿著夾板的助理</td><td>AI 總管</td></tr>
+        <tr><td>站成一排的 5 個人偶</td><td>各組小組長</td></tr>
+        <tr><td>坐下來開筆電的小人偶</td><td>組員</td></tr>
+        <tr><td>柴犬</td><td>來看熱鬧的，不是團隊成員</td></tr>
+      </table></div>
 
       <div class="nc blue">
         <h3>先認識 2 個詞</h3>
@@ -581,18 +632,18 @@
         <tr><td>AI 沒先給規劃就做了</td><td>說「先停，給我看規劃」。</td><td>在每則交辦最後都加「先提出你的規劃」。</td></tr>
         <tr><td>看板沒有更新</td><td>按 F5 重新整理網頁。</td><td>看板上方的「MongoDB 即時連線」不是綠燈，請 IT 檢查資料庫有沒有開。</td></tr>
         <tr><td>成果和想的不一樣</td><td>按「退回」，寫清楚哪裡要改。</td><td>回頭檢查交辦：目標、資料、格式有沒有寫清楚。</td></tr>
-        <tr><td>忘記某件工作在做什麼</td><td>在看板找編號，點卡片看細節。</td><td>問總管：「T-013 現在進度？」</td></tr>
+        <tr><td>忘記某件工作在做什麼</td><td>在看板找編號，點卡片看細節。</td><td>問總管：「T-021 現在進度？」</td></tr>
       </table></div>
     </section>
 
     <section class="seg recap" id="recap">
       <h2 class="kai"><span class="sn hand">✓</span><span class="tt">重點回顧</span></h2>
       <ul>
-        <li>工作多了，不要全丟在一個對話；交給 AI 團隊：你 → 總管 → 小組長 → 組員。</li>
+        <li>平常用 AI 是「一次一件事」；工作一多，一個對話框會混在一起、忘記進度、品質不一。</li>
+        <li>解法是組 AI 團隊：你 → 總管 → 小組長 → 組員，你只對總管下指令。</li>
         <li>交辦寫清楚目標、資料、格式，最後一定加「先提出你的規劃」。</li>
         <li>每件工作有編號，在看板上從待辦走到完成；只有你能按完成。</li>
-        <li>總管每 15 分鐘巡檢，只在需要你決定時才叫你。</li>
-        <li>重複做的事寫成 Skill，品質每次都一樣。</li>
+        <li>總管每 15 分鐘巡檢，有事才叫你；重複做的事寫成 Skill，品質每次都一樣。</li>
         <li>客戶個資不給 AI，看板只放自己電腦。</li>
       </ul>
       <h3 class="ph"><i>附件</i>建置說明書：請 AI 幫你架一套看板</h3>

@@ -198,7 +198,8 @@
     .nt-page ol.steps>li{padding-left:44px}
     .nt-page .sk .hint{display:block}
   }
-  .nt-page figure.ill{margin:18px 0 22px}
+  .nt-page figure.ill{margin:18px auto 22px;max-width:50%}
+  @media (max-width:720px){.nt-page figure.ill{max-width:100%}}
   .nt-page figure.ill img,.nt-page figure.ill video{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--n-tline);background:var(--n-paper)}
   .nt-page figure.ill figcaption{margin-top:6px;color:var(--n-muted);font-size:.92rem;text-align:center}
   .nt-page figure.ill.shot img{border-color:var(--n-code-line)}
