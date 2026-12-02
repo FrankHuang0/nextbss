@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="認識 Context Engineering，學會應用於 C++ 轉 Java，並比較 LLM Wiki 與 GraphRAG。">
+  <title>Context Engineering｜從概念到系統重構</title>
+  <script src="assets/site.js"></script><link rel="stylesheet" href="assets/style.css">
+  <style>
+    .ce-page .ce-chapter,.ce-page .ce-reading,.ce-page .ce-sources{scroll-margin-top:16px}
+    .ce-page .chapter-label{color:var(--pt);font-size:1rem;font-weight:700}
+    .ce-page .answer,.ce-page .good{background:var(--tint2);border:1px solid var(--tline);border-radius:8px;padding:12px 16px}
+    .ce-page .bridge{border-top:1px dashed var(--line);margin-top:22px;padding-top:12px}
+    .ce-page .bridge b{color:var(--pt);margin-right:8px}
+    .ce-page .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .ce-page .chips span{background:var(--tint);border-radius:6px;padding:4px 10px}
+    .ce-page .chips i{font-style:normal;color:var(--pt)}
+    .ce-page .steps li{padding:4px 0}
+    .ce-page .steps li>b{display:block;color:var(--strong)}
+    .ce-page .diagram svg,.ce-page .hero-figure svg{display:block;width:100%;height:auto}
+    .ce-page .diagram svg{min-width:640px}
+    .ce-page .diagram figcaption,.ce-page .hero-figure figcaption{font-size:.8rem;margin-top:6px}
+    .ce-page .diagram figcaption{color:#4d5d72}
+    [data-theme="dark"] .ce-page .diagram a{color:#174fa7}
+    [data-theme="dark"] .ce-page .diagram a:hover{color:#0a357d}
+    .ce-page .hero-figure{margin:20px 0 0;padding:16px;background:#12345a;border-radius:8px}
+    .ce-page .hero-figure figcaption{color:#fff}
+    .ce-page .x table{min-width:520px}
+    .ce-page .ce-sources li{overflow-wrap:anywhere;margin:8px 0}
+    @media(max-width:700px){.ce-page .diagram::before{content:"← 圖解可左右滑動 →";position:sticky;left:0;display:block;color:#4d5d72;font-size:.8rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{.ce-page>header{display:block;color:#111;background:#fff}.ce-page>header p{color:#111}.ce-page .card{break-inside:auto}}
+  </style>
+</head>
+<body class="ce-page">
+  <header id="top">
+    <h1>Context Engineering</h1>
+    <p>不只把問題問好，也要把模型「此刻需要的材料」準備好。</p>
+    <p><strong>本課一句話：</strong>Context Engineering 是為每一步挑選、整理和更新恰當上下文，讓模型能可靠完成任務；下面會從日常問答走到 C++→Java 重構，再比較 LLM Wiki 與 GraphRAG。</p>
+    <div class="stats"><span>第 4 級 · 專題</span><span>約 45 分（自學）</span><span>9 章</span></div>
+  </header>
+  <main>
+    <nav class="card" aria-label="本課目錄"><ul class="toc">
+    <li><a href="#top"><span>課程開場</span></a></li>
+    <li><a href="#c1"><span>Context Engineering 是什麼</span></a></li>
+    <li><a href="#c2"><span>上下文有哪些材料</span></a></li>
+    <li><a href="#c3"><span>為什麼要管理上下文</span></a></li>
+    <li><a href="#c4"><span>可重複的工作流程</span></a></li>
+    <li><a href="#c5"><span>四種整理方法</span></a></li>
+    <li><a href="#c6"><span>C++ 系統重構為 Java</span></a></li>
+    <li><a href="#c7"><span>程式片段與驗證</span></a></li>
+    <li><a href="#c8"><span>CE、LLM Wiki、GraphRAG</span></a></li>
+    <li><a href="#c9"><span>選擇、搭配與檢查表</span></a></li>
+    <li><a href="#recap"><span>重點回顧</span></a></li>
+    <li><a href="#sources"><span>參考來源</span></a></li>
+  
+<li><a href="#faq"><span>常見問題</span></a></li></ul></nav>
+<section class="card ce-reading">
+  <h2>閱讀方式</h2>
+  <p>學完你會：整理任務上下文、以測試驗證 C++ 到 Java 的重構，並辨別 Context Engineering、LLM Wiki 與 GraphRAG 的分工。</p>
+  <p>先懂概念，再學整理方法；接著看一個 C++ 重構案例，最後比較三種知識工具。每章都有一句重點、圖解或範例，以及通往下一章的提示。</p>
+<figure class="hero-figure">
+    <svg viewBox="0 0 600 220" role="img" aria-label="從任務、精選上下文、模型處理到驗證結果的循環">
+      <defs><marker id="heroArrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#dbe9ff"/></marker></defs>
+      <g font-family="sans-serif" text-anchor="middle">
+        <rect x="14" y="70" width="120" height="76" rx="14" fill="#fff" opacity=".97"/><text x="74" y="101" fill="#12345a" font-size="18" font-weight="700">任務目標</text><text x="74" y="125" fill="#52657d" font-size="14">要解決什麼？</text>
+        <rect x="170" y="55" width="150" height="106" rx="14" fill="#dff6f2"/><text x="245" y="91" fill="#075f63" font-size="18" font-weight="700">精選上下文</text><text x="245" y="117" fill="#245b60" font-size="14">只帶需要的材料</text><text x="245" y="140" fill="#245b60" font-size="14">來源、指令、範例</text>
+        <rect x="356" y="70" width="98" height="76" rx="14" fill="#fff" opacity=".97"/><text x="405" y="101" fill="#12345a" font-size="18" font-weight="700">模型</text><text x="405" y="125" fill="#52657d" font-size="14">下一步行動</text>
+        <rect x="490" y="70" width="96" height="76" rx="14" fill="#fff3d4"/><text x="538" y="101" fill="#674d0b" font-size="18" font-weight="700">驗證</text><text x="538" y="125" fill="#674d0b" font-size="14">測試／查證</text>
+        <g fill="none" stroke="#dbe9ff" stroke-width="3" marker-end="url(#heroArrow)"><path d="M138 108H164"/><path d="M324 108H350"/><path d="M458 108H484"/></g>
+        <path d="M536 154 C510 206 272 207 245 166" fill="none" stroke="#a9d8d1" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#heroArrow)"/>
+        <text x="388" y="197" fill="#e1f4ef" font-size="13">檢查結果後，更新下一輪材料</text>
+      </g>
+    </svg>
+    <figcaption>示意圖：不是一次寫完提示詞，而是隨任務進展調整工作材料。</figcaption>
+  </figure>
+</section>
+
+<section class="card ce-chapter" id="c1">
+  <p class="chapter-label">第 1 章｜先建立直覺</p>
+  <h2>Context Engineering 是幫模型準備「這一步用得到的材料」</h2>
+  <p class="answer"><strong>先記一句：</strong>Context（上下文）是模型回答當下能看到的資訊；Context Engineering（上下文工程）就是有系統地決定哪些資訊要進來、何時進來，以及如何更新。</p>
+  <p>把模型想成正在解題的人：只有一句問題，可能缺少背景；把整間圖書館搬到桌上，又容易被雜訊淹沒。比較好的做法，是先說清楚任務，再放上剛好用得著的文件、規則和工具結果。</p>
+  <div class="chips" aria-label="上下文準備流程"><span>任務</span><i>→</i><span>選材料</span><i>→</i><span>模型處理</span><i>→</i><span>檢查結果</span></div>
+  <p>因此，Context Engineering 不等於「提示詞寫得很長」，也不保證模型一定正確；它是持續改善輸入與驗證流程的一種工程方法。<a class="source-ref" href="#s1">來源：Anthropic</a></p>
+  <p class="bridge"><b>下一章</b>知道要準備材料後，我們先來辨認材料有哪些種類。</p>
+</section>
+
+<section class="card ce-chapter" id="c2">
+  <p class="chapter-label">第 2 章｜盤點材料</p>
+  <h2>模型看到的不只有你打的那句話</h2>
+  <p class="answer"><strong>這一章重點：</strong>指令只是上下文的一部分；對話、記憶、檢索到的知識、工具結果與任務狀態也可能影響答案。</p>
+  <div class="x">
+  <table class="tbl">
+    <thead><tr><th>材料</th><th>例子</th><th>什麼時候有用</th></tr></thead>
+    <tbody>
+      <tr><td>指令</td><td>「只修改指定模組；不改公開介面」</td><td>界定目標、格式和限制</td></tr>
+      <tr><td>任務資料</td><td>需求、程式碼、規格文件、測試</td><td>提供要分析或處理的對象</td></tr>
+      <tr><td>對話與狀態</td><td>已做決策、未完成事項、目前步驟</td><td>讓多輪工作保持連貫</td></tr>
+      <tr><td>檢索知識</td><td>搜尋到的設計文件或相關程式</td><td>資料很多，不需要一次全部放進來</td></tr>
+      <tr><td>工具回覆</td><td>編譯錯誤、測試輸出、資料查詢結果</td><td>用新證據決定下一步</td></tr>
+      <tr><td>範例</td><td>一組符合規格的輸入與輸出</td><td>把抽象規則變成可模仿的參考</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Prompt Engineering 和 Context Engineering</h3>
+  <p>Prompt Engineering 著重把指令寫清楚；Context Engineering 範圍更廣，還要管理對話、工具、記憶和外部資料。把提示詞寫好很重要，但資料是否相關、是否最新，以及模型能否驗證結果，同樣重要。<a class="source-ref" href="#s1">Anthropic</a>｜<a class="source-ref" href="#s6">OpenAI</a></p>
+  <p class="bridge"><b>下一章</b>材料種類多，為什麼不能全部塞進去？下一章看上下文品質的限制。</p>
+</section>
+
+<section class="card ce-chapter" id="c3">
+  <p class="chapter-label">第 3 章｜理解限制</p>
+  <h2>上下文不是越多越好：重點是相關、清楚、可信</h2>
+  <p class="answer"><strong>這一章重點：</strong>長上下文可以容納更多資料，但多餘、衝突或過期的內容可能增加干擾；要保留任務真正需要的訊息。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 820 230" role="img" aria-label="過少上下文缺資訊，精選上下文有足夠訊息，過多上下文則容易受雜訊干擾">
+      <g font-family="sans-serif" text-anchor="middle">
+        <rect x="20" y="35" width="230" height="145" rx="14" fill="#fff4e8" stroke="#e7c7a6"/><text x="135" y="73" font-size="20" font-weight="700" fill="#8a4817">太少</text><text x="135" y="108" font-size="16" fill="#674d0b">缺少規格、測試或背景</text><text x="135" y="139" font-size="15" fill="#674d0b">模型只能猜</text>
+        <rect x="295" y="35" width="230" height="145" rx="14" fill="#e7f7f5" stroke="#8ac9bf"/><text x="410" y="73" font-size="20" font-weight="700" fill="#075f63">剛好</text><text x="410" y="108" font-size="16" fill="#245b60">目標＋相關材料＋限制</text><text x="410" y="139" font-size="15" fill="#245b60">方便專注並核對</text>
+        <rect x="570" y="35" width="230" height="145" rx="14" fill="#f3efff" stroke="#c7b9e8"/><text x="685" y="73" font-size="20" font-weight="700" fill="#54417f">太多</text><text x="685" y="108" font-size="16" fill="#51476b">重複、過期、互相矛盾</text><text x="685" y="139" font-size="15" fill="#51476b">關鍵資訊較難找到</text>
+        <text x="410" y="214" font-size="14" fill="#5e6c80">目標不是追求最短，而是留下足夠且有用的內容。</text>
+      </g>
+    </svg>
+    <figcaption>示意圖：資訊量與實用性不是同一件事。</figcaption>
+  </figure>
+  <p>Anthropic 將上下文視為有限資源，建議用高訊號、與目標相關的資訊；其文章也提醒，長任務需要整理對話軌跡、留下結構化筆記，並小心不要在摘要時丟掉重要細節。<a class="source-ref" href="#s1">來源</a></p>
+  <div class="note"><strong>實務提醒：</strong>模型可能把錯誤或不可信文字當成上下文的一部分；對重要決策要保留原始來源，並用程式測試或人工審核核對。</div>
+  <p class="bridge"><b>下一章</b>既然要取捨，就需要一套能重複使用的整理流程。</p>
+</section>
+
+<section class="card ce-chapter" id="c4">
+  <p class="chapter-label">第 4 章｜建立方法</p>
+  <h2>把 Context Engineering 做成每一步都能檢查的循環</h2>
+  <p class="answer"><strong>這一章重點：</strong>先定義本步目標，再挑材料、組織輸入、執行與驗證，最後根據結果更新下一輪上下文。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 190" role="img" aria-label="六個步驟：定義目標、找相關資料、選擇並整理、交給模型、驗證結果、更新上下文">
+      <defs><marker id="flowArrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#2764c5"/></marker></defs>
+      <g font-family="sans-serif" text-anchor="middle" font-size="15" font-weight="700">
+        <g><rect x="12" y="48" width="126" height="78" rx="12" fill="#eaf2ff"/><text x="75" y="80" fill="#12345a">1. 定目標</text><text x="75" y="103" font-size="12" fill="#52657d">這一步要交付什麼？</text></g>
+        <g><rect x="164" y="48" width="126" height="78" rx="12" fill="#eaf2ff"/><text x="227" y="80" fill="#12345a">2. 找來源</text><text x="227" y="103" font-size="12" fill="#52657d">規格、程式、測試</text></g>
+        <g><rect x="316" y="48" width="126" height="78" rx="12" fill="#e7f7f5"/><text x="379" y="80" fill="#075f63">3. 選與整理</text><text x="379" y="103" font-size="12" fill="#245b60">只帶相關材料</text></g>
+        <g><rect x="468" y="48" width="126" height="78" rx="12" fill="#e7f7f5"/><text x="531" y="80" fill="#075f63">4. 執行一步</text><text x="531" y="103" font-size="12" fill="#245b60">分析、產生或修改</text></g>
+        <g><rect x="620" y="48" width="126" height="78" rx="12" fill="#fff5d9"/><text x="683" y="80" fill="#674d0b">5. 驗證</text><text x="683" y="103" font-size="12" fill="#674d0b">測試、查來源、審查</text></g>
+        <g><rect x="772" y="48" width="116" height="78" rx="12" fill="#fff5d9"/><text x="830" y="80" fill="#674d0b">6. 更新</text><text x="830" y="103" font-size="12" fill="#674d0b">記決策、修正材料</text></g>
+        <g fill="none" stroke="#2764c5" stroke-width="2.5" marker-end="url(#flowArrow)"><path d="M140 87H158"/><path d="M292 87H310"/><path d="M444 87H462"/><path d="M596 87H614"/><path d="M748 87H766"/></g>
+      </g>
+      <path d="M830 132 C820 174 75 174 75 132" fill="none" stroke="#087e83" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="450" y="166" fill="#087e83" font-family="sans-serif" text-anchor="middle" font-size="13">如果驗證失敗，帶著失敗證據回到下一輪；不要只重貼同一段提示。</text>
+    </svg>
+    <figcaption>示意圖：單次模型呼叫也能使用這個循環；長任務則會反覆多輪。</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b>寫清楚目標和邊界</b>說明要完成什麼、不能改什麼，以及成功如何判斷。</li>
+    <li><b>找可信且相關的來源</b>先看索引、檔名和摘要，再讀需要的段落，避免整個知識庫全部載入。</li>
+    <li><b>把材料整理成可用格式</b>分開放目標、事實、限制、範例、輸出格式和未確認事項。</li>
+    <li><b>要求模型做一個可檢查的步驟</b>例如先列影響範圍或提出轉換方案，不要一開始就要求全系統改寫。</li>
+    <li><b>用外部證據驗證</b>閱讀編譯、測試、來源引用或人工審閱結果，再決定下一步。</li>
+    <li><b>留下精簡的工作記錄</b>保存已確認決策、仍待釐清的問題和下一個目標，下一輪再選擇性帶入。</li>
+  </ol>
+  <p class="bridge"><b>下一章</b>這個流程可用幾個常見動作實現；下一章介紹四種整理方法。</p>
+</section>
+
+<section class="card ce-chapter" id="c5">
+  <p class="chapter-label">第 5 章｜學會四種動作</p>
+  <h2>寫入、挑選、壓縮、隔離：四種方法可以一起使用</h2>
+  <p class="answer"><strong>這一章重點：</strong>把重要資訊存在合適的位置，按任務挑進來，縮短冗長內容，並把不同工作分開處理。</p>
+  <div class="x">
+  <table class="tbl">
+    <thead><tr><th>方法</th><th>白話說法</th><th>例子</th><th>小心什麼</th></tr></thead>
+    <tbody>
+      <tr><td>Write｜寫入</td><td>把重要發現存在當前對話之外。</td><td>記下「外部 API 的逾時規則待確認」。</td><td>不要把猜測寫成已確認事實。</td></tr>
+      <tr><td>Select｜挑選</td><td>只把目前任務會用到的材料找回來。</td><td>改付款流程時，讀付款模組、介面與相關測試。</td><td>關鍵依賴可能在別處，要檢查呼叫關係。</td></tr>
+      <tr><td>Compress｜壓縮</td><td>刪掉重複資訊，保留決策與證據。</td><td>把多輪測試輸出整理成「失敗原因＋重現步驟」。</td><td>壓太短可能遺失例外或因果。</td></tr>
+      <tr><td>Isolate｜隔離</td><td>把不同子問題分開，避免材料互相干擾。</td><td>分開處理資料格式、交易規則、部署限制。</td><td>交接時要帶回共用決策和依賴。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>LangChain 用 write、select、compress、isolate 分類常見的 agent 上下文策略；這是便於理解的分類，不代表每個系統都必須採用同一套工具。<a class="source-ref" href="#s2">來源</a></p>
+  <p class="bridge"><b>下一章</b>接下來把這些方法套進一個真實感的工作：逐步將 C++ 系統重構為 Java。</p>
+</section>
+
+<section class="card ce-chapter" id="c6">
+  <p class="chapter-label">第 6 章｜系統重構案例</p>
+  <h2>把 C++ 系統改成 Java：先分段理解，再逐步轉換與驗證</h2>
+  <p class="answer"><strong>這一章重點：</strong>不要把整個程式庫一次丟給模型叫它「翻譯」；應以可驗證的小範圍工作，逐步提供該步需要的架構、程式碼、規格和測試。</p>
+  <div class="note">以下是教學示例，不是通用自動移植工具或保證成功的固定流程。每個系統的相容性、資料格式和效能需求都要由團隊確認。</div>
+  <ol class="steps">
+    <li><b>先盤點，不要先改碼</b>整理模組邊界、入口點、呼叫關係、外部函式庫、建置方式、部署環境和資料格式；請模型列出未知事項，供工程師核實。</li>
+    <li><b>定義可測量的成功條件</b>例如輸入輸出相同、檔案格式相容、錯誤處理符合契約；把範圍和不做的事寫清楚。</li>
+    <li><b>建立行為基準</b>用現有 C++ 程式、規格和測試記錄預期結果；補上代表性測試，避免只比較語法或程式長相。</li>
+    <li><b>選一個垂直切片</b>先挑一個有明確輸入、輸出和測試的函式或模組；同一輪只帶入必要呼叫端、相依型別與資料契約。</li>
+    <li><b>提供明確的上下文包</b>附上任務、不能變更的行為、C++ 原始碼、Java 目標版本、相關測試與建置錯誤；分清楚「已確認」與「待釐清」。</li>
+    <li><b>逐段轉換並跑驗證</b>請模型先說明語意差異，再產生一個可編譯變更；跑單元測試、相容性測試，必要時用同一組輸入比較新舊輸出。</li>
+    <li><b>把已驗證的知識留給下一段</b>記下決策、已知陷阱、通過的案例和未解問題；下一個模組只載入相關部分，避免把全部歷程重貼。</li>
+  </ol>
+  <figure class="diagram">
+    <svg viewBox="0 0 850 160" role="img" aria-label="C++ 系統重構分為盤點、選小切片、組上下文、轉換、測試與更新筆記">
+      <defs><marker id="migArrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#2764c5"/></marker></defs>
+      <g font-family="sans-serif" text-anchor="middle" font-weight="700">
+        <g><rect x="8" y="40" width="120" height="70" rx="11" fill="#eaf2ff"/><text x="68" y="70" fill="#12345a" font-size="15">盤點系統</text><text x="68" y="91" fill="#52657d" font-size="12">找邊界與契約</text></g>
+        <g><rect x="151" y="40" width="120" height="70" rx="11" fill="#eaf2ff"/><text x="211" y="70" fill="#12345a" font-size="15">選小切片</text><text x="211" y="91" fill="#52657d" font-size="12">行為可驗證</text></g>
+        <g><rect x="294" y="40" width="120" height="70" rx="11" fill="#e7f7f5"/><text x="354" y="70" fill="#075f63" font-size="15">組上下文</text><text x="354" y="91" fill="#245b60" font-size="12">程式＋規格＋測試</text></g>
+        <g><rect x="437" y="40" width="120" height="70" rx="11" fill="#e7f7f5"/><text x="497" y="70" fill="#075f63" font-size="15">轉成 Java</text><text x="497" y="91" fill="#245b60" font-size="12">先解釋差異</text></g>
+        <g><rect x="580" y="40" width="120" height="70" rx="11" fill="#fff5d9"/><text x="640" y="70" fill="#674d0b" font-size="15">測試比對</text><text x="640" y="91" fill="#674d0b" font-size="12">編譯＋行為驗證</text></g>
+        <g><rect x="723" y="40" width="120" height="70" rx="11" fill="#fff5d9"/><text x="783" y="70" fill="#674d0b" font-size="15">更新筆記</text><text x="783" y="91" fill="#674d0b" font-size="12">決策供下一段用</text></g>
+        <g fill="none" stroke="#2764c5" stroke-width="2.5" marker-end="url(#migArrow)"><path d="M130 75H145"/><path d="M273 75H288"/><path d="M416 75H431"/><path d="M559 75H574"/><path d="M702 75H717"/></g>
+      </g>
+      <text x="425" y="143" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#087e83">測試若失敗，就把錯誤輸出和相關程式帶回下一輪；不可當作已完成。</text>
+    </svg>
+    <figcaption>示意圖：依循小步、可回饋的循環；大型重構可能需要多輪長時間任務管理。<a class="source-ref" href="#s1">Anthropic 長任務上下文建議</a></figcaption>
+  </figure>
+  <h3>每一輪都帶上「任務卡」</h3>
+  <div class="prompt"><div class="prompt-h"><b>任務卡</b></div><pre><code>目標：將 C++ 函式 sum_positive 轉成 Java 21，維持下方已確認的輸入輸出行為。
+本輪範圍：只轉換 sum_positive；不要改呼叫端或檔案格式。
+已確認規則：只加總大於 0 的整數；測試範例見下方。
+參考材料：C++ 函式、Java 目標介面、相關測試、已確認的資料契約。
+請先列出可能的語意差異，再提出最小轉換；不要自行補規格。
+驗收：Java 編譯成功，且所有列出的案例結果符合預期。</code></pre></div>
+  <p>這張任務卡就是上下文的一部分；實際工作時，應把範例測試及來源程式一併提供，而不是只貼這段描述。</p>
+  <p class="bridge"><b>下一章</b>看一個小函式，示範「轉語法」之外，如何提醒模型注意行為差異。</p>
+</section>
+
+<section class="card ce-chapter" id="c7">
+  <p class="chapter-label">第 7 章｜看得見的範例</p>
+  <h2>程式碼轉換要保留行為，不能只讓兩種語言看起來相似</h2>
+  <p class="answer"><strong>這一章重點：</strong>用已確認規則和測試案例約束轉換；遇到語言語意差異，先查證再決定，不讓模型自行猜。</p>
+  <h3>C++ 範例：只加總正整數</h3>
+  <pre><code>int sum_positive(const std::vector&lt;int&gt;&amp; values) {
+    int total = 0;
+    for (int value : values) {
+        if (value &gt; 0) total += value;
+    }
+    return total;
+}</code></pre>
+  <h3>對應的 Java 寫法</h3>
+  <pre><code>static int sumPositive(List&lt;Integer&gt; values) {
+    int total = 0;
+    for (int value : values) {
+        if (value &gt; 0) total += value;
+    }
+    return total;
+}</code></pre>
+  <p>一般輸入下，兩段都略過零和負數。要把它用在真實系統，仍需補充輸入是否可能為 null、總和範圍、錯誤處理和效能需求；這些不能靠語法轉換猜出來。</p>
+  <div class="x">
+  <table class="tbl">
+    <thead><tr><th>測試輸入</th><th>預期結果</th><th>為什麼要測</th></tr></thead>
+    <tbody>
+      <tr><td>[2, -3, 0, 5]</td><td>7</td><td>正數、負數、零同時出現</td></tr>
+      <tr><td>[-4, -1]</td><td>0</td><td>沒有正數</td></tr>
+      <tr><td>[]</td><td>0</td><td>空集合邊界</td></tr>
+      <tr><td>可能超過 int 範圍的值</td><td>先確認契約</td><td>C++ 算術結果超出型別可表示範圍可能是未定義行為；Java int 運算不會標示溢位，結果仍以 32-bit 表示。需確認應拒絕、改用更大範圍或採其他策略（<a href="#s8">C++ 草案</a>、<a href="#s9">Java 規格</a>）。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="good"><strong>上下文工程提示：</strong>把「預期行為」寫成測試和規格，再附上原始碼給模型；若測試失敗，把確切失敗輸出和相關程式一起放進下一輪，要求解釋差異。</p>
+  <h3>如果部分 C++ 必須保留</h3>
+  <p>Java Native Interface（JNI）提供 Java 與 C/C++ native code 互通的標準介面，可在需要使用既有 native library 等情況下評估；它是互通選項，不等於把 C++ 程式自動轉成 Java。<a class="source-ref" href="#s5">Oracle JNI 規格</a></p>
+  <p class="bridge"><b>下一章</b>這類重構常需要保存跨模組知識；下一章比較 Context Engineering、LLM Wiki 和 GraphRAG 的分工。</p>
+</section>
+
+<section class="card ce-chapter" id="c8">
+  <p class="chapter-label">第 8 章｜分清工具定位</p>
+  <h2>Context Engineering、LLM Wiki、GraphRAG：一種工作方法、兩種知識做法</h2>
+  <p class="answer"><strong>先分清楚：</strong>Context Engineering 管理「現在交給模型什麼」；LLM Wiki 和 GraphRAG 是協助保存或找回知識的不同做法。</p>
+  <div class="x">
+  <table class="tbl">
+    <thead><tr><th>比較面向</th><th>Context Engineering</th><th>LLM Wiki</th><th>GraphRAG</th></tr></thead>
+    <tbody>
+      <tr><td>定位</td><td>整理模型當前可見的上下文，是跨系統的工程方法。</td><td>讓 LLM 從來源逐步建立、維護有連結的持續知識庫模式。</td><td>先從文件建立實體／關係圖與社群摘要，再用它們輔助檢索與回答的 RAG 方法。</td></tr>
+      <tr><td>知識如何留存</td><td>可在指令、工作記錄、檢索系統或其他外部儲存中；本身不是特定資料庫。</td><td>原始來源保留，LLM 維護一組可閱讀、互相連結的整理頁面。</td><td>建立圖索引、關係與社群摘要等可查詢結構。</td></tr>
+      <tr><td>適合問題</td><td>「本輪要帶哪些資訊，讓模型能完成這一步？」</td><td>「如何讓長期累積的主題整理越來越完整，並能持續更新？」</td><td>「大量文件中，哪些實體相連？整體有哪些跨文件主題？」</td></tr>
+      <tr><td>主要取捨</td><td>需要設計挑選、摘要、更新和驗證規則。</td><td>需要來源追溯、定期核對和維護頁面；LLM 整理仍可能有錯。</td><td>需要建立和更新圖索引；不必每個資料集或查詢都使用圖結構。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Karpathy 的 LLM Wiki 概念稿描述一種由原始來源、持續維護的 Wiki 頁面與維護規則組成的個人知識庫模式。它是概念／工作模式，不是唯一規格；不同實作可以不同。<a class="source-ref" href="#s3">來源</a></p>
+  <p>Microsoft GraphRAG 文件說明其索引流程包含切分文件、抽取實體和關係、建立群集並摘要；查詢時可用局部搜尋或全域搜尋等方式。原始論文聚焦在大型文件集的全域問題。<a class="source-ref" href="#s4">官方文件與論文</a></p>
+  <div class="note"><strong>重點：</strong>三者不是三個同級產品，也不是只能選一個。GraphRAG 偏知識檢索架構；Wiki 偏持續整理的知識層；Context Engineering 負責把結果挑成目前任務真正需要的上下文。</div>
+  <p class="bridge"><b>下一章</b>最後，把三者放進同一個系統案例，看看何時使用與如何搭配。</p>
+</section>
+
+<section class="card ce-chapter" id="c9">
+  <p class="chapter-label">第 9 章｜選擇與搭配</p>
+  <h2>可以分層合作：知識庫保存，檢索找資料，上下文工程組裝任務材料</h2>
+  <p class="answer"><strong>這一章重點：</strong>先用最簡單、能解決問題的方法；只有當資料規模、關聯性或長期維護需求需要時，再增加 Wiki 或 GraphRAG。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 275" role="img" aria-label="文件來源進入持續維護的 Wiki 和 GraphRAG 索引；Context Engineering 根據當前任務選用相關材料，再交給模型並以測試驗證">
+      <defs><marker id="archArrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#2764c5"/></marker></defs>
+      <g font-family="sans-serif" text-anchor="middle">
+        <rect x="25" y="95" width="145" height="70" rx="12" fill="#eaf2ff" stroke="#b8cdea"/><text x="97" y="124" fill="#12345a" font-size="17" font-weight="700">來源文件</text><text x="97" y="146" fill="#52657d" font-size="13">規格、程式、測試</text>
+        <rect x="220" y="25" width="205" height="78" rx="12" fill="#e7f7f5" stroke="#8ac9bf"/><text x="322" y="55" fill="#075f63" font-size="17" font-weight="700">LLM Wiki（可選）</text><text x="322" y="79" fill="#245b60" font-size="13">累積整理頁、決策、連結</text>
+        <rect x="220" y="155" width="205" height="78" rx="12" fill="#fff5d9" stroke="#ecd48d"/><text x="322" y="185" fill="#674d0b" font-size="17" font-weight="700">GraphRAG（可選）</text><text x="322" y="209" fill="#674d0b" font-size="13">建立關係索引、社群摘要</text>
+        <rect x="485" y="83" width="205" height="100" rx="14" fill="#2764c5"/><text x="587" y="117" fill="#fff" font-size="18" font-weight="700">Context Engineering</text><text x="587" y="144" fill="#e6efff" font-size="13">依本輪目標挑選、壓縮</text><text x="587" y="164" fill="#e6efff" font-size="13">加上程式與測試等材料</text>
+        <rect x="745" y="95" width="130" height="70" rx="12" fill="#f3efff" stroke="#c7b9e8"/><text x="810" y="124" fill="#51476b" font-size="17" font-weight="700">模型＋驗證</text><text x="810" y="146" fill="#51476b" font-size="13">輸出後跑測試</text>
+        <g fill="none" stroke="#2764c5" stroke-width="2.5" marker-end="url(#archArrow)"><path d="M173 115L214 80"/><path d="M173 142L214 190"/><path d="M430 76L479 111"/><path d="M430 190L479 155"/><path d="M695 132H739"/></g>
+        <path d="M810 173 C790 255 118 255 97 172" fill="none" stroke="#087e83" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#archArrow)"/>
+        <text x="455" y="250" fill="#087e83" font-size="13">驗證發現新知或錯誤時，更新來源整理與下一輪上下文</text>
+      </g>
+    </svg>
+    <figcaption>示意圖：示意架構，非唯一標準設計；可先採用其中一層，再視需求擴充。</figcaption>
+  </figure>
+  <h3>以 C++→Java 專案為例</h3>
+  <ol class="steps">
+    <li><b>Wiki 放長期穩定知識</b>例如模組說明、已確認的資料契約、重構決策和來源連結，供新任務快速理解；更新前後要保留依據。</li>
+    <li><b>GraphRAG 用在跨文件關聯</b>例如調查某資料欄位橫跨哪些模組、文件和流程，或詢問整套系統的共同主題；若問題只是找單一函式，普通搜尋可能更簡單。</li>
+    <li><b>Context Engineering 組成本輪工作包</b>把任務範圍、相關 Wiki 頁、檢索證據、當前 C++ 程式碼、Java 介面、測試與限制整理給模型。</li>
+    <li><b>用測試確認後再沉澱</b>通過的決策和新發現可以更新 Wiki；測試失敗則帶上準確錯誤訊息回到下一輪。</li>
+  </ol>
+  <h3>快速選擇表</h3>
+  <div class="x">
+  <table class="tbl">
+    <thead><tr><th>你的主要需求</th><th>先考慮</th><th>原因</th></tr></thead>
+    <tbody>
+      <tr><td>單次任務，需要模型用對檔案和限制</td><td>Context Engineering</td><td>整理當下任務材料即可，通常不需要先建大型知識系統。</td></tr>
+      <tr><td>知識長期累積、會反覆閱讀與更新</td><td>LLM Wiki 模式</td><td>將已整理的主題和來源逐步保存，降低每次從原始資料重找的工作。</td></tr>
+      <tr><td>大量文件中的跨實體、跨主題或全域問題</td><td>評估 GraphRAG</td><td>圖關係與社群摘要可支援特定全域／關聯式查詢；先以實際問題評估成本和品質。</td></tr>
+      <tr><td>長期知識＋複雜關聯＋當下精準執行</td><td>考慮分層搭配</td><td>Wiki 保存，GraphRAG 檢索，Context Engineering 選擇並交付給模型。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="bridge"><b>結課</b>最後用一張檢查表，將今天的概念帶回你的工作。</p>
+</section>
+
+<section class="card recap" id="recap">
+  <p class="chapter-label">課程回顧</p>
+  <h2>五個問題，檢查上下文是否準備好了</h2>
+  <ul>
+    <li>模型這一步要完成什麼？成功條件清不清楚？</li>
+    <li>我提供了相關、可信、最新的來源嗎？有沒有缺少呼叫端、規格或測試？</li>
+    <li>材料裡是否有重複、過期或互相矛盾的內容？</li>
+    <li>我是否要求一個可檢查的小步驟，而不是一次改完全部？</li>
+    <li>結果有沒有用測試、來源引用或人工審核驗證？錯誤有沒有帶回下一輪？</li>
+  </ul>
+  <p><strong>最簡單的起步方式：</strong>寫清目標，附上最相關的材料，要求模型先說明不確定處，再用外部測試檢查結果。</p>
+</section>
+
+<section class="card ce-sources" id="sources">
+  <p class="chapter-label">延伸閱讀｜可點開查原文</p>
+  <h2>參考來源</h2>
+  <ol>
+    <li id="s1">Anthropic, <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>：上下文的範圍、即時檢索、長任務的壓縮與結構化筆記。</li>
+    <li id="s2">LangChain, <a href="https://www.langchain.com/blog/context-engineering-for-agents" target="_blank" rel="noopener">Context Engineering</a>：以 write、select、compress、isolate 整理常見策略。</li>
+    <li id="s3">Andrej Karpathy, <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">LLM Wiki</a>：持續維護、具來源連結的個人知識庫概念稿。</li>
+    <li id="s4">Microsoft, <a href="https://microsoft.github.io/graphrag/" target="_blank" rel="noopener">GraphRAG documentation</a>；Darren Edge et al., <a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener">From Local to Global: A Graph RAG Approach to Query-Focused Summarization</a>：GraphRAG 索引、查詢方式與全域問題研究。</li>
+    <li id="s5">Oracle, <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/jni/intro.html" target="_blank" rel="noopener">Java Native Interface Specification, Chapter 1</a>：JNI 與 Java/C/C++ native code 互通的定位。</li>
+    <li id="s6">OpenAI, <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noopener">Prompt engineering</a>：模型指令、角色與提示詞設計的官方文件，可與更廣義的上下文管理對照閱讀。</li>
+    <li id="s7">Andrej Karpathy on X, <a href="https://x.com/karpathy/status/1937902205765607626" target="_blank" rel="noopener">Context engineering vs. prompt engineering</a>：以任務說明、範例、RAG、工具、狀態和歷史說明上下文的廣度。</li>
+    <li id="s8">C++ Working Draft, <a href="https://eel.is/c%2B%2Bdraft/expr.pre" target="_blank" rel="noopener">Expressions — Preamble</a>：算術運算結果超出型別可表示範圍時的規範。</li>
+    <li id="s9">Oracle, <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.2" target="_blank" rel="noopener">Java Language Specification §4.2.2 — Integer Operations</a>：Java 整數運算與溢位規則。</li>
+  </ol>
+  <p class="tiny">本教材以來源原文支持概念說明；C++→Java 程式片段是教學示例，實際遷移須依系統規格、測試、相依性和部署限制確認。</p>
+</section>
+    <section class="card" id="faq">
+      <h2>常見問題</h2>
+      <h3>上下文越多越好嗎？</h3>
+      <p>不是。請挑選與本輪任務相關、可信且足夠的材料，避免過期與相互矛盾的內容。</p>
+      <h3>需要先建置 GraphRAG 才能使用 Context Engineering 嗎？</h3>
+      <p>不需要。先整理任務目標、限制、相關資料和驗證方式；有大量跨文件關聯需求時，再評估 GraphRAG。</p>
+    </section>
+  </main>
+  <script src="assets/nav.js"></script><script src="assets/lesson.js"></script>
+</body>
+</html>
