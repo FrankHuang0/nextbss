@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>多 Agent 協作模式</title>
+  <script src="assets/site.js"></script><link rel="stylesheet" href="assets/style.css">
+  <style>
+  /* 本頁專用：筆記本速查表（⑦）＋手繪圖（⑧）。全部限定在 body.nt-page，不影響其他課程。 */
+  .nt-page{--n-desk:#E7E1D5;--n-paper:#FFFDF7;--n-rule:#DDE7F1;--n-margin:#EFA3A3;--n-ink:#2B2B33;--n-muted:#6B6B78;--n-teal:#17807C;--n-red:#D2423F;--n-hl:rgba(255,112,166,.32);
+    --n-sticky:#FFE679;--n-sticky-ink:#3A3320;--n-on:#fff;--n-shadow:rgba(60,48,30,.22);
+    --n-blue:#3F7FD0;--n-blue-bg:#EAF2FC;--n-green:#2F9459;--n-green-bg:#E8F6EC;--n-orange:#DB7A1F;--n-orange-bg:#FFF1E2;--n-purple:#7454C2;--n-purple-bg:#F2EDFC;
+    --n-code-line:#8FB4E3;--n-code-bg:#F5F9FF;--n-tline:#C9D3DE;
+    --n-sk-bg:#FFFFFF;--n-sk-ink:#1F2328;--n-sk-mut:#646B75;--n-sk-box:#FFFFFF;--n-sk-off:#F1F2F4;--n-sk-zone:#7D848E;--n-sk-q:#EAF1FC;
+    --n-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Cpath d='M0 6 Q7.5 0 15 6 T30 6' fill='none' stroke='%2317807C' stroke-width='2.6'/%3E%3C/svg%3E");
+    --n-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='58'%3E%3Crect x='6' y='20' width='62' height='18' rx='9' fill='none' stroke='%238D9099' stroke-width='4'/%3E%3Ccircle cx='57' cy='29' r='4' fill='%234C4741'/%3E%3C/svg%3E");
+    --n-sheet:linear-gradient(90deg,transparent 112px,var(--n-margin) 112px 114px,transparent 114px),repeating-linear-gradient(180deg,transparent 0 43px,var(--n-rule) 43px 44px),var(--n-paper);
+    background:var(--n-desk);color:var(--n-ink)}
+  [data-theme="dark"] .nt-page{--n-desk:#0E1013;--n-paper:var(--nb-sf);--n-rule:rgba(255,255,255,.07);--n-margin:rgba(239,140,140,.38);--n-ink:var(--nb-ink);--n-muted:var(--nb-mut);--n-teal:#5CC4BE;--n-red:#FF8682;--n-hl:rgba(255,112,166,.28);
+    --n-sticky:#5A5228;--n-sticky-ink:#F4EDC6;--n-on:#15171B;--n-shadow:rgba(0,0,0,.5);
+    --n-blue:#86B4EE;--n-blue-bg:#1B2533;--n-green:#74CC95;--n-green-bg:#16271E;--n-orange:#F0A55E;--n-orange-bg:#2D2216;--n-purple:#B09AF2;--n-purple-bg:#231F35;
+    --n-code-line:#4E6E99;--n-code-bg:#18202B;--n-tline:#3A414B;
+    --n-sk-bg:#1A1D22;--n-sk-ink:#E4E7EB;--n-sk-mut:#A3ABB5;--n-sk-box:#22262D;--n-sk-off:#2E333B;--n-sk-zone:#8A929C;--n-sk-q:#1D2A40;
+    --n-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Cpath d='M0 6 Q7.5 0 15 6 T30 6' fill='none' stroke='%235CC4BE' stroke-width='2.6'/%3E%3C/svg%3E");
+    --n-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='58'%3E%3Crect x='6' y='20' width='62' height='18' rx='9' fill='none' stroke='%236B707A' stroke-width='4'/%3E%3Ccircle cx='57' cy='29' r='4' fill='%23000'/%3E%3C/svg%3E")}
+  .nt-page .hand{font-family:"Ink Free","Segoe Print","Microsoft JhengHei",cursive}
+  .nt-page .kai{font-family:"DFKai-SB","標楷體","BiauKai","Kaiti TC",serif;font-weight:700}
+  .nt-page>header,.nt-page .lx-meta,.nt-page main{position:relative;box-sizing:border-box;max-width:1088px;margin-left:auto;margin-right:auto;background:var(--n-sheet)}
+  .nt-page>header::before,.nt-page .lx-meta::before,.nt-page main::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:80px;background:var(--n-ring) 0 0/80px 58px;background-repeat:no-repeat round;pointer-events:none}
+  .nt-page>header{margin-top:112px;padding:46px 300px 26px 150px;color:var(--n-ink);border-radius:16px 16px 0 0;border-bottom:0}
+  .nt-page>header p,.nt-page>header div{color:inherit;font-size:1.05rem;max-width:none}
+  .nt-page>header .kick{margin:0 0 4px;color:var(--n-muted);font-size:.95rem}
+  .nt-page>header h1{display:inline-block;margin:0 0 10px;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--n-teal);letter-spacing:.06em;line-height:1.3;padding-bottom:12px;background:var(--n-wave) left bottom/30px 10px repeat-x}
+  .nt-page>header .sub{margin:4px 0 16px;color:var(--n-muted)}
+  .nt-page .lx-meta{margin-top:0;padding:4px 52px 20px 150px}
+  .nt-page main{padding:18px 52px 56px 150px;border-radius:0 0 16px 16px;box-shadow:0 26px 30px -20px var(--n-shadow);margin-bottom:28px}
+  .nt-page .sticky{position:absolute;right:40px;top:40px;width:210px;box-sizing:border-box;padding:24px 18px 16px;background:var(--n-sticky);color:var(--n-sticky-ink);text-align:center;transform:rotate(2.5deg);box-shadow:0 10px 18px var(--n-shadow)}
+  .nt-page .sticky::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+  .nt-page .sticky b{display:block;font-size:1.05rem}
+  .nt-page .sticky .big{display:block;font-size:4.4rem;line-height:1.05;color:var(--n-red);font-weight:900}
+  .nt-page .sticky .big small{font-size:1.4rem;margin-left:4px;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .nt-page .sticky span:last-child{display:block;font-size:.95rem}
+  .nt-page .sum{position:relative;border:2.5px dashed var(--n-purple);border-radius:16px;background:color-mix(in srgb,var(--n-purple-bg) 70%,transparent);padding:12px 18px;margin:12px 0 18px;line-height:1.8}
+  .nt-page .sum .tag{display:inline-block;background:var(--n-purple);color:var(--n-on);font-weight:700;font-size:.9rem;border-radius:8px;padding:1px 10px;margin-right:10px;vertical-align:1px}
+  .nt-page .mk{background:linear-gradient(transparent 58%,var(--n-hl) 58%);padding:0 2px}
+  .nt-page .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0 4px}
+  .nt-page a.dl{display:inline-flex;align-items:center;gap:10px;background:var(--n-teal);color:var(--n-on);font-weight:700;font-size:1.08rem;text-decoration:none;padding:12px 24px;border-radius:14px 18px 12px 20px;box-shadow:3px 4px 0 var(--n-ink)}
+  .nt-page a.dl:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--n-ink)}
+  .nt-page a.dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .nt-page .dlrow small{color:var(--n-muted);font-size:.92rem}
+  /* 左側目錄選單 */
+  .nt-page .seg,.nt-page .ex,.nt-page>header{scroll-margin-top:72px}
+  .nt-page .side-toc{position:fixed;left:16px;top:var(--st-top,112px);z-index:60;width:240px;max-height:calc(100vh - var(--st-top,112px) - 16px);overflow:auto;box-sizing:border-box;padding:12px 10px 12px;background:var(--n-paper);color:var(--n-ink);border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px/16px 12px 18px 14px;box-shadow:4px 5px 0 var(--n-shadow);font-size:.93rem;line-height:1.35;scrollbar-width:thin}
+  .nt-page .st-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 8px;padding-bottom:6px;font-size:1.25rem;color:var(--n-teal);border-bottom:2px dashed var(--n-tline)}
+  .nt-page .st-h small{font:700 .85rem "Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--n-red)}
+  .nt-page .side-toc ol{list-style:none;margin:0;padding:0}
+  .nt-page .side-toc li{margin:0 0 2px}
+  .nt-page .side-toc li.st-gap{margin-top:8px;padding-top:8px;border-top:2px dashed var(--n-tline)}
+  .nt-page .side-toc a{display:flex;align-items:baseline;gap:8px;padding:6px 8px;border-radius:10px;color:var(--n-ink);text-decoration:none}
+  .nt-page .side-toc a b{flex:none;width:1.3em;text-align:center;color:var(--n-teal);font-size:1.15rem;font-weight:900}
+  .nt-page .side-toc a span{flex:1}
+  .nt-page .side-toc a em{flex:none;font-style:normal;font-size:.8rem;font-weight:700;color:var(--n-red)}
+  .nt-page .side-toc a.sub{padding:4px 8px 4px 37px;font-size:.84rem;color:var(--n-muted)}
+  .nt-page .side-toc a:hover{background:color-mix(in srgb,var(--n-teal) 10%,transparent);color:var(--n-teal)}
+  .nt-page .side-toc a.on{background:var(--n-teal);color:var(--n-on);font-weight:700}
+  .nt-page .side-toc a.on b,.nt-page .side-toc a.on em{color:var(--n-on)}
+  .nt-page .side-toc a.sub.on{background:color-mix(in srgb,var(--n-teal) 16%,transparent);color:var(--n-teal);box-shadow:inset 3px 0 0 var(--n-teal)}
+  .nt-page .side-toc a:focus-visible,.nt-page .st-btn:focus-visible{outline:3px solid var(--n-orange);outline-offset:2px}
+  .nt-page .st-btn{display:none;position:fixed;left:12px;bottom:16px;z-index:61;align-items:center;gap:6px;padding:10px 16px;border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px;background:var(--n-teal);color:var(--n-on);font:700 1rem "Noto Sans TC","Microsoft JhengHei",sans-serif;box-shadow:3px 4px 0 var(--n-shadow);cursor:pointer}
+  .nt-page .st-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+  @media(min-width:1240px){
+    .nt-page>header,.nt-page .lx-meta,.nt-page main{margin-left:max(292px,calc((100vw - 1088px)/2));margin-right:auto;max-width:min(1088px,calc(100vw - 316px))}
+  }
+  @media(max-width:1239px){
+    .nt-page .st-btn{display:inline-flex}
+    .nt-page .side-toc{top:auto;bottom:72px;left:12px;width:min(280px,calc(100vw - 24px));max-height:calc(100vh - 150px);transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .2s ease,visibility 0s .2s}
+    .nt-page .side-toc.open{transform:none;visibility:visible;transition:transform .2s ease}
+  }
+  @media(prefers-reduced-motion:reduce){.nt-page .side-toc{transition:none!important}}
+  @media print{.nt-page .side-toc,.nt-page .st-btn{display:none!important}}
+  /* 段落 */
+  .nt-page .seg{margin:0 0 20px;padding:24px 0 8px;border-top:2px dashed var(--n-tline)}
+  .nt-page .seg>h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px;font-size:1.75rem;color:var(--n-teal);font-weight:700;line-height:1.35}
+  .nt-page .seg>h2 .tt{padding-bottom:10px;background:var(--n-wave) left bottom/30px 10px repeat-x}
+  .nt-page .seg>h2 .sn{font-size:2.2rem;color:var(--n-red);font-weight:900;line-height:1}
+  .nt-page .seg>h2 .tm{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:.95rem;font-weight:700;color:var(--n-red);border:2px solid var(--n-red);border-radius:999px;padding:0 12px;white-space:nowrap}
+  .nt-page .ph{display:flex;align-items:center;gap:10px;margin:22px 0 8px;font-size:1.15rem;color:var(--n-ink);font-weight:700}
+  .nt-page .ph i{font-style:normal;display:inline-grid;place-items:center;min-width:2.6em;height:1.8em;border:2px solid var(--n-teal);color:var(--n-teal);border-radius:999px;font-size:.9rem}
+  .nt-page p,.nt-page li{line-height:1.8}
+  /* 色卡：藍＝事實／介面，綠＝做對時你會看到，橘＝卡住怎麼辦，紫＝規則／提醒 */
+  .nt-page .nc{--c:var(--n-blue);--bg:var(--n-blue-bg);position:relative;border:2.5px solid var(--c);background:var(--bg);border-radius:16px;padding:24px 20px 12px;margin:30px 0 18px}
+  .nt-page .nc.green{--c:var(--n-green);--bg:var(--n-green-bg)}.nt-page .nc.orange{--c:var(--n-orange);--bg:var(--n-orange-bg)}.nt-page .nc.purple{--c:var(--n-purple);--bg:var(--n-purple-bg)}
+  .nt-page .nc>h3:first-child,.nt-page .nc>h4:first-child{position:absolute;top:-17px;left:16px;margin:0;background:var(--c);color:var(--n-on);font-size:1rem;font-weight:700;padding:3px 14px;border-radius:10px;line-height:1.6}
+  .nt-page .nc>p:first-of-type{margin-top:0}.nt-page .nc>:last-child{margin-bottom:4px}
+  .nt-page .nc ul:not(.checks){padding-left:1.3em;margin:4px 0}
+  /* 步驟、檢核 */
+  .nt-page ol.steps{list-style:none;padding:0;margin:10px 0 16px;counter-reset:st}
+  .nt-page ol.steps>li{position:relative;counter-increment:st;padding:3px 0 14px 50px}
+  .nt-page ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--n-teal);color:var(--n-on);display:grid;place-items:center;font:900 1.2rem "Ink Free","Microsoft JhengHei",sans-serif}
+  .nt-page ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:2px;border-left:2px dashed var(--n-tline)}
+  .nt-page .see{display:block;margin-top:4px;padding:4px 12px;border-radius:8px;background:var(--n-green-bg);color:var(--n-ink);font-size:.95rem}
+  .nt-page .see b{color:var(--n-green);margin-right:6px}
+  .nt-page ul.checks{list-style:none;padding:0;margin:6px 0 10px}
+  .nt-page ul.checks>li{position:relative;padding:3px 0 3px 32px}
+  .nt-page ul.checks>li::before{content:"";position:absolute;left:2px;top:.5em;width:15px;height:15px;border:2px solid var(--n-green);border-radius:4px}
+  .nt-page ul.checks.ok>li::before{content:"✓";border:0;top:.1em;color:var(--n-green);font-weight:900;font-size:1.15rem}
+  .nt-page ul.checks.warn>li::before{content:"!";border:0;top:.35em;width:20px;height:20px;border-radius:50%;background:var(--n-orange);color:var(--n-on);display:grid;place-items:center;font-weight:900;font-size:.8rem}
+  .nt-page .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+  .nt-page .two h4{margin:4px 0 0;font-size:1rem}
+  /* 流程 */
+  .nt-page .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0 14px;padding:0}
+  .nt-page .flow .st{--fc:var(--n-purple);flex:1 1 130px;border:2px solid var(--fc);background:var(--n-paper);border-radius:12px;padding:8px 12px;text-align:center;line-height:1.5}
+  .nt-page .flow .st:nth-of-type(2){--fc:var(--n-blue)}.nt-page .flow .st:nth-of-type(3){--fc:var(--n-green)}.nt-page .flow .st:nth-of-type(4){--fc:var(--n-orange)}
+  .nt-page .flow .st b{display:block;color:var(--fc);font-size:1.05rem}
+  .nt-page .flow .st small{color:var(--n-muted);font-size:.9rem}
+  .nt-page .flow .ar{align-self:center;color:var(--n-muted);font-weight:700}
+  /* 提示詞：⑦ 虛線程式框 */
+  .nt-page .prompt{border:2px dashed var(--n-code-line);background:var(--n-code-bg);border-radius:12px;margin:10px 0 16px}
+  .nt-page .prompt-h{background:transparent;border-bottom:1.5px dashed var(--n-code-line);padding:6px 14px}
+  .nt-page .prompt-h b{color:var(--n-blue)}.nt-page .prompt-h small{color:var(--n-muted)}
+  .nt-page .prompt-h button{background:var(--n-blue);color:var(--n-on)}
+  .nt-page .prompt pre{background:transparent;color:var(--n-ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:1rem;line-height:1.75;padding:10px 16px;margin:0}
+  /* 練習框 */
+  .nt-page .ex{position:relative;margin:40px 0 22px;padding:30px 22px 14px;background:var(--n-paper)}
+  .nt-page .ex::before{content:"";position:absolute;inset:0;border:2.6px solid var(--n-ink);border-radius:16px 22px 14px 24px/22px 14px 24px 16px;pointer-events:none}
+  .nt-page .ex>h3:first-child{position:absolute;top:-24px;left:18px;margin:0;background:var(--n-paper);padding:0 12px;display:flex;align-items:baseline;gap:10px;font-size:1.15rem;color:var(--n-ink)}
+  .nt-page .ex>h3 .no{color:var(--n-red);font-size:1.05rem}.nt-page .ex>h3 .no b{font-size:2rem;margin-left:4px}
+  .nt-page .ex .nc{margin-top:28px}
+  /* 參考答案 */
+  .nt-page details.ref{border:2px dashed var(--n-teal);border-radius:12px;background:transparent;margin:10px 0 8px}
+  .nt-page details.ref>summary{color:var(--n-teal)}
+  .nt-page details.ref[open]>summary{border-bottom:2px dashed var(--n-teal)}
+  .nt-page .ref .ref-b p,.nt-page .ref .ref-b li{margin:2px 0}
+  /* 表格 */
+  .nt-page .tbl{width:100%;border-collapse:collapse;background:var(--n-paper);font-size:.98rem}
+  .nt-page .tbl th,.nt-page .tbl td{border:1.5px solid var(--n-tline);padding:7px 12px;text-align:left;vertical-align:top;line-height:1.65}
+  .nt-page .tbl th{background:var(--n-blue-bg);color:var(--n-ink);white-space:nowrap}
+  .nt-page .tbl.help th{background:var(--n-orange-bg)}
+  .nt-page .x .tbl.help,.nt-page .x .tbl.wide{min-width:640px}
+  .nt-page .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:0}
+  .nt-page .dot.g{background:#2F9459}.nt-page .dot.y{background:#E2B007}.nt-page .dot.r{background:#D2423F}
+  .nt-page .note{color:var(--n-muted);font-size:.92rem}
+  .nt-page .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px}
+  .nt-page .duo>div{border:2px solid var(--n-tline);border-radius:14px;padding:12px 16px;background:var(--n-paper)}
+  .nt-page .duo>div.good{border-color:var(--n-teal)}
+  .nt-page .duo h4{margin:0 0 6px;font-size:1rem}.nt-page .duo .good h4{color:var(--n-teal)}
+  .nt-page .duo p{margin:4px 0}
+  .nt-page .cite{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--n-blue);color:var(--n-on);font-size:.75rem;font-weight:700;vertical-align:.15em;margin-left:2px}
+  .nt-page .case{background:var(--n-paper)}
+  .nt-page .mock{margin-top:12px}
+  .nt-page .mock figcaption b{color:var(--n-red)}
+  /* ⑧ 手繪圖 */
+  .nt-page .sk{margin:14px 0 18px;padding:12px 12px 6px;background:var(--n-sk-bg);border-radius:14px;border:1.5px solid var(--n-tline)}
+  .nt-page .sk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .nt-page .sk-canvas{position:relative;min-width:720px}
+  .nt-page .sk-canvas>svg{display:block;width:100%;height:auto}
+  .nt-page .sk-canvas>svg.wires{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
+  .nt-page svg.wires path{fill:none;stroke-linecap:round;filter:url(#nt-rough-l)}
+  .nt-page .sk text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;fill:var(--n-sk-ink)}
+  .nt-page .sk .tb{font-size:23px;font-weight:700}.nt-page .sk .ts{font-size:17px;fill:var(--n-sk-mut)}.nt-page .sk .tm{font-size:18px;paint-order:stroke;stroke:var(--n-sk-bg);stroke-width:6px;stroke-linejoin:round}
+  .nt-page .sk .th{font-family:"Ink Free","Microsoft JhengHei",sans-serif;font-weight:700}
+  .nt-page .sk .fr{fill:var(--n-sk-box);stroke:var(--n-sk-ink);stroke-width:2.6;filter:url(#nt-rough)}
+  .nt-page .sk .fr.off{fill:var(--n-sk-off);stroke:#8C939C}
+  .nt-page .sk .zn{fill:none;stroke:var(--n-sk-zone);stroke-width:2.4;stroke-dasharray:9 7;filter:url(#nt-rough)}
+  .nt-page .sk .lb{fill:var(--n-sk-bg)}
+  .nt-page .sk .ln{fill:none;stroke:var(--n-sk-ink);stroke-width:2.2}
+  .nt-page .sk .ic{fill:none;stroke:var(--n-sk-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nt-page .sk .q{fill:var(--n-sk-q);stroke:#2F6FDB;stroke-width:1.5}
+  .nt-page .sk .soft{fill:var(--n-sk-off);stroke:none}
+  .nt-page .sk .dash{fill:none;stroke:var(--n-sk-mut);stroke-width:1.8;stroke-dasharray:6 5}
+  .nt-page .sk .red{fill:#D63B3B}.nt-page .sk .blue{fill:#2F6FDB}.nt-page .sk .green{fill:#2E9A55}.nt-page .sk .orange{fill:#DD7716}.nt-page .sk .mut{fill:var(--n-sk-mut)}.nt-page .sk .w{fill:#fff}
+  [data-theme="dark"] .nt-page .sk .red{fill:#FF7B78}[data-theme="dark"] .nt-page .sk .blue{fill:#7FAEF2}[data-theme="dark"] .nt-page .sk .green{fill:#6CCB8F}[data-theme="dark"] .nt-page .sk .orange{fill:#F2A65E}
+  .nt-page .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 10px;padding:8px 14px;border:2px solid var(--n-tline);border-radius:12px;font-size:.92rem;color:var(--n-sk-ink)}
+  .nt-page .legend b{font-family:"Ink Free","Microsoft JhengHei",sans-serif;margin-right:4px}
+  .nt-page .legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .nt-page .legend svg{width:44px;height:16px;flex:none;overflow:visible}
+  .nt-page .sk figcaption{font-size:.95rem;color:var(--n-sk-ink);padding:6px 4px 4px}
+.nt-page .sk figcaption .note{display:inline-block;margin-top:10px}
+  .nt-page .sk .hint{display:none;font-size:.85rem;color:var(--n-sk-mut);margin:0 0 6px}
+  .nt-page .nums{list-style:none;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+  .nt-page .nums li{position:relative;padding-left:34px}
+  .nt-page .nums li i{position:absolute;left:0;top:.25em;width:24px;height:24px;border-radius:50%;color:#fff;font:900 .9rem "Ink Free","Microsoft JhengHei",sans-serif;font-style:normal;display:grid;place-items:center}
+  .nt-page .nums li.full{grid-column:1/-1}
+  .nt-page .nums i.b{background:#2F6FDB}.nt-page .nums i.g{background:#2E9A55}.nt-page .nums i.o{background:#DD7716}.nt-page .nums i.r{background:#D63B3B}.nt-page .nums i.k{background:var(--n-sk-ink);color:var(--n-sk-bg)}
+  .nt-page .recap{border:0;background:transparent}
+  .nt-page .recap h2::before{display:none}
+  @media(max-width:860px){.nt-page>header{padding-right:52px}.nt-page .sticky{position:static;transform:none;width:auto;margin:16px 0 4px;display:flex;align-items:center;justify-content:center;gap:4px 16px;flex-wrap:wrap;padding:12px 16px}.nt-page .sticky::before{display:none}.nt-page .sticky .big{font-size:2.6rem}}
+  @media(max-width:760px){
+    .nt-page{--n-sheet:linear-gradient(90deg,transparent 10px,var(--n-margin) 10px 12px,transparent 12px),repeating-linear-gradient(180deg,transparent 0 43px,var(--n-rule) 43px 44px),var(--n-paper)}
+    .nt-page>header::before,.nt-page .lx-meta::before,.nt-page main::before{display:none}
+    .nt-page>header,.nt-page .lx-meta,.nt-page main{margin-left:8px;margin-right:8px}
+    .nt-page>header{margin-top:80px;padding:28px 16px 18px 26px}
+    .nt-page .lx-meta{padding:2px 12px 14px 22px}
+    .nt-page main{padding:14px 14px 40px 24px}
+    .nt-page .two,.nt-page .duo,.nt-page .nums{grid-template-columns:1fr}
+    .nt-page .seg>h2{font-size:1.45rem}
+    .nt-page .ex{padding:30px 14px 12px}.nt-page .nc{padding:24px 14px 10px}
+    .nt-page ol.steps>li{padding-left:44px}
+    .nt-page .sk .hint{display:block}
+  }
+  .nt-page figure.ill{margin:18px auto 22px;max-width:50%}
+  @media (max-width:720px){.nt-page figure.ill{max-width:100%}}
+  .nt-page figure.ill img,.nt-page figure.ill video{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--n-tline);background:var(--n-paper)}
+  .nt-page figure.ill figcaption{margin-top:6px;color:var(--n-muted);font-size:.92rem;text-align:center}
+  .nt-page figure.ill.shot img{border-color:var(--n-code-line)}
+  /* 本課專用（多 Agent 協作模式）：分工樹 .mac-tree、看板四欄 .mac-kb、三種回報 .mac-3、下一步 .mac-next */
+  .nt-page .mac-tree{margin:14px 0 8px;padding:16px 14px 18px;background:var(--n-sk-bg);border:1.5px solid var(--n-tline);border-radius:14px;color:var(--n-sk-ink)}
+  .nt-page .mac-top{display:flex;flex-direction:column;align-items:center}
+  .nt-page .mac-node{display:inline-block;box-sizing:border-box;border:2.4px solid var(--n-sk-ink);border-radius:12px 14px 10px 14px;padding:6px 14px;background:var(--n-sk-box);color:var(--n-sk-ink);text-align:center;font-weight:700;line-height:1.45}
+  .nt-page .mac-node small{display:block;font-weight:400;color:var(--n-sk-mut);font-size:.84rem}
+  .nt-page .mac-node.you{border-color:var(--n-red);color:var(--n-red)}
+  .nt-page .mac-node.boss{border-color:var(--n-teal);background:color-mix(in srgb,var(--n-teal) 12%,var(--n-sk-box));min-width:220px}
+  .nt-page .mac-down{width:0;height:22px;border-left:2.4px solid var(--n-sk-zone)}
+  .nt-page .mac-down.say{position:relative;height:30px}
+  .nt-page .mac-down.say span{position:absolute;left:10px;top:4px;white-space:nowrap;font-size:.82rem;color:var(--n-sk-mut)}
+  .nt-page .mac-groups{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+  .nt-page .mac-groups::before{content:"";position:absolute;top:0;left:10%;right:10%;border-top:2.4px solid var(--n-sk-zone)}
+  .nt-page .mac-g{--c:var(--n-blue);position:relative;padding-top:20px;margin:0;min-width:0;line-height:1.45}
+  .nt-page .mac-g::before{content:"";position:absolute;top:0;left:50%;height:20px;border-left:2.4px solid var(--n-sk-zone)}
+  .nt-page .mac-g.ga{--c:var(--n-blue)}.nt-page .mac-g.gb{--c:var(--n-green)}.nt-page .mac-g.gc{--c:var(--n-orange)}.nt-page .mac-g.gd{--c:var(--n-purple)}.nt-page .mac-g.ge{--c:var(--n-teal)}
+  .nt-page .mac-g>.mac-node{display:block;border-color:var(--c);color:var(--n-sk-ink);padding:6px 8px}
+  .nt-page .mac-g>.mac-node b{color:var(--c)}
+  .nt-page .mac-g ul{list-style:none;margin:8px 0 0;padding:0 0 0 10px;border-left:2px dashed var(--c)}
+  .nt-page .mac-g li{margin:0 0 6px;padding:4px 8px;border:1.5px solid var(--n-tline);border-radius:8px;background:var(--n-sk-box);font-size:.86rem;line-height:1.4}
+  .nt-page .mac-g li b{display:block;color:var(--c);font-size:.8rem}
+  .nt-page .mac-g li.none{border-style:dashed;color:var(--n-sk-mut);background:transparent}
+  .nt-page .mac-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;padding:8px 0 0;border-top:2px dashed var(--n-tline);font-size:.88rem;color:var(--n-sk-mut)}
+  .nt-page .mac-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 16px}
+  .nt-page .mac-3>div{border:2px solid var(--n-tline);border-radius:14px;padding:10px 14px;background:var(--n-paper)}
+  .nt-page .mac-3 h4{margin:0 0 4px;font-size:1.02rem}
+  .nt-page .mac-3 p{margin:0;font-size:.95rem;line-height:1.7}
+  .nt-page .mac-3 .r-ok h4{color:var(--n-green)}.nt-page .mac-3 .r-ask h4{color:var(--n-blue)}.nt-page .mac-3 .r-stuck h4{color:var(--n-red)}
+  .nt-page .mac-kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 6px}
+  .nt-page .mac-col{--c:var(--n-blue);border:2px solid var(--c);border-radius:12px;background:var(--n-paper);padding:8px;min-width:0}
+  .nt-page .mac-col.c2{--c:var(--n-teal)}.nt-page .mac-col.c3{--c:var(--n-orange)}.nt-page .mac-col.c4{--c:var(--n-green)}
+  .nt-page .mac-col h4{margin:0 0 8px;color:var(--c);font-size:1rem;text-align:center;line-height:1.4}
+  .nt-page .mac-col h4 small{display:block;color:var(--n-muted);font-weight:400;font-size:.78rem}
+  .nt-page .mac-card{border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--n-tline));border-radius:8px;padding:6px 8px;margin:0 0 8px;background:var(--n-sk-box);font-size:.9rem;line-height:1.5}
+  .nt-page .mac-card b{display:block;color:var(--c);font-size:.78rem}
+  .nt-page .mac-card.blk{border-color:var(--n-red)}
+  .nt-page .mac-card.blk em{display:block;font-style:normal;color:var(--n-red);font-size:.82rem}
+  .nt-page .mac-card .acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .nt-page .mac-card .acts span{border:1.5px solid var(--n-green);color:var(--n-green);border-radius:6px;padding:0 6px;font-size:.78rem;font-weight:700}
+  .nt-page .mac-card .acts span.no{border-color:var(--n-red);color:var(--n-red)}
+  .nt-page .mac-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+  .nt-page .mac-next a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px;background:var(--n-paper);color:var(--n-ink);text-decoration:none;box-shadow:3px 4px 0 var(--n-shadow)}
+  .nt-page .mac-next a:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--n-shadow);border-color:var(--n-teal)}
+  .nt-page .mac-next a:focus-visible{outline:3px solid var(--n-orange);outline-offset:2px}
+  .nt-page .mac-next small{color:var(--n-red);font-weight:700;font-size:.85rem}
+  .nt-page .mac-next b{color:var(--n-teal);font-size:1.08rem}
+  .nt-page .mac-next span{color:var(--n-muted);font-size:.92rem;line-height:1.6}
+  .nt-page .mac-week{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .nt-page .mac-week li{border:2px solid var(--n-tline);border-radius:10px;padding:8px 12px;background:var(--n-paper);line-height:1.65}
+  .nt-page .mac-week li b{display:block;color:var(--n-teal)}
+  .nt-page .prompt pre.cmd{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:.88rem;line-height:1.65;white-space:pre-wrap;word-break:break-all}
+  @media(max-width:900px){
+    .nt-page .mac-groups{grid-template-columns:1fr;gap:12px;padding-left:16px}
+    .nt-page .mac-groups::before{top:0;bottom:22px;left:0;right:auto;border-top:0;border-left:2.4px solid var(--n-sk-zone)}
+    .nt-page .mac-g{padding-top:0}
+    .nt-page .mac-g::before{top:18px;left:-16px;width:16px;height:0;border-left:0;border-top:2.4px solid var(--n-sk-zone)}
+    .nt-page .mac-g>.mac-node{text-align:left}
+    .nt-page .mac-kb{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:760px){
+    .nt-page .mac-3,.nt-page .mac-next,.nt-page .mac-week{grid-template-columns:1fr}
+    .nt-page .mac-node.boss{min-width:0}
+    .nt-page #goal .flow .st{flex-basis:auto}
+  }
+  .nt-page .mac-fig{margin:12px 0 16px}
+  .nt-page .mac-fig figcaption{text-align:left}
+  /* 情境對照：單一對話 vs 多 agent（.vs-*）。同一個顏色＝同一件工作 */
+  .nt-page .vs-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 4px;font-size:.9rem;color:var(--n-muted)}
+  .nt-page .vs-key span{display:inline-flex;align-items:center;gap:6px}
+  .nt-page .vs-key i{width:14px;height:14px;border-radius:4px;background:var(--t)}
+  .nt-page .vs-case{margin:22px 0 20px;padding:14px 16px 10px;border:2px solid var(--n-tline);border-radius:16px;background:var(--n-paper)}
+  .nt-page .vs-case>h4{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;font-size:1.15rem}
+  .nt-page .vs-case>h4 .hand{color:var(--n-red);font-size:1.5rem;line-height:1}
+  .nt-page .vs-case>p{margin:0 0 10px;color:var(--n-muted)}
+  .nt-page .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .nt-page .vs>figure{--c:var(--n-red);margin:0;display:flex;flex-direction:column;border:2.4px solid var(--c);border-radius:14px;padding:10px 12px 6px;background:var(--n-sk-bg);color:var(--n-sk-ink);min-width:0}
+  .nt-page .vs>figure.good{--c:var(--n-teal)}
+  .nt-page .vs h5{margin:0 0 8px;color:var(--c);font-size:1.02rem}
+  .nt-page .vs ul.vs-pts{margin:auto 0 0;padding:8px 0 0 1.2em;font-size:.92rem;border-top:1.5px dashed var(--n-tline)}
+  .nt-page .vs ul.vs-pts li{line-height:1.65}
+  .nt-page .t1{--t:var(--n-blue)}.nt-page .t2{--t:var(--n-green)}.nt-page .t3{--t:var(--n-orange)}.nt-page .t4{--t:var(--n-purple)}
+  .nt-page .cw{border:2px solid var(--n-sk-ink);border-radius:10px;background:var(--n-sk-box);overflow:hidden;margin-bottom:8px}
+  .nt-page .cw-h{display:flex;justify-content:space-between;gap:8px;padding:3px 10px;background:var(--n-sk-off);font-size:.8rem;font-weight:700;color:var(--n-sk-mut)}
+  .nt-page .cw-b{display:flex;flex-direction:column;gap:5px;padding:8px 10px}
+  .nt-page .msg{max-width:90%;padding:3px 9px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--t,var(--n-tline)) 55%,transparent);background:color-mix(in srgb,var(--t,var(--n-tline)) 13%,var(--n-sk-box));font-size:.84rem;line-height:1.5}
+  .nt-page .msg.me{align-self:flex-end;border-bottom-right-radius:3px}
+  .nt-page .msg.ai{align-self:flex-start;border-bottom-left-radius:3px}
+  .nt-page .msg>em{font-style:normal;font-weight:700;font-size:.74rem;color:var(--n-sk-mut);margin-right:4px}
+  .nt-page .msg.more{align-self:center;border:0;background:none;color:var(--n-sk-mut);font-size:.78rem}
+  .nt-page .msg.err{outline:2px dashed var(--n-red);outline-offset:1px}
+  .nt-page .bug{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:var(--n-red);color:var(--n-on);font-size:.72rem;font-weight:700;white-space:nowrap}
+  .nt-page .ma{display:flex;flex-direction:column;align-items:center;margin-bottom:8px}
+  .nt-page .ma .mac-node{font-size:.88rem;padding:3px 12px}
+  .nt-page .ma .mac-node.boss{min-width:0}
+  .nt-page .ma .mac-down{height:12px}
+  .nt-page .ma-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;width:100%;padding-top:10px;border-top:2.4px solid var(--n-sk-zone)}
+  .nt-page .ma-s{border:2px solid var(--t,var(--n-sk-ink));border-radius:10px;background:var(--n-sk-box);padding:5px 8px;font-size:.8rem;line-height:1.45;min-width:0}
+  .nt-page .ma-s b{display:block;color:var(--t,var(--n-sk-ink));font-size:.82rem}
+  .nt-page .chip{display:inline-block;margin-top:3px;padding:0 7px;border:1.5px solid currentColor;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+  .nt-page .chip.todo{color:var(--n-blue)}.nt-page .chip.doing{color:var(--n-teal)}.nt-page .chip.rev{color:var(--n-orange)}.nt-page .chip.done{color:var(--n-green)}.nt-page .chip.blk{color:var(--n-red)}
+  .nt-page .ma-foot{width:100%;margin-top:8px;padding:4px 8px;border-radius:8px;background:var(--n-sk-off);font-size:.8rem;color:var(--n-sk-mut);text-align:center}
+  .nt-page .tbl td.kp{white-space:nowrap;font-weight:700}
+  @media(max-width:760px){.nt-page .vs{grid-template-columns:1fr}.nt-page .vs-case{padding:12px 10px 8px}}
+  .tbl th.mac-nw{white-space:nowrap}.tbl tr td:first-child>b{white-space:nowrap}
+</style>
+</head>
+<body class="nt-page">
+  <button type="button" class="st-btn" aria-controls="side-toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目錄</button>
+  <nav class="side-toc" id="side-toc" aria-label="本課目錄">
+    <p class="st-h kai">目錄<small>54 分</small></p>
+    <ol>
+      <li><a href="#top"><b class="hand">↑</b><span>開頭</span></a></li>
+      <li><a href="#goal"><b class="hand">★</b><span>學完你會</span><em>2 分</em></a></li>
+      <li><a href="#s1"><b class="hand">1</b><span>為什麼要分對話</span><em>12 分</em></a><a class="sub" href="#cases">4 個情境：單一 vs 多 agent</a><a class="sub" href="#ex1">練習 1　檢查你的對話框</a></li>
+      <li><a href="#s2"><b class="hand">2</b><span>三層分工</span><em>8 分</em></a><a class="sub" href="#ex2">練習 2　畫你的分工圖</a></li>
+      <li><a href="#s3"><b class="hand">3</b><span>派工、審核、回報</span><em>8 分</em></a></li>
+      <li><a href="#s4"><b class="hand">4</b><span>要不要開執行 agent</span><em>6 分</em></a><a class="sub" href="#ex3">練習 3　判斷題</a></li>
+      <li><a href="#s5"><b class="hand">5</b><span>用 Scrum 看板管</span><em>10 分</em></a><a class="sub" href="#ex4">練習 4　看板情境題</a></li>
+        <li><a href="#s6"><b class="hand">6</b><span>第一個提示詞</span><em>8 分</em></a><a class="sub" href="#ex5">練習 5　改寫成你的版本</a></li>
+      <li class="st-gap"><a href="#faq"><b class="hand">?</b><span>常見問題</span><em>查表</em></a></li>
+      <li><a href="#check"><b class="hand">☑</b><span>自我檢核</span></a></li>
+      <li><a href="#recap"><b class="hand">✓</b><span>重點回顧與下一步</span></a></li>
+    </ol>
+  </nav>
+  <header id="top">
+    <p class="kick">第 3 級 · 進階 · 自學 · 前導課</p>
+    <h1 class="kai">多 Agent<br>協作模式</h1>
+    <p class="sub">6 段，先學 AI 團隊怎麼分工、派工、審核，再學怎麼用 Scrum 看板把整個團隊管好，最後拿一份提示詞馬上開始。</p>
+    <p class="sum"><span class="tag">一句話</span>一件工作一個對話，分三層管：<span class="mk">你只對總管講話，組長把關，執行 agent 動手</span>；進度全寫在看板，只有人能按完成。</p>
+    <aside class="sticky" aria-label="本課長度"><b class="hand">本課長度</b><span class="big hand">54<small>分</small></span><span>6 段 · 5 個練習</span></aside>
+  </header>
+  <main>
+    <section class="seg" id="goal">
+      <h2 class="kai"><span class="sn hand">★</span><span class="tt">學完你會</span><small class="tm">2 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>這是<span class="mk">工作儀表板課的前導課</span>：先懂「為什麼這樣分工」，後面的課才看得懂。</p>
+      <ul class="checks ok">
+        <li>說得出為什麼不要把所有工作塞在同一個對話框。</li>
+        <li>畫出自己的三層分工圖：總管理者 → 組長 → 執行 agent。</li>
+        <li>寫一張派工單，並說清楚什麼時候要回報、怎樣算做完。</li>
+        <li>判斷一件工作該開執行 agent，還是組長自己做就好。</li>
+        <li>說得出 Scrum 看板上的目標、站會、四種狀態、審核、回顧、AI 用量各管什麼。</li>
+        <li>複製一份「第一個提示詞」，改成自己的版本，讓 AI 幫你建好團隊。</li>
+      </ul>
+      <div class="nc blue">
+        <h3>先認識 3 個詞</h3>
+        <ul>
+          <li><b>Agent</b>：會自己動手做事的 AI，不只回答，還會開檔案、改文件、跑程式。</li>
+          <li><b>對話（工作階段）</b>：你和 AI 的一個聊天視窗。每個對話只記得自己聊過的內容。</li>
+          <li><b>上下文</b>：AI 在一個對話裡「記得的所有內容」。它有容量上限，聊太長前面的內容會被摘要或擠掉。</li>
+        </ul>
+      </div>
+      <div class="flow" aria-label="本課在系列中的位置">
+        <div class="st"><b>本課</b><small>分工模式＋看板管理</small></div><span class="ar" aria-hidden="true">→</span>
+        <div class="st"><b>工作儀表板</b><small>看板怎麼運作、自己架一套</small></div><span class="ar" aria-hidden="true">→</span>
+        <div class="st"><b>AI 個人秘書</b><small>主管日常怎麼用</small></div><span class="ar" aria-hidden="true">→</span>
+        <div class="st"><b>操作模擬</b><small>在模擬看板上動手試</small></div>
+      </div>
+    </section>
+
+    <section class="seg" id="s1">
+      <h2 class="kai"><span class="sn hand">1</span><span class="tt">為什麼要分對話</span><small class="tm">第 1 段 · 12 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>所有工作擠在同一個對話框，AI <span class="mk">會忘、會混、只能一件一件排隊做</span>。</p>
+
+      <h3 class="ph"><i>看</i>一個對話做到底，會發生 4 件事</h3>
+      <div class="x"><table class="tbl">
+        <tr><th>麻煩</th><th>為什麼會這樣</th><th>你會看到</th></tr>
+        <tr><td>上下文太長會忘</td><td>上下文有上限，聊太久，前面交代的規則會被摘要或擠掉。</td><td>明明說過「用公司範本」，後面又忘了。</td></tr>
+        <tr><td>任務互相干擾</td><td>A 案和 B 案的資料都在同一個對話裡。</td><td>報價表裡出現另一個客戶的數字。</td></tr>
+        <tr><td>無法平行</td><td>一個對話一次只做一件事。</td><td>簡報做完才輪到週報，等很久。</td></tr>
+        <tr><td>難追蹤</td><td>進度散在長長的聊天紀錄裡。</td><td>要往上捲很久，才知道某件事做到哪。</td></tr>
+      </table></div>
+
+      <div class="duo">
+        <div><h4>✗ 一個對話做到底</h4><p>簡報、週報、查資料全丟給同一個 AI。</p><p>越聊越長，越來越容易出錯。</p></div>
+        <div class="good"><h4>✓ 一件工作一個對話</h4><p>每件工作開一個新對話，各自只記自己的事。</p><p>可以同時做，壞了也只影響一件。</p></div>
+      </div>
+
+      <h3 class="ph" id="cases"><i>看</i>4 個常見情境：單一對話 vs 多 agent</h3>
+      <p>左邊是「所有事都丟給同一個對話」，右邊是「總管理者分派給各組」。<b>同一個顏色＝同一件工作</b>，紅色標籤是單一對話容易出的狀況。</p>
+      <p class="note">以下都是示意畫面，客戶、數字、工作名稱皆為虛構。</p>
+
+      <div class="vs-case">
+        <h4><span class="hand">A</span>同一天要做 3 件事：回信、改簡報、查資料</h4>
+        <p>早上一次交代：回客戶 A 的報價信、簡報第 3 頁改圖、查上月業績。</p>
+        <div class="vs">
+          <figure class="bad" aria-label="情境 A 單一對話示意">
+            <h5>✗ 單一對話：3 件事擠在一起</h5>
+            <div class="cw"><div class="cw-h"><span>對話 1</span><span>46 則</span></div><div class="cw-b">
+              <span class="msg more">⋯ 前面還有 40 則 ⋯</span>
+              <span class="msg me t1"><em>你</em>幫我回客戶 A 的報價信</span>
+              <span class="msg me t2"><em>你</em>簡報第 3 頁改成長條圖</span>
+              <span class="msg me t3"><em>你</em>順便查上月業績</span>
+              <span class="msg ai t1 err"><em>AI</em>信件草稿：「…附上上月業績 ○○ 萬…」<span class="bug">混到別件的資料</span></span>
+              <span class="msg me t2"><em>你</em>簡報改好了嗎？</span>
+              <span class="msg ai t2 err"><em>AI</em>還沒開始，正在查業績<span class="bug">只能排隊</span></span>
+            </div></div>
+            <ul class="vs-pts"><li>3 件事共用同一份記憶，回信裡混進了業績數字。</li><li>一次只能做一件，簡報要排隊。</li><li>每件做到哪，要你一則一則問。</li></ul>
+          </figure>
+          <figure class="good" aria-label="情境 A 多 agent 示意">
+            <h5>✓ 多 agent：各組同時做</h5>
+            <div class="ma">
+              <span class="mac-node boss">總管理者<small>開 3 張工作單，分給 3 組</small></span>
+              <span class="mac-down" aria-hidden="true"></span>
+              <div class="ma-row">
+                <div class="ma-s t1"><b>文書組</b>T-101 回客戶 A 報價信<br><span class="chip rev">待審核</span></div>
+                <div class="ma-s t2"><b>簡報組</b>T-102 第 3 頁改長條圖<br><span class="chip doing">進行中</span></div>
+                <div class="ma-s t3"><b>資料組</b>T-103 查上月業績<br><span class="chip done">已完成</span></div>
+              </div>
+              <span class="ma-foot">看板一眼看到：1 件等你審、1 件進行中、1 件完成</span>
+            </div>
+            <ul class="vs-pts"><li>3 件同時做，各組只看自己的資料，不會混。</li><li>做完先由組長檢查，再送你審核。</li><li>不用問，打開看板就知道進度。</li></ul>
+          </figure>
+        </div>
+      </div>
+
+      <div class="vs-case">
+        <h4><span class="hand">B</span>5 份提案要照同一張清單審稿</h4>
+        <p>每份都要照「審稿清單 12 項」檢查，最後交一張總表。</p>
+        <div class="vs">
+          <figure class="bad" aria-label="情境 B 單一對話示意">
+            <h5>✗ 單一對話：一份接一份排隊</h5>
+            <div class="cw"><div class="cw-h"><span>對話 1</span><span>83 則</span></div><div class="cw-b">
+              <span class="msg me t1"><em>你</em>這 5 份提案照審稿清單看</span>
+              <span class="msg ai t1"><em>AI</em>第 1 份審完，查了 12 項</span>
+              <span class="msg ai t1"><em>AI</em>第 2 份審完，查了 12 項</span>
+              <span class="msg more">⋯ 第 3 份審到一半，對話越來越長 ⋯</span>
+              <span class="msg ai t1 err"><em>AI</em>第 4 份審完，查了 7 項<span class="bug">清單被擠掉</span></span>
+              <span class="msg me t1"><em>你</em>第 1 份的第 5 點意見是什麼？</span>
+              <span class="msg ai t1 err"><em>AI</em>我往前找一下…<span class="bug">難追</span></span>
+            </div></div>
+            <ul class="vs-pts"><li>5 份只能一份接一份，等很久。</li><li>對話越長，越後面的稿子越容易漏查。</li><li>想回頭看某份的意見，要往上捲很久。</li></ul>
+          </figure>
+          <figure class="good" aria-label="情境 B 多 agent 示意">
+            <h5>✓ 多 agent：拆給執行 agent 同時審</h5>
+            <div class="ma">
+              <span class="mac-node boss">審稿組長<small>保管審稿清單、最後彙整總表</small></span>
+              <span class="mac-down" aria-hidden="true"></span>
+              <div class="ma-row">
+                <div class="ma-s t1"><b>B-w01</b>提案 1<br><span class="chip done">已交</span></div>
+                <div class="ma-s t1"><b>B-w02</b>提案 2<br><span class="chip done">已交</span></div>
+                <div class="ma-s t1"><b>B-w03</b>提案 3<br><span class="chip rev">組長檢查中</span></div>
+                <div class="ma-s t1"><b>B-w04</b>提案 4、5<br><span class="chip doing">進行中</span></div>
+              </div>
+              <span class="ma-foot">每個執行 agent 拿到同一張清單，只審自己那幾份</span>
+            </div>
+            <ul class="vs-pts"><li>4 個執行 agent 同時審，時間縮短。</li><li>每份都從頭照清單查，不會越審越少。</li><li>組長收齊，整理成一張總表再送你審。</li></ul>
+          </figure>
+        </div>
+      </div>
+
+      <div class="vs-case">
+        <h4><span class="hand">C</span>追一個 8 週的長期專案</h4>
+        <p>專案有 8 個工作項目，每週要知道進度，也要記得當初的決定。</p>
+        <div class="vs">
+          <figure class="bad" aria-label="情境 C 單一對話示意">
+            <h5>✗ 單一對話：越久越記不住</h5>
+            <div class="cw"><div class="cw-h"><span>對話 1</span><span>312 則</span></div><div class="cw-b">
+              <span class="msg more">⋯ 前 250 則已被自動摘要 ⋯</span>
+              <span class="msg me t1"><em>你</em>第 2 週決定的上線日是哪天？</span>
+              <span class="msg ai t1 err"><em>AI</em>找不到這段紀錄<span class="bug">早期決定被擠掉</span></span>
+              <span class="msg me t2"><em>你</em>現在整體進度到哪？</span>
+              <span class="msg ai t2 err"><em>AI</em>請再告訴我各項目的狀態<span class="bug">要你自己記</span></span>
+            </div></div>
+            <ul class="vs-pts"><li>對話越長，早期的決定越容易被摘要掉。</li><li>整體進度只能靠你自己記。</li><li>沒有固定檢討，同樣的問題一再發生。</li></ul>
+          </figure>
+          <figure class="good" aria-label="情境 C 多 agent 示意">
+            <h5>✓ 多 agent：進度寫在看板，不靠記憶</h5>
+            <div class="ma">
+              <span class="mac-node boss">進度追蹤組長<small>8 個項目各一張工作卡</small></span>
+              <span class="mac-down" aria-hidden="true"></span>
+              <div class="ma-row">
+                <div class="ma-s t1"><b>工作卡</b>T-201～T-208<br><span class="chip done">5 完成</span> <span class="chip doing">2 進行</span> <span class="chip blk">1 卡關</span></div>
+                <div class="ma-s t2"><b>每日站會</b>昨天／今天／卡關<br><span class="chip doing">每天更新</span></div>
+                <div class="ma-s t4"><b>週五回顧</b>做得好／要改進／下週試試<br><span class="chip todo">每週一次</span></div>
+              </div>
+              <span class="ma-foot">決定和成果都寫在工作卡上，隨時查得到</span>
+            </div>
+            <ul class="vs-pts"><li>每件事的決定和成果都記在工作卡，不怕被擠掉。</li><li>站會和燃盡圖，一眼看出有沒有落後。</li><li>每週回顧，下週就改進。</li></ul>
+          </figure>
+        </div>
+      </div>
+
+      <div class="vs-case">
+        <h4><span class="hand">D</span>做到一半，主管臨時插件</h4>
+        <p>簡報做到第 5 頁，主管說 1 小時內要一份客訴統計。</p>
+        <div class="vs">
+          <figure class="bad" aria-label="情境 D 單一對話示意">
+            <h5>✗ 單一對話：插件打斷原本的工作</h5>
+            <div class="cw"><div class="cw-h"><span>對話 1</span><span>58 則</span></div><div class="cw-b">
+              <span class="msg me t2"><em>你</em>簡報做到第 5 頁，繼續</span>
+              <span class="msg me t3"><em>你</em>先停！1 小時內要客訴統計</span>
+              <span class="msg ai t3"><em>AI</em>客訴統計完成</span>
+              <span class="msg me t2"><em>你</em>好，回去做簡報</span>
+              <span class="msg ai t2 err"><em>AI</em>請問做到第幾頁？用哪個版型？<span class="bug">要重講背景</span></span>
+              <span class="msg ai t2 err"><em>AI</em>第 6 頁表格（套成統計表的格式）<span class="bug">格式混了</span></span>
+            </div></div>
+            <ul class="vs-pts"><li>插件打斷原本的工作，回頭要重講一次。</li><li>兩件工作的格式互相影響。</li><li>急件和一般工作排在同一條隊伍。</li></ul>
+          </figure>
+          <figure class="good" aria-label="情境 D 多 agent 示意">
+            <h5>✓ 多 agent：急件另開一張單</h5>
+            <div class="ma">
+              <span class="mac-node boss">總管理者<small>另開急件單，派給資料組</small></span>
+              <span class="mac-down" aria-hidden="true"></span>
+              <div class="ma-row">
+                <div class="ma-s t2"><b>簡報組</b>T-301 簡報第 6 頁<br><span class="chip doing">照常進行</span></div>
+                <div class="ma-s t3"><b>資料組</b>T-302 客訴統計・急件<br><span class="chip rev">待審核</span></div>
+              </div>
+              <span class="ma-foot">急件做完送審；「待審核」排在看板最前面</span>
+            </div>
+            <ul class="vs-pts"><li>簡報組繼續做，不用停、不用重講。</li><li>急件由另一組處理，格式不會混。</li><li>急件做完送審，「待審核」排在看板最前面，你先看到。</li></ul>
+          </figure>
+        </div>
+      </div>
+
+      <div class="nc purple">
+        <h3>可是對話一多，誰來管？</h3>
+        <p>對話分開後，新問題是「我要記得每個對話在做什麼」。所以要再加一個<b>總管</b>：你只跟它講話，由它幫你開對話、派工作、追進度。這就是第 2 段的三層分工。</p>
+      </div>
+
+      <div class="ex" id="ex1">
+        <h3><span class="no hand">練習<b>1</b></span>檢查你的對話框</h3>
+        <p>打開你最常用的一個 AI 對話，往上捲，數一數裡面做了幾件「不同的工作」。哪些應該拆成獨立的對話？</p>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>判斷原則：<b>用到的資料不一樣、交付的東西不一樣</b>，就該拆開。</p><p>例如「改簡報」和「查上月業績」用不同資料、交不同成果，應該分兩個對話；「改簡報第 3 頁」和「改簡報第 5 頁」是同一件工作，留在同一個對話就好。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s2">
+      <h2 class="kai"><span class="sn hand">2</span><span class="tt">三層分工：總管理者 → 組長 → 執行 agent</span><small class="tm">第 2 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>像一間小公司：<span class="mk">總管理者派工、組長把關、執行 agent 動手</span>；你只對總管理者下指令。</p>
+
+      <h3 class="ph"><i>看</i>實例：我們正在用的 AI 團隊</h3>
+      <figure class="mac-tree" aria-labelledby="tree-cap">
+        <div class="mac-top">
+          <span class="mac-node you">你（使用者）<small>只對總管理者下指令</small></span>
+          <span class="mac-down say" aria-hidden="true"><span>交辦／審核</span></span>
+          <span class="mac-node boss">總管理 agent<small>開工作單（T-xxx）、派給組長、驗收回報</small></span>
+          <span class="mac-down" aria-hidden="true"></span>
+        </div>
+        <ul class="mac-groups" aria-label="5 個小組">
+          <li class="mac-g gb"><span class="mac-node"><b>B</b> 簡報報告組長</span>
+            <ul><li><b>T-066</b>Scrum 看板操作模擬頁</li><li><b>T-037</b>課程大綱審稿</li></ul></li>
+          <li class="mac-g ga"><span class="mac-node"><b>A</b> 系統架構組長</span>
+            <ul><li><b>A-w03</b>新單通知排程</li><li><b>A-w02</b>儀表板改版</li><li><b>A-w01</b>讀信小幫手</li></ul></li>
+          <li class="mac-g ge"><span class="mac-node"><b>E</b> 知識工具組長</span>
+            <ul><li class="none">目前沒有工作</li></ul></li>
+          <li class="mac-g gc"><span class="mac-node"><b>C</b> 進度追蹤組長</span>
+            <ul><li class="none">目前沒有工作</li></ul></li>
+          <li class="mac-g gd"><span class="mac-node"><b>D</b> 人資管理組長</span>
+            <ul><li class="none">目前沒有工作</li></ul></li>
+        </ul>
+        <figcaption id="tree-cap" class="mac-key"><span>示意圖：依實際對話清單重畫，內部資訊已拿掉。</span><span>每個方框＝一個獨立對話</span><span>T-xxx＝工作編號；A-w01＝A 組第 1 個執行 agent</span></figcaption>
+      </figure>
+      <p>上圖每個方框都是一個獨立的對話。組長底下掛著的，是它為了某件工作開出來的執行 agent；沒工作的組，底下就是空的。</p>
+
+      <h3 class="ph"><i>看</i>三層各管什麼、不管什麼</h3>
+      <div class="x"><table class="tbl wide">
+        <tr><th>層級</th><th>負責</th><th>不做的事</th></tr>
+        <tr><td><b>總管理者</b><br>（1 個）</td><td>收你的需求、開工作單編號、派給對的組長；收回報後驗收，再告訴你。</td><td>不自己動手做；不管組內細節。</td></tr>
+        <tr><td><b>組長</b><br>（每組 1 個）</td><td>把工作拆小、決定要不要開執行 agent、審核成果，合格才送審並回報總管理者。</td><td>不跳過總管理者直接找你（除非你主動問）。</td></tr>
+        <tr><td><b>執行 agent</b><br>（一件工作 1 個）</td><td>只做被交辦的那一件事，做完交給組長。</td><td>不自己宣布完成；不碰別的工作。</td></tr>
+      </table></div>
+      <p class="note">下一課「工作儀表板」用比較口語的叫法：總管理者＝總管、組長＝小組長、執行 agent＝組員，指的是同一件事。</p>
+
+      <div class="nc green">
+        <h3>分組的原則</h3>
+        <ul class="checks ok">
+          <li>依「工作內容」分組：同一組用到的資料和規則差不多。上圖分成系統架構、簡報報告、進度追蹤、人資管理、知識工具 5 組。</li>
+          <li>組數不用多，2～3 組就能開始；某一組工作一直很多，再拆。</li>
+          <li>每組可以有自己的規則，例如簡報組都用同一種版型。</li>
+        </ul>
+      </div>
+
+      <div class="nc blue">
+        <h3>編號讓溝通變短</h3>
+        <ul>
+          <li><b>工作編號 T-xxx</b>：一件工作一個號碼。說「T-066 進度？」大家就知道是哪件，不用重講背景。</li>
+          <li><b>agent 編號 組別-w序號</b>：例如 B-w02 是 B 組第 2 個執行 agent。看板上一眼就知道是哪組的人在做。</li>
+        </ul>
+      </div>
+
+      <div class="ex" id="ex2">
+        <h3><span class="no hand">練習<b>2</b></span>畫你的分工圖</h3>
+        <p>列出你手上常做的工作，請 AI 幫你設計三層分工。</p>
+        <div class="prompt"><div class="prompt-h"><b>可以直接問 AI</b><small>把【】換成你的內容</small></div><pre>我想用多個 AI agent 分工處理工作，架構是：我 → 1 個總管理 agent → 幾個組長 → 執行 agent。
+我常做的工作有：
+1. 【工作 1】
+2. 【工作 2】
+3. 【工作 3】
+（繼續列）
+請幫我：
+1. 依工作內容分成 2～5 組，每組取一個名字，寫出負責什麼、不負責什麼。
+2. 每組舉 1 件工作，說明是組長自己做，還是要開執行 agent，理由一句話。
+用表格回答。</pre></div>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>好的分組有 2 個特徵：① 每件工作都只屬於一組，不會兩組搶；② 每組的工作用到的資料差不多。</p><p>如果 AI 分出 6 組以上，請它合併；一開始組太多，總管理者派工反而容易派錯。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s3">
+      <h2 class="kai"><span class="sn hand">3</span><span class="tt">派工、審核、回報</span><small class="tm">第 3 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>工作往下派、成果往上交，<span class="mk">每一層都先檢查再往上交</span>；只有 3 種情況才回報。</p>
+
+      <h3 class="ph"><i>看</i>一件工作走 7 步</h3>
+      <ol class="steps">
+        <li><b>你交辦</b>：跟總管理者說一句話，例如「再加一門課，放在儀表板課前面」。</li>
+        <li><b>總管理者開單</b>：取工作編號（例如 T-067），判斷屬於哪一組，派給該組組長。<span class="see"><b>看板上</b>多一張 T-067 卡片，標著 B 組。</span></li>
+        <li><b>組長拆工作</b>：小事自己做；大事開一個執行 agent（例如 B-w02），寫好派工單交給它。<span class="see"><b>看板上</b>B-w02 出現，狀態「作業中」。</span></li>
+        <li><b>執行 agent 做完</b>：把成果檔位置、一句話成果、已知限制回報給組長。</li>
+        <li><b>組長審核</b>：照派工單的「驗收」逐項檢查，不合格就退回重做。</li>
+        <li><b>組長送審、回報</b>：把工作設成「待審核」，附一句話成果和產出檔，再回報總管理者。<span class="see"><b>看板上</b>卡片排到最前面，出現「✔ 通過／↩ 退回」按鈕。</span></li>
+        <li><b>你核准</b>：看過成果，在看板按「✔ 通過」才算完成；按「↩ 退回」並寫原因，工作會回去重做。</li>
+      </ol>
+
+      <h3 class="ph"><i>看</i>只在 3 種情況回報</h3>
+      <div class="mac-3">
+        <div class="r-ok"><h4>✓ 完成了</h4><p>附成果檔、一句話成果、已知限制。</p></div>
+        <div class="r-ask"><h4>? 需要你決定</h4><p>有兩種以上做法、會影響範圍或花費，AI 不該自己決定。</p></div>
+        <div class="r-stuck"><h4>! 卡住了</h4><p>缺資料、缺權限、試了幾種方法都不行。</p></div>
+      </div>
+      <p>其他時候不回報。像「我開始做了」「做到一半」這種訊息，看板上已經看得到，不必再傳一次；少一則訊息，大家就少被打斷一次。</p>
+
+      <h3 class="ph"><i>做</i>兩份可以直接用的範本</h3>
+      <div class="prompt"><div class="prompt-h"><b>範本 1：給總管理者的規則</b><small>開新對話時貼上，把【】換成你的分組</small></div><pre>你是我的總管理 agent。請遵守以下規則：
+1. 我只跟你講話。收到工作後，先開一張工作單（編號 T-xxx），交給對的組長；你自己不動手做。
+2. 分組：【A 組：負責……】【B 組：負責……】【C 組：負責……】
+3. 組長回報後，你先驗收，再用 3 句話以內告訴我結果。
+4. 只在 3 種情況找我：完成了、需要我決定、卡住了。其他小事你們自己決定。
+5. 每件工作的狀態都要寫到看板；做完只能送審，由我在看板按「通過」才算完成。</pre></div>
+      <p class="note">範本 1 是精簡版。要從零開始建整個團隊（含盤點現有工作、分組），請用<a href="#s6">第 6 段的完整提示詞</a>。</p>
+      <div class="prompt"><div class="prompt-h"><b>範本 2：組長給執行 agent 的派工單</b><small>把【】換成這件工作的內容</small></div><pre>你是【B 組】的執行 agent，ID：【B-w01】，上級是【B 組長】。
+任務【T-xxx】。使用者原話：「【貼上原話，不要改寫】」
+【背景】需要知道的資料、檔案位置、相關的其他工作：【……】
+【做法】要做什麼、不要做什麼：【例如：先讀既有兩門課再動手；不要上線】
+【驗收】怎樣算做完：【例如：電腦和手機都截圖逐張看過；所有連結都點得開】
+【回報】做完回報給我：成果檔案位置、一句話成果、已知限制。卡住也要回報。
+開工前先把看板狀態改成「作業中」；做完不要自己設完成，交給我審核。</pre></div>
+      <div class="nc purple">
+        <h3>為什麼派工單要貼「使用者原話」</h3>
+        <p>每傳一手，意思就可能走樣。貼原話，執行 agent 才看得到你真正要的是什麼；組長的補充另外寫在【背景】【做法】，不要混在原話裡。</p>
+      </div>
+    </section>
+
+    <section class="seg" id="s4">
+      <h2 class="kai"><span class="sn hand">4</span><span class="tt">什麼時候開執行 agent</span><small class="tm">第 4 段 · 6 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span><span class="mk">大、能拆、會互相干擾</span>就開執行 agent；小事、只是審核彙整，組長自己做。</p>
+
+      <div class="x"><table class="tbl wide">
+        <tr><th>開執行 agent</th><th>組長自己做就好</th></tr>
+        <tr><td>工作量大：要讀很多檔案、做很久，會把組長的對話塞滿。</td><td>小事：改一句話、查一個數字、回一個問題。</td></tr>
+        <tr><td>可以拆成互不相干的幾塊，同時做比較快。</td><td>只是審核、彙整別人的成果。</td></tr>
+        <tr><td>會改到檔案，需要自己獨立的工作資料夾，才不會和別人互相蓋掉。</td><td>和前一件工作緊緊相連，要接著上一步的結果做。</td></tr>
+        <tr><td>需要不同的專長或規則（例如做網頁 vs 寫報告）。</td><td>交代背景要花的時間，比自己做還久。</td></tr>
+      </table></div>
+
+      <div class="nc orange">
+        <h3>開太多也有代價</h3>
+        <ul>
+          <li><b>要花錢</b>：每個 agent 每被叫醒一次都算用量，看板最下方「AI 用量」看得到。</li>
+          <li><b>要花時間交代</b>：新 agent 什麼都不知道，派工單要寫清楚。</li>
+          <li><b>做完要收</b>：工作結束後，組長要把執行 agent 從看板移除，看板才不會擠滿已經沒在做事的 agent。</li>
+        </ul>
+      </div>
+
+      <div class="ex" id="ex3">
+        <h3><span class="no hand">練習<b>3</b></span>判斷題：開執行 agent，還是組長自己做？</h3>
+        <ol>
+          <li>把週報裡的「第三季」改成「第 3 季」。</li>
+          <li>新做一門 40 分鐘的網頁課程，還要電腦和手機都截圖檢查。</li>
+          <li>同時幫 8 張客訴單各寫一份回覆。</li>
+          <li>看 B-w01 交上來的簡報，決定能不能送審。</li>
+        </ol>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>1. 組長自己做：小事，交代比做還久。</p><p>2. 開執行 agent：工作量大、要改檔案、要長時間驗證。</p><p>3. 開執行 agent，而且可以開好幾個同時做：8 張單互不相干（做法可參考 <a href="agent-parallel-workflow.html">AI 分身平行作業</a>）。</p><p>4. 組長自己做：審核本來就是組長的工作。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s5">
+      <h2 class="kai"><span class="sn hand">5</span><span class="tt">用 Scrum 看板管多 agent</span><small class="tm">第 5 段 · 10 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>看板是全隊唯一的進度表：<span class="mk">AI 負責寫狀態，人看看板做決定</span>；一週一個 Sprint。</p>
+
+      <div class="nc blue">
+        <h3>先認識 3 個詞</h3>
+        <ul>
+          <li><b>Scrum</b>：一種團隊工作方法，把工作切成一週一輪，每輪定目標、每天對進度、週末一起檢討。</li>
+          <li><b>Sprint（衝刺）</b>：一輪的工作期間。這個看板一週一輪，每週一自動開新的 Sprint。</li>
+          <li><b>PO（產品負責人）</b>：決定「這週最重要的是什麼」的人，在這裡就是你。</li>
+        </ul>
+      </div>
+
+      <h3 class="ph"><i>看</i>6 個機制，各管一件事</h3>
+      <div class="x"><table class="tbl wide">
+        <tr><th class="mac-nw">機制</th><th>看板上怎麼做</th><th>在多 agent 裡管什麼</th></tr>
+        <tr><td><b>PO 目標</b></td><td>每週可以有幾張目標卡（G-01、G-02…），狀態分規劃中、進行中、已達成。點目標卡，只看該目標的成果。</td><td>讓每個組長知道這週先做什麼，不會各做各的。</td></tr>
+        <tr><td><b>每日站會</b></td><td>每組一列：昨天完成、今天完成／要做、卡關。今天送審或完成的排前面、綠底打勾。</td><td>不用一個一個對話去問，掃一眼就知道每組在幹嘛。</td></tr>
+        <tr><td><b>四種狀態</b></td><td>待做 → 進行中 → 待審核 → 已完成；另有「卡關」標紅。</td><td>每件工作走到哪，一看就知道。</td></tr>
+        <tr><td><b>審核不設完成</b></td><td>agent 做完只能設「待審核」，並附一句話成果和產出檔；人在網頁按「✔ 通過」才變完成，按「↩ 退回」回去重做，退回原因寫在說明裡。</td><td>AI 可能做錯，最後一關一定是人。</td></tr>
+        <tr><td><b>回顧 Retro</b></td><td>每週五各組長寫「做得好／要改進／下週試試」；週一總管理者讀上週回顧，把要改進的事轉給組長，具體工作放進 Backlog（待辦清單）。</td><td>讓 AI 團隊每週都比上週好一點。</td></tr>
+        <tr><td><b>AI 用量</b></td><td>最下方顯示今天、本月花了多少 credits（用量點數），依 agent 分開列；每 5 分鐘更新。</td><td>看出哪個 agent 最花錢，決定要不要少開幾個。</td></tr>
+      </table></div>
+      <p class="note">AI 用量是估算值（叫醒次數 × 模型倍率），實際金額以 GitHub 計費頁為準。</p>
+
+      <h3 class="ph"><i>看</i>四種狀態長這樣</h3>
+      <figure class="mac-fig" aria-labelledby="kb-cap">
+        <div class="mac-kb">
+          <div class="mac-col c1"><h4>📌 待做<small>排進本週、還沒開始</small></h4>
+            <div class="mac-card"><b>T-070 · C 組</b>本週進度週報</div></div>
+          <div class="mac-col c2"><h4>⚡ 進行中<small>執行 agent 正在做</small></h4>
+            <div class="mac-card"><b>T-066 · B 組</b>看板操作模擬頁</div>
+            <div class="mac-card blk"><b>T-069 · A 組</b>讀信規則調整<em>⛔ 卡關：缺測試信</em></div></div>
+          <div class="mac-col c3"><h4>🔍 待審核<small>等人看過再決定</small></h4>
+            <div class="mac-card"><b>T-067 · B 組</b>多 agent 前導課<span class="acts"><span>✔ 通過</span><span class="no">↩ 退回</span></span></div></div>
+          <div class="mac-col c4"><h4>✅ 已完成<small>人按過通過</small></h4>
+            <div class="mac-card"><b>T-061 · D 組</b>本月人力表</div></div>
+        </div>
+        <figcaption id="kb-cap" class="note">示意圖，不是實際畫面，工作名稱為範例。真看板把「待審核」和「卡關」排在「本週工作」最前面；已完成的工作會再整理成「工作成果」。</figcaption>
+      </figure>
+
+      <h3 class="ph"><i>看</i>一週的節奏</h3>
+      <ul class="mac-week">
+        <li><b>週一</b>寫本週目標；總管理者讀上週回顧，把要改進的事交給組長。</li>
+        <li><b>每天</b>看一眼站會和 4 個數字，先處理「待審核」和「卡關」。</li>
+        <li><b>週五</b>各組長寫回顧；你看燃盡圖，檢查這週有沒有照進度做完。</li>
+      </ul>
+
+      <h3 class="ph"><i>附</i>資訊人員參考：agent 怎麼寫看板</h3>
+      <p>agent 用看板附的指令工具更新狀態。最常用的 3 個：</p>
+      <div class="prompt"><div class="prompt-h"><b>看板指令</b><small>執行前先設定 PYTHONUTF8=1，避免中文亂碼</small></div><pre class="cmd"># 開工：把自己的狀態改成作業中
+python dashboard_cli.py agent-status --id B-w01 --status working --text "製作第 3 頁"
+# 做完：送審（不是設完成），附一句話成果和產出檔
+python dashboard_cli.py task-status --id T-001 --status review --result "一句話成果" --output "成果檔路徑"
+# 週五：寫回顧（附加，不會覆蓋）
+python dashboard_cli.py sprint-retro --good "..." --improve "..." --try "..."</pre></div>
+      <p class="note">組長開執行 agent 用 <code>agent-add</code>，工作結束用 <code>agent-remove</code> 移除。完整說明見 <a href="ai-team-dashboard.html">工作儀表板課</a>。</p>
+
+      <div class="ex" id="ex4">
+        <h3><span class="no hand">練習<b>4</b></span>看板情境題</h3>
+        <ol>
+          <li>B-w01 把簡報做完了，它應該把工作設成什麼狀態？</li>
+          <li>你打開看板，「待審核」有 2 件、「卡關」有 1 件。先處理哪一個？</li>
+          <li>某個組長連續兩週的回顧都寫「派工單常漏驗收條件」。下週一總管理者該做什麼？</li>
+        </ol>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>1. 「待審核」（review），附一句話成果和產出檔。不能自己設「已完成」。</p><p>2. 兩個都要看；卡關的通常在等你的決定或資料，先處理它，工作才能繼續。</p><p>3. 讀上週回顧，把「派工單一定要寫驗收」轉給組長；需要動手改的（例如改派工單範本），放進 Backlog 當一件工作。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s6">
+      <h2 class="kai"><span class="sn hand">6</span><span class="tt">第一個提示詞：建立你的 AI 團隊</span><small class="tm">第 6 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>開一個新對話、貼上這份提示詞，AI 會<span class="mk">先盤點你的工作、建議分組，等你確認才建組長</span>。</p>
+
+      <h3 class="ph"><i>看</i>怎麼用：3 步</h3>
+      <ol class="steps">
+        <li><b>開一個新對話</b>，取名「總管理」。以後所有工作都只在這個對話交辦。</li>
+        <li><b>複製下面的提示詞</b>，把【】換成你自己的內容，再貼上送出。<span class="see"><b>你會看到</b>AI 先回一張表：你現在有哪些工作、建議分幾組、每組管什麼。</span></li>
+        <li><b>確認分組</b>：照表回覆「可以」或「C 組和 D 組合併」。確認後，AI 幫每組開一個組長對話，把工作交過去。<span class="see"><b>你會看到</b>對話清單多出幾個組長；看板上出現各組長和工作卡。</span></li>
+      </ol>
+
+      <h3 class="ph"><i>做</i>複製這份提示詞</h3>
+      <div class="prompt"><div class="prompt-h"><b>第一個提示詞：建立多 agent 團隊</b><small>貼到新對話，把【】換成你的內容</small></div><pre>你是我的「總管理 agent」，負責幫我管理一個多 AI agent 團隊。請先讀完以下規則，再照【七】的「第一步」開始。
+
+【一、團隊架構】
+1. 三層分工：我（使用者）→ 你（總管理者，1 個）→ 組長（每組 1 個）→ 執行 agent（一件工作 1 個）。
+2. 我只跟你講話。所有工作都交給你，由你派給組長；你自己不動手做。
+3. 一件工作一個對話。每個組長、每個執行 agent 都在自己的對話裡工作，不同工作不要混在同一個對話。
+
+【二、編號】
+1. 工作編號：T-流水號（例：T-001）。所有對話、看板、回報都用這個編號。
+2. agent 編號：組別字母-w流水號（例：B-w01＝B 組第 1 個執行 agent）。
+
+【三、派工】
+1. 收到工作 → 開工作單（T-xxx）→ 判斷屬於哪一組 → 交給該組組長。
+2. 交給組長時，一定附上我的原話，不要改寫；你的補充另外寫。
+3. 組長決定：小事自己做；工作量大、能拆開、會互相干擾，才開執行 agent。
+4. 開執行 agent 時要寫派工單：工作編號、我的原話、背景、做法、驗收標準、回報方式。
+
+【四、審核與回報】
+1. 執行 agent 做完交給組長；組長照驗收標準檢查，不合格就退回。
+2. 組長檢查合格才回報你；你驗收後，用 3 句話以內告訴我：做了什麼、成果在哪、要我做什麼。
+3. 只在 3 種情況找我：①完成了 ②需要我決定（附選項和你的建議）③卡住了。「收到」「開始做了」這類訊息不用傳。
+
+【五、看板】
+1. 每件工作、每個 agent 的狀態都寫到看板：【看板網址與更新方式，例：http://localhost:8080，用 dashboard_cli.py 更新】
+2. 狀態：待做 → 進行中 → 待審核；卡住就標「卡關」並寫原因。
+3. 做完只能設「待審核」，附一句話成果和產出檔位置。只有我在看板按「通過」才算完成，任何 agent 都不能自己設完成。
+4. 每週五各組長寫回顧（做得好／要改進／下週試試）；週一你讀回顧，把要改進的事交給組長。
+
+【六、分組】（這是我的初步想法，你可以建議調整）
+1. 【A 組：負責……】
+2. 【B 組：負責……】
+3. 【C 組：負責……】
+
+【七、第一步：先整理現有工作，還不要開工】
+1. 列出我目前所有的對話和工作，每件寫一句話：在做什麼、做到哪。看不到的話，請我貼清單給你。
+2. 依工作內容建議分組（2～5 組），每組寫：名稱、負責什麼、不負責什麼、目前有哪些工作。
+3. 用表格給我確認。我確認後，再幫每組開一個組長對話，把對應的工作交給它；舊對話裡做到一半的工作，請組長接手。
+4. 如果你不能自己開新對話，就把每位組長的開場提示詞寫給我，我自己開新對話貼上。</pre></div>
+      <p class="note">這份提示詞整理自我們實際使用的開場指令：總管理者先整理所有對話、依工作分組、每組一位組長管派工審核回報、工作一律交給總管理者。</p>
+
+      <h3 class="ph"><i>看</i>每一段在做什麼、怎麼改成你的版本</h3>
+      <div class="x"><table class="tbl wide">
+        <tr><th class="mac-nw">段落</th><th>在做什麼</th><th>依你的工作調整</th></tr>
+        <tr><td class="kp">一、團隊架構</td><td>定好三層，講清楚「我只跟總管講話」「一件工作一個對話」。</td><td>通常不用改。工作很少時，可以先只開總管和組長，不開執行 agent。</td></tr>
+        <tr><td class="kp">二、編號</td><td>讓每件工作、每個 agent 都有短名字，溝通不用重講背景。</td><td>編號格式可以換，例如加日期 T-1204-01；全隊統一就好。</td></tr>
+        <tr><td class="kp">三、派工</td><td>規定工作怎麼往下交，並要求附原話，避免傳話走樣。</td><td>有固定交辦格式（例如一定要附檔案位置），加在第 4 點。</td></tr>
+        <tr><td class="kp">四、審核與回報</td><td>每層先檢查再往上交；只在 3 種情況找你，減少打擾。</td><td>想多看一點可改成「5 句話以內」；有固定驗收要求（例如要截圖）就加上。</td></tr>
+        <tr><td class="kp">五、看板</td><td>讓進度集中在一個地方，並鎖住「只有人能按完成」。</td><td>換成你的看板網址。還沒有看板，先改成「請維護一張工作總表：編號、組別、狀態、一句話成果，我問進度就貼給我」。</td></tr>
+        <tr><td class="kp">六、分組</td><td>給 AI 一個起點，它再依你的實際工作建議調整。</td><td>寫你常做的 2～3 類工作就好，不確定可以留空，讓 AI 先建議。</td></tr>
+        <tr><td class="kp">七、第一步</td><td>先盤點、先確認，不讓 AI 一開始就亂開對話。</td><td>工作還不多時，第 3 點可改成「先只開 1 個組長試一週」。</td></tr>
+      </table></div>
+
+      <div class="nc orange">
+        <h3>第一次用的 3 個提醒</h3>
+        <ul>
+          <li><b>先小後大</b>：先開 2～3 組，跑一週順了再加。</li>
+          <li><b>一定要先確認</b>：AI 給的分組表看過、改過再說「可以」，後面派工才不會派錯。</li>
+          <li><b>第一週多看看</b>：每天看一次回報和看板，發現 AI 常問小事、常漏驗收，就回頭在規則裡補一句。</li>
+        </ul>
+      </div>
+
+      <div class="ex" id="ex5">
+        <h3><span class="no hand">練習<b>5</b></span>改寫成你的版本</h3>
+        <p>複製上面的提示詞，只改 3 個地方，然後貼到一個新對話試試看：</p>
+        <ul class="checks">
+          <li>【五】換成你的看板網址；還沒有看板就換成「工作總表」那一句。</li>
+          <li>【六】寫下你常做的 2～3 類工作。</li>
+          <li>看 AI 回的盤點表：每件工作都只屬於一組嗎？</li>
+        </ul>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>AI 正確的第一個回覆，應該是一張「工作盤點＋分組建議」表，<b>而且還沒開任何組長對話</b>，在等你確認。</p><p>如果它直接開始做事或自己開了一堆對話，回它一句：「請先照【七】給我盤點表，等我確認。」</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="faq">
+      <h2 class="kai"><span class="sn hand">?</span><span class="tt">常見問題</span><small class="tm">隨時查</small></h2>
+      <div class="x"><table class="tbl help">
+        <tr><th>問題</th><th>回答</th></tr>
+        <tr><td>一定要分 5 組嗎？</td><td>不用。依工作內容分，2～3 組就能開始；某組工作一直很多再拆。</td></tr>
+        <tr><td>組長可以直接找我嗎？</td><td>原則上都經過總管理者，你才不會同時被好幾個對話叫。你主動問某個組長時例外。</td></tr>
+        <tr><td>為什麼 AI 不能自己設「完成」？</td><td>AI 可能做錯或做得和你想的不一樣。只有人按「通過」才算完成，錯誤才不會往外流。</td></tr>
+        <tr><td>執行 agent 做完要留著嗎？</td><td>不用。組長審核完，就把它從看板移除；之後要改再開一個，附上工作編號就接得上。</td></tr>
+        <tr><td>agent 一直來問小事怎麼辦？</td><td>在總管理者的規則加一句：「只在完成、需要我決定、卡住 3 種情況找我」。</td></tr>
+        <tr><td>還沒有看板，可以先開始嗎？</td><td>可以。把第 6 段提示詞的【五】改成「請維護一張工作總表，我問進度就貼給我」，之後再換成看板。</td></tr>
+        <tr><td>開越多 agent 越快嗎？</td><td>不一定。每個 agent 都要交代背景、都會用 credits；能拆開同時做的工作才划算。</td></tr>
+      </table></div>
+    </section>
+
+    <section class="seg" id="check">
+      <h2 class="kai"><span class="sn hand">☑</span><span class="tt">自我檢核</span><small class="tm">2 分</small></h2>
+      <p>下面每一項都說得出來，就可以進下一課。</p>
+      <ul class="checks">
+        <li>一件工作一個對話的 3 個好處：不會忘、不互相干擾、可以同時做。</li>
+        <li>三層各是誰：總管理者派工、組長把關、執行 agent 動手；我只對總管理者講話。</li>
+        <li>派工單要有：使用者原話、背景、做法、驗收、回報方式。</li>
+        <li>只在 3 種情況回報：完成、需要決定、卡住。</li>
+        <li>agent 做完設「待審核」，只有人按「通過」才完成。</li>
+        <li>看板 6 個機制：PO 目標、每日站會、四種狀態、審核、回顧、AI 用量。</li>
+        <li>第一個提示詞的 7 段各在做什麼；AI 的第一步應該是交盤點表給我確認。</li>
+      </ul>
+    </section>
+
+    <section class="seg recap" id="recap">
+      <h2 class="kai"><span class="sn hand">✓</span><span class="tt">重點回顧與下一步</span></h2>
+      <ul>
+        <li>所有工作擠在一個對話框會忘、會混、無法平行；一件工作一個對話。</li>
+        <li>三層分工：你 → 總管理者 → 組長 → 執行 agent，你只對總管理者下指令。</li>
+        <li>工作往下派、成果往上交，每一層先檢查再交；只在完成、需要決定、卡住時回報。</li>
+        <li>大、能拆、會互相干擾才開執行 agent；小事和審核，組長自己做。</li>
+        <li>看板是唯一的進度表：一週一個 Sprint，AI 寫狀態、只能送審，人按「通過」才完成。</li>
+        <li>開始很簡單：開一個「總管理」對話，貼上第 6 段的提示詞，先確認分組再開工。</li>
+      </ul>
+      <h3 class="ph"><i>→</i>下一步：依你的需要選一個</h3>
+      <div class="mac-next">
+        <a href="ai-team-dashboard.html"><small>想看架構與技術</small><b>AI 團隊協作與工作儀表板</b><span>看板每一區怎麼看、怎麼交辦、怎麼自己架一套。約 70 分。</span></a>
+        <a href="ai-secretary.html"><small>想看落地應用</small><b>AI 個人秘書</b><span>信件、Teams 自動變成工作卡，主管每天怎麼用。約 65 分。</span></a>
+        <a href="scrum-board-simulator.html"><small>想動手試</small><b>Scrum 看板操作模擬</b><span>在模擬看板上自己派工、送審、按通過，不怕弄壞。</span></a>
+      </div>
+      <p class="next">補充教材：Sprint、Backlog、燃盡圖想看更完整的說明，請看 <a href="scrum-basics.html">Scrum 入門（45 分）</a>。</p>
+    </section>
+  </main>
+
+
+  <script>
+  (function(){
+    var nav=document.getElementById('side-toc'),btn=document.querySelector('.st-btn');if(!nav)return;
+    var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')),items=[];
+    links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)items.push({a:a,t:t,sub:a.classList.contains('sub')});});
+    function narrow(){return getComputedStyle(btn).display!=='none';}
+    function setOpen(v){nav.classList.toggle('open',v);btn.setAttribute('aria-expanded',v?'true':'false');}
+    btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!nav.classList.contains('open'));});
+    nav.addEventListener('click',function(e){if(e.target.closest('a')&&narrow())setOpen(false);});
+    document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target))setOpen(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);btn.focus();}});
+    var tick=0;
+    function spy(){
+      tick=0;nav.style.setProperty('--st-top',narrow()?'':Math.max(72,112-scrollY)+'px');var line=innerHeight*.3,main=null,sub=null;
+      items.forEach(function(it){var r=it.t.getBoundingClientRect();
+        if(it.sub){if(r.top<=line&&r.bottom>line)sub=it;}else if(r.top<=line)main=it;});
+      if(!main)main=items[0];
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)main=items[items.length-1],sub=null;
+      items.forEach(function(it){var on=it===main||it===sub;it.a.classList.toggle('on',on);if(on)it.a.setAttribute('aria-current','true');else it.a.removeAttribute('aria-current');});
+      var a=(sub||main).a,nt=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+      if(ar.top<nt.top+40||ar.bottom>nt.bottom-10)nav.scrollTop+=ar.top-nt.top-nav.clientHeight/2;
+    }
+    addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(spy);},{passive:true});
+    addEventListener('resize',spy);spy();
+  })();
+  </script>
+  <script src="assets/nav.js"></script><script src="assets/lesson.js"></script>
+</body>
+</html>
