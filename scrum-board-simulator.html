@@ -153,14 +153,60 @@ td.grp{font-weight:800;white-space:nowrap;border-left:8px solid var(--c)}
 mark{background:var(--sticky);padding:0 1px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
-@media (max-width:1100px){.sec{grid-template-columns:1fr}.guide{position:static}.kpi-row{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.retro-grid{grid-template-columns:1fr}.inc-scroll{grid-template-columns:1fr 1fr}}
+/* T-071 新增 */
+[hidden]{display:none!important}
+.ov{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px 18px;margin-bottom:26px;box-shadow:4px 5px 0 var(--ink);scroll-margin-top:56px}
+.ov h2{margin:0 0 4px;font-size:22px}
+.ov-sub{font-size:14.5px;margin-bottom:10px}
+.ov-map{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"head head head" "queue queue queue" "goals goals goals" "kpi kpi bd" "su su wip" "mail mail mail" "bl retro ai" "inc inc inc" "sr sr sr";background:var(--desk);border:2px solid var(--ink);border-radius:8px;padding:10px}
+.ov-t{display:block;position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:8px 10px 8px 42px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45;box-shadow:2px 2px 0 rgba(0,0,0,.18);transition:transform .12s}
+.ov-t:hover,.ov-t:focus-visible{transform:translateY(-2px);background:#FFF3C4;outline:none}
+.ov-t b{display:block;font-size:14.5px}
+.ov-t span:not(.ov-n){color:var(--muted)}
+.ov-n{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;font-size:13px}
+.ov-head{grid-area:head;background:#F1F4F8}.ov-queue{grid-area:queue;background:#FFF3C4;border-style:dashed}.ov-goals{grid-area:goals}
+.ov-kpi{grid-area:kpi}.ov-bd{grid-area:bd}.ov-su{grid-area:su;min-height:64px}.ov-wip{grid-area:wip}
+.ov-mail{grid-area:mail;background:#EEF4FB}.ov-bl{grid-area:bl;background:#FFF8E5}.ov-retro{grid-area:retro}.ov-ai{grid-area:ai}
+.ov-inc{grid-area:inc;background:#F2FAF4}.ov-sr{grid-area:sr}
+.ov-foot{font-size:14px;margin-top:10px}
+button.goal{font:inherit;font-weight:800;color:var(--ink);cursor:pointer;text-align:left}
+a.btn{text-decoration:none;display:inline-block}
+.qb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#FFF3C4;border:2px solid var(--amber);border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:14px}
+.qb b{color:var(--amber)}
+.qb-list{flex-basis:100%;font-size:13.5px}
+.qb-watch{font-size:12.5px}
+.qb-none{font-size:13px;color:var(--muted);border:1.5px dashed #BBB;border-radius:8px;padding:6px 10px}
+.gc-edit{float:right;font-size:13px;color:var(--muted)}
+.card .why{font-size:12.5px;color:var(--red);font-weight:700;margin-top:3px}
+.card .ai-req{font-size:12.5px;color:var(--gD);margin-top:3px}
+.sz{font-size:11.5px;font-weight:800;border:1.5px solid var(--ink);border-radius:4px;padding:0 5px;background:#fff}
+#wip-list .card{cursor:default}
+#wip-list .sec-title:first-child,#inc-loose .sec-title{margin-top:4px}
+.mail-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mail-col{background:#EEF4FB;border:2px solid var(--ink);border-radius:8px;padding:8px}
+.mail-col h4{margin:0 0 2px;font-size:15px;display:flex;gap:6px;align-items:center}
+.mail-col .hint{font-size:12px;color:var(--muted);margin-bottom:6px}
+.mcard{cursor:default}
+.mfrom{font-size:12px;color:var(--muted);margin-top:3px}
+.mcard .who{font-size:12px;font-weight:700;color:var(--gB);align-self:center}
+.assign{display:grid;gap:4px;margin-top:6px}
+.bl-q{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:700;margin:-4px 0 10px}
+.inc-row{display:flex;gap:6px;align-items:flex-start}
+.inc-head{flex:1;text-align:left;font:inherit;font-size:14.5px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.inc-head .n{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.inc-tasks{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.ai-more{margin-top:10px;font-size:13.5px}
+.ai-more summary{cursor:pointer;font-weight:700}
+.ai-more .muted{margin-top:4px}
+@media (max-width:1100px){.sec{grid-template-columns:1fr}.guide{position:static}.kpi-row{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.retro-grid{grid-template-columns:1fr}.inc-scroll{grid-template-columns:1fr 1fr}.mail-cols{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.board{grid-template-columns:1fr 1fr}.bl-form{grid-template-columns:1fr 1fr}.bl-form .ti:first-child{grid-column:1/-1}}
 @media (max-width:640px){
 body{padding:0 10px 30px}.simbar{margin:0 -10px 12px;padding:6px 10px;flex-wrap:nowrap;gap:6px}.simbar nav{display:none}
 .simbar .tag{font-size:12.5px;padding:1px 8px}.simbar .reset{font-size:12px;padding:1px 6px;white-space:nowrap}
-.sec{scroll-margin-top:44px}
+.sec,.ov{scroll-margin-top:44px}
+.ov{padding:10px}.ov-map{grid-template-columns:1fr;grid-template-areas:"head" "queue" "goals" "kpi" "bd" "su" "wip" "mail" "bl" "retro" "ai" "inc" "sr";padding:6px}
 .paper{padding:10px}.sp-head h1{font-size:22px}.kpi .n{font-size:32px}
-.inc-scroll{grid-template-columns:1fr}.board{grid-template-columns:1fr}.col{min-height:90px}
+.inc-scroll{grid-template-columns:1fr}.board{grid-template-columns:1fr}.col{min-height:90px}.mail-cols{grid-template-columns:1fr}
 .ai-row{grid-template-columns:78px minmax(0,1fr) 86px;font-size:13px}
 table.grid thead{display:none}table.grid,table.grid tbody,table.grid tr{display:block}
 table.grid tr{border:2px solid var(--ink);border-left:8px solid var(--c);margin-bottom:8px;background:#fff}
@@ -173,14 +219,14 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
 <body>
 <div class="simbar" role="banner">
   <span class="tag">模擬教學｜假資料，不影響真看板</span>
-  <nav aria-label="跳到區塊"><a href="#s1">①總覽</a><a href="#s2">②目標</a><a href="#s3">③站會</a><a href="#s4">④看板</a><a href="#s5">⑤Backlog</a><a href="#s6">⑥回顧</a><a href="#s7">⑦AI用量</a><a href="#s8">⑧成果</a><a href="#s9">⑨查詢</a></nav>
+  <nav aria-label="跳到區塊"><a href="#overview">🗺️俯瞰</a><a href="#s1">①頂部</a><a href="#s2">②目標</a><a href="#s3">③數字</a><a href="#s4">④站會</a><a href="#s5">⑤本週工作</a><a href="#s6">⑥Mail</a><a href="#s7">⑦Backlog</a><a href="#s8">⑧回顧</a><a href="#s9">⑨AI</a><a href="#s10">⑩成果</a><a href="#s11">⑪查詢</a></nav>
   <button class="btn reset" type="button" id="btn-reset">↺ 重設示範資料</button>
 </div>
 <div class="wrap">
 
 <div class="intro">
-  <h1>📋 Scrum 看板操作說明（可以真的點、真的拖）</h1>
-  <div>這一頁照真看板<b>由上到下</b>拆成 9 塊。每一塊左邊是說明，右邊是可以動手玩的模擬看板。</div>
+  <h1>📋 Scrum 看板操作說明（可以真的點、真的按）</h1>
+  <div>這一頁照<b>最新版真看板由上到下</b>拆成 11 塊。先看下面的「🗺️ 整頁俯瞰圖」知道每塊在哪，再一節一節看：左邊是說明，右邊是可以動手玩的模擬看板。</div>
   <ol>
     <li>先看左邊 <b>「這是什麼」</b>（一兩句白話）。</li>
     <li>照著 <b>「👉 試試看」</b> 在右邊動手做一次。</li>
@@ -189,93 +235,154 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   <div class="muted">資料只存在你這台電腦的瀏覽器（localStorage），不連資料庫、不打 API。玩亂了按右上角「↺ 重設示範資料」。</div>
   <div class="diff"><b>⚠️ 跟真看板不一樣的地方（為了教學）</b>
     <ul>
-      <li>③ 站會的「切換日期」是教學加的；真看板只顯示今天（要看別週用頁首 📅 Sprint 選單）。</li>
-      <li>④ 真看板叫「🔨 本週工作」，是分段清單＋「✔ 通過／↩ 退回」按鈕，<b>沒有拖拉</b>；這裡用四欄拖拉讓流程更好懂。</li>
-      <li>真看板中間還有「📧 Mail／💬 Teams 工作」區，這頁沒有放。</li>
+      <li>④ 站會的「切換日期」是教學加的；真看板只顯示今天（要看別週用頁首 📅 Sprint 選單）。</li>
+      <li>⑤ 本週工作預設是「真看板樣子」（分段清單＋✔ 通過／↩ 退回）；另有「拖拉教學版」四欄，真看板<b>沒有拖拉</b>。</li>
+      <li>① 頁首的 📅、🎨、🔒、🔔 按了只跳出說明，不會真的切換。</li>
+      <li>真看板點卡片會滑出「工作細節」抽屜、新增會跳出視窗；這頁沒有模擬，改成直接填在區塊裡。</li>
+      <li>「只有人能按 ✔ 通過」是團隊約定，真看板程式本身沒有擋 Agent。</li>
     </ul>
   </div>
 </div>
 
+<!-- 俯瞰圖 -->
+<section class="ov" id="overview" aria-labelledby="ov-h">
+  <h2 id="ov-h">🗺️ 整頁俯瞰圖：真看板由上到下長這樣</h2>
+  <div class="ov-sub">每一格是真看板上的一個區塊，位置照真看板（電腦螢幕）排列。<b>點任一格就跳到那一節的說明和模擬。</b></div>
+  <div class="ov-map">
+    <a class="ov-t ov-head" href="#s1"><span class="ov-n">1</span><b>頂部（Sprint 駕駛艙）</b><span>本週名稱、🎯 目標、剩幾天；右邊 📅 切期別、🎨 換風格、🔒 解鎖、＋ 新增工作</span></a>
+    <a class="ov-t ov-queue" href="#s1"><span class="ov-n">1</span><b>🚀 派工提示（有單才出現）</b><span>有幾張單在等總管理者派工</span></a>
+    <a class="ov-t ov-goals" href="#s2"><span class="ov-n">2</span><b>🎯 PO 目標</b><span>PO 本週交辦的大目標；點卡片＝只看它的成果</span></a>
+    <a class="ov-t ov-kpi" href="#s3"><span class="ov-n">3</span><b>4 個大數字</b><span>完成／進行中／待審核／卡關</span></a>
+    <a class="ov-t ov-bd" href="#s3"><span class="ov-n">3</span><b>📉 燃盡圖</b><span>還剩幾項沒做完</span></a>
+    <a class="ov-t ov-su" href="#s4"><span class="ov-n">4</span><b>🗣️ 每日站會</b><span>每組：昨天完成／今天做／卡關</span></a>
+    <a class="ov-t ov-wip" href="#s5"><span class="ov-n">5</span><b>🔨 本週工作</b><span>審核、卡關排最前；按 ✔ 通過／↩ 退回</span></a>
+    <a class="ov-t ov-mail" href="#s6"><span class="ov-n">6</span><b>📧 Mail／💬 Teams 工作（4 欄）</b><span>自動讀信變成工作卡：會議｜協辦｜其它｜Teams</span></a>
+    <a class="ov-t ov-bl" href="#s7"><span class="ov-n">7</span><b>📥 Backlog</b><span>還沒排進本週的工作</span></a>
+    <a class="ov-t ov-retro" href="#s8"><span class="ov-n">8</span><b>🔁 回顧 Retro</b><span>週五寫，下週照著改</span></a>
+    <a class="ov-t ov-ai" href="#s9"><span class="ov-n">9</span><b>💳 AI 用量</b><span>今天／本月花多少 credits</span></a>
+    <a class="ov-t ov-inc" href="#s10"><span class="ov-n">10</span><b>🏆 成果 Increment（3 欄字卡）</b><span>本週交出去的成果；綁到哪個 PO 目標</span></a>
+    <a class="ov-t ov-sr" href="#s11"><span class="ov-n">11</span><b>🔎 工作／成果 查詢</b><span>用編號或關鍵字找所有歷史</span></a>
+  </div>
+  <div class="ov-foot">看順序建議：先看 <b>1→3</b>（本週整體狀況）→ <b>5</b>（要你審的卡）→ <b>6</b>（新來的信）→ 週五寫 <b>8</b>。點任一張卡片，右側會滑出「工作細節」抽屜（本頁不模擬）。</div>
+</section>
+
 <!-- ① -->
 <section class="sec" id="s1">
   <aside class="guide">
-    <h2><span class="g-num">1</span>頂部總覽</h2>
-    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>看板最上面：這週 Sprint 的名稱、目標、還剩幾天，加上 4 個大數字（完成／進行中／待審核／卡關）和燃盡圖。</div>
-    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>到 ④ 把一張卡片「✔ 核准」，再回來看「Sprint 完成」數字和燃盡圖有沒有變。</div>
+    <h2><span class="g-num">1</span>頂部＋🚀 派工提示</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>最上面一行：Sprint 名稱和日期、可以點的「🎯 Sprint 目標」、剩幾天／完成幾項／PO 目標達成幾個。右邊是工具按鈕。<br>下面若出現黃色「🚀 有 N 張單等總管理者派工」，就到總管理者對話說「派工」。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>①按右邊 📅、🎨、🔒、🔔 看各自做什麼。②到 ⑤ 把「⛔ 卡關」那張卡按「✔ 通過」，再回來看 🚀 多了一張「已核准待續」。</div>
     <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
-      <li>整頁資料一次從 <code>GET /api/state</code> 拿（db_store.py <code>get_state</code>）；即時更新走 SSE <code>GET /api/events</code>。</li>
-      <li>Sprint 名稱、日期、目標 → collection <code>sprints</code>；改目標：<code>PATCH /api/sprints/current</code>。</li>
-      <li>4 個大數字 → collection <code>tasks</code> 依 <code>status</code> 計數。</li>
-      <li>燃盡圖 → scrum_calc.py <code>compute_burndown</code>（讀 <code>tasks</code> 與 <code>activity_logs</code>）。</li>
-      <li>CLI：<code>sprint-show</code>（印出目標、燃盡、站會、回顧）。</li>
+      <li>整頁資料一次從 <code>GET /api/state</code> 拿；即時更新走 SSE <code>GET /api/events</code>。</li>
+      <li>Sprint 名稱、日期、目標 → collection <code>sprints</code>；點 🎯 改目標：<code>PATCH /api/sprints/current</code>；CLI <code>sprint-goal</code>。</li>
+      <li>📅 切期別：<code>GET /api/state?sprint=S-xx</code>（看過去的 Sprint 會顯示「📜 看的是過去的 Sprint」）。🎨 風格只存在這台瀏覽器。</li>
+      <li>🔒 解鎖：寫入要帶 header <code>X-Dashboard-Token</code>；驗證 <code>POST /api/auth/verify</code>。沒解鎖時看不到「＋ 新增工作」和審核按鈕。</li>
+      <li>🚀 派工提示：<code>tasks.dispatch = "queued"</code> 的單；<code>GET /api/dispatch/queue</code>；CLI <code>queue</code>、接單 <code>claim --id T-xxx</code>。</li>
+      <li>Windows 排程「AGENT Queue Watch」每 15 分鐘跑 <code>queue-watch</code>，有新單跳桌面通知（不經 AI、0 credits）。</li>
     </ul></div>
   </aside>
-  <div class="paper" id="demo-head"></div>
+  <div class="paper"><div id="demo-head"></div><div id="queue"></div><div class="eqv" id="eqv-head"></div></div>
 </section>
 
 <!-- ② -->
 <section class="sec" id="s2">
   <aside class="guide">
     <h2><span class="g-num">2</span>PO 目標</h2>
-    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>PO（Frank）這週交辦的大目標。每個目標下面掛著做出來的「成果」，一眼看出目標有沒有做到。</div>
-    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>點一張目標卡（例如 <b>G-02</b>），下面只會列出綁在它身上的成果，⑧ 成果區也會一起篩選。再點一次就取消。</div>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>PO（Frank）這週交辦的大目標（G-01、G-02…）。每張卡寫著狀態、PO 交辦的話、掛了幾個成果；已達成的會多「達成日期」。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>點一張目標卡（例如 <b>G-02</b>），下面只列出綁在它身上的成果，⑩ 成果區也會一起篩選。再點一次就取消。</div>
     <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
       <li>存在 <code>sprints.goals[]</code>（放在 Sprint 文件裡，不是獨立 collection）。</li>
       <li>成果綁目標：collection <code>outcomes</code> 的 <code>goalId</code> 欄位。</li>
-      <li>API：<code>POST /api/sprints/{id}/goals</code>、<code>PATCH</code>／<code>DELETE /api/sprints/{id}/goals/{goal_id}</code>。</li>
+      <li>真看板右上「＋ 新增 PO 目標」、卡片上「✎」會跳出視窗編輯：<code>POST /api/sprints/{id}/goals</code>、<code>PATCH</code>／<code>DELETE /api/sprints/{id}/goals/{goal_id}</code>。</li>
       <li>CLI：<code>goal-add --title … --po … --status planned|in_progress|achieved</code>、<code>goal-update --id G-01</code>、<code>goal-delete --id G-01</code>。</li>
     </ul></div>
   </aside>
-  <div class="paper"><h3 class="bt">🎯 PO 目標 <small>點目標看它的成果</small></h3><div class="goal-grid" id="goal-grid"></div><div class="goal-out" id="goal-out"></div></div>
+  <div class="paper"><h3 class="bt">🎯 PO 目標 <span class="cnt" id="goal-cnt">0</span><small>本週要交付什麼；點卡片＝只看那個目標的成果</small><span class="spacer"></span><button class="btn mini" type="button" data-demo="goal-add">＋ 新增 PO 目標</button></h3><div class="goal-grid" id="goal-grid"></div><div class="goal-out" id="goal-out"></div></div>
 </section>
 
 <!-- ③ -->
 <section class="sec" id="s3">
   <aside class="guide">
-    <h2><span class="g-num">3</span>每日站會</h2>
-    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>每個小組一列：昨天完成什麼、今天做什麼、有沒有卡關。最下面 👤 FRANK (U) 是使用者自己的工作。</div>
-    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>按上方「週一～週五」切換日期，看每組每天怎麼變。<b>週四</b>的 C 組有卡關（紅色 ⛔）。</div>
+    <h2><span class="g-num">3</span>4 個大數字＋燃盡圖</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>一眼看本週狀況：Sprint 完成幾項、進行中、待組長審核、卡關。右邊燃盡圖＝每天還剩幾項沒做完（紅線越貼近虛線越好）。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>到 ⑤ 把「🔍 等組長審核」的卡按「✔ 通過」，回來看「Sprint 完成」+1、燃盡紅線往下。</div>
     <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
-      <li>不是手寫的，是系統算的：scrum_calc.py <code>compute_standup</code>，讀 <code>tasks</code> 和 <code>activity_logs</code>（「審核通過」「完工」紀錄）。</li>
-      <li>放在 <code>GET /api/state</code> 回傳的 <code>standup</code> 欄位。</li>
-      <li>CLI：<code>sprint-show</code>。</li>
-      <li class="warn-note">⚠️ 真看板沒有切日期：只顯示今天（看舊 Sprint 時顯示最後一天）。</li>
+      <li>collection <code>tasks</code> 依 <code>status</code> 計數。</li>
+      <li class="warn-note">⚠️「Sprint 完成 x／y」只算本 Sprint 的工作；「進行中／待審核／卡關」算<b>全部</b>工作（含 Backlog、Mail 卡）。</li>
+      <li>燃盡圖 → scrum_calc.py <code>compute_burndown</code>（讀 <code>tasks</code> 與 <code>activity_logs</code>）。</li>
+      <li>CLI：<code>sprint-show</code>（印出目標、燃盡、站會、回顧）。</li>
     </ul></div>
   </aside>
-  <div class="paper"><h3 class="bt">🗣️ 每日站會</h3><div class="days" id="days"></div><div id="standup"></div>
-    <div class="legend">✅ 綠底＝完成　⛔ 紅底＝卡關　一般字＝今天要做</div></div>
+  <div class="paper" id="demo-kpi"></div>
 </section>
 
 <!-- ④ -->
 <section class="sec" id="s4">
   <aside class="guide">
-    <h2><span class="g-num">4</span>任務看板</h2>
-    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>這週要做的工作卡。Agent 做完只能「送審」，<b>一定要人按「✔ 核准」才會變完成</b>。</div>
-    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>把「待做」的卡片拖到「審核」欄；再把一張拖到「完成」——會被擋下來，要按卡片上的「✔ 核准」。（手機用卡片上的 ◀ ▶）</div>
+    <h2><span class="g-num">4</span>每日站會</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>每個小組一列：昨天完成什麼、今天完成／要做什麼、有沒有卡關。最下面 👤 FRANK (U) 是使用者自己的工作。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>按上方「週一～週五」切換日期，看每組每天怎麼變。<b>週四</b>的 C 組有卡關（紅色 ⛔）。</div>
     <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
-      <li>collection <code>tasks</code>，欄位 <code>status</code>：todo／in_progress／review／blocked／done。</li>
-      <li>改狀態：<code>PATCH /api/tasks/{id}</code>。</li>
-      <li>核准：<code>POST /api/tasks/{id}/approve</code>（review→done，寫 <code>doneAt</code>）。退回：<code>POST /api/tasks/{id}/reject</code>（回到進行中，原因附在說明）。</li>
-      <li>CLI：組長送審 <code>task-status --id T-xxx --status review --result "一句話" --output &lt;檔&gt;</code>；人核准 <code>approve --id T-xxx</code>；退回 <code>reject --id T-xxx --note "…"</code>。</li>
-      <li class="warn-note">⚠️「只有人能設完成」是團隊規則（README 流程），程式沒有硬擋，CLI 仍收 <code>--status done</code>。</li>
-      <li class="warn-note">⚠️ 真看板沒有拖拉，用「✔ 通過／↩ 退回」按鈕。</li>
+      <li>不是手寫的，是系統算的：scrum_calc.py <code>compute_standup</code>，讀 <code>tasks</code> 和 <code>activity_logs</code>（「審核通過」「完工」紀錄）。</li>
+      <li>放在 <code>GET /api/state</code> 回傳的 <code>standup</code> 欄位；點表格裡的工作會打開工作細節。</li>
+      <li>CLI：<code>sprint-show</code>。</li>
+      <li class="warn-note">⚠️ 真看板沒有切日期：只顯示今天（看舊 Sprint 用頁首 📅）。</li>
     </ul></div>
   </aside>
-  <div class="paper"><h3 class="bt">🔨 本週工作</h3>
-    <div class="role">我現在的身分：<button class="btn mini" type="button" data-role="agent">🤖 Agent（組長）</button><button class="btn mini" type="button" data-role="human">👤 人（Frank）</button><span class="muted" id="role-hint"></span></div>
-    <div class="board" id="board"></div><div class="eqv" id="eqv-board"></div></div>
+  <div class="paper"><h3 class="bt">🗣️ 每日站會 <small>昨天完成／今天完成/要做／卡關</small></h3><div class="days" id="days"></div><div id="standup"></div>
+    <div class="legend">✅ 綠底＝今天完成（送審或完工）　一般字＝要做　⛔ 紅底＝卡關</div></div>
 </section>
 
 <!-- ⑤ -->
 <section class="sec" id="s5">
   <aside class="guide">
-    <h2><span class="g-num">5</span>待辦 Backlog</h2>
-    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>還沒排進這週的工作（排隊區），排越前面越先做。按「排進 Sprint」才會出現在 ④ 看板。</div>
-    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>輸入任務名稱、指派「B 組長」，按「＋ 新增」；再按它的「排進 Sprint」，到 ④「待做」欄找它。</div>
+    <h2><span class="g-num">5</span>本週工作</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>真看板是一條<b>分段清單</b>，由上到下：🔍 等組長審核 → ⛔ 卡關 → ⚡ 進行中 → 📌 本 Sprint 待做。審核和卡關的卡有「✔ 通過／↩ 退回」。Agent 做完只能送審，<b>一定要人按「✔ 通過」才會完成</b>。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>①在「📋 真看板樣子」按審核卡的「✔ 通過」。②切到「🧑‍🏫 拖拉教學版」，把卡片拖到「完成」——會被擋下來，要按「✔ 通過」。（手機用 ◀ ▶）</div>
     <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
-      <li>一樣是 collection <code>tasks</code>，差別是 <code>sprintId</code> 空白＝Backlog。</li>
-      <li>新增：<code>POST /api/tasks</code>；排進 Sprint：<code>PATCH /api/tasks/{id}</code> 帶 <code>{"sprintId":"current"}</code>；往上移：<code>POST /api/tasks/{id}/move-up</code>。</li>
-      <li>CLI：<code>task-add --title "…" --agent B-lead --priority P1 --size M</code>（不加 <code>--sprint</code> 就放 Backlog；<code>--sprint current</code> 直接排進本週）、<code>task-move-up --id T-xxx</code>。</li>
+      <li>collection <code>tasks</code>，欄位 <code>status</code>：todo／in_progress／review／blocked／done。</li>
+      <li>✔ 通過：<code>POST /api/tasks/{id}/approve</code>。審核卡 → 完成（寫 <code>doneAt</code>）；卡關卡 → 回進行中並排進 🚀 派工（已核准待續）。</li>
+      <li>↩ 退回：<code>POST /api/tasks/{id}/reject</code>。審核卡 → 回進行中並排進 🚀（退回重做）；原因附在說明。</li>
+      <li>CLI：組長送審 <code>task-status --id T-xxx --status review --result "一句話" --output &lt;檔&gt;</code>；人通過 <code>approve --id T-xxx</code>；退回 <code>reject --id T-xxx --note "…"</code>。</li>
+      <li class="warn-note">⚠️「只有人能設完成」是團隊規則，程式沒有硬擋，CLI 仍收 <code>--status done</code>。</li>
+      <li class="warn-note">⚠️「拖拉教學版」是教學加的，真看板沒有拖拉。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">🔨 本週工作 <span class="cnt" id="wip-cnt">0</span><small>審核、卡關排最前面</small></h3>
+    <div class="role">畫面：<button class="btn mini" type="button" data-view="list">📋 真看板樣子</button><button class="btn mini" type="button" data-view="drag">🧑‍🏫 拖拉教學版</button></div>
+    <div class="role">我現在的身分：<button class="btn mini" type="button" data-role="agent">🤖 Agent（組長）</button><button class="btn mini" type="button" data-role="human">👤 人（Frank）</button><span class="muted" id="role-hint"></span></div>
+    <div id="wip-list"></div><div class="board" id="board"></div><div class="eqv" id="eqv-board"></div></div>
+</section>
+
+<!-- ⑥ -->
+<section class="sec" id="s6">
+  <aside class="guide">
+    <h2><span class="g-num">6</span>Mail／Teams 工作</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>系統每小時自動讀信（含 Teams 通知信），把要處理的信變成工作卡，分 4 欄：📅 會議、🤝 協辦、📌 其它、💬 Teams。預設處理人是 FRANK；按「✎ 指派」可以交給 AI 組長。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>①在「🤝 協辦」那張卡按「✎ 指派」，交給 B 組長。②按另一張的「排進 Sprint」，它會離開這區、出現在 ⑤ 本週工作。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>一樣是 collection <code>tasks</code>，多了 <code>mailType</code>（meeting／assist／other／teams）和 <code>mails[]</code>（寄件人、時間）。</li>
+      <li>只顯示「有 <code>mailType</code>、沒完成、還沒排進 Sprint」的卡；所以它們<b>不會</b>出現在 ⑦ Backlog。</li>
+      <li>讀信程式 mail_sync.py，由 Windows 排程「AGENT Mail Sync」每小時跑（不經 AI、0 credits）。</li>
+      <li>✎ 指派：<code>PATCH /api/tasks/{id}</code> 帶 <code>agentId</code>、<code>aiRequest</code>（要 AI 做什麼）；排進 Sprint：<code>PATCH /api/tasks/{id}</code> 帶 <code>{"sprintId":"current"}</code>。</li>
+      <li>讀信花費放在 ⑨ AI 用量的「說明與讀信花費」裡；CLI <code>mail-cost</code>。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">📧 Mail／💬 Teams 工作 <span class="cnt" id="mail-cnt">0</span><small>每小時自動讀信（Windows 工作排程器，含 Teams 通知信）；預設處理人 FRANK，按「✎ 指派」可交給 AI</small></h3>
+    <div class="mail-cols" id="mail"></div><div class="eqv" id="eqv-mail"></div></div>
+</section>
+
+<!-- ⑦ -->
+<section class="sec" id="s7">
+  <aside class="guide">
+    <h2><span class="g-num">7</span>Product Backlog</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>還沒排進這週的工作（排隊區），排越前面越先做。只先顯示前 5 項，按「展開全部」看其他。按「排進 Sprint」才會到 ⑤ 本週工作。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>輸入任務名稱、指派「B 組長」，按「＋ 新增 Backlog」；按「展開全部」找到它，再按「排進 Sprint」，到 ⑤「📌 本 Sprint 待做」找它。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>一樣是 collection <code>tasks</code>：<code>sprintId</code> 空白、沒完成、沒有 <code>mailType</code>＝Backlog；用 <code>rank</code> 排順序。</li>
+      <li>新增：<code>POST /api/tasks</code>（真看板按「＋ 新增 Backlog」會跳出視窗填）；排進 Sprint：<code>PATCH /api/tasks/{id}</code> 帶 <code>{"sprintId":"current"}</code>；往上移：<code>POST /api/tasks/{id}/move-up</code>。</li>
+      <li>CLI：<code>task-add --title "…" --agent B-lead --priority P1 --size M</code>（不加 <code>--sprint</code> 就放 Backlog）、<code>task-move-up --id T-xxx</code>。</li>
+      <li>新增時勾「🚀 交給總管理者派工」→ <code>dispatch:"queued"</code>，會出現在 ① 的派工提示。</li>
     </ul></div>
   </aside>
   <div class="paper bl"><h3 class="bt">📥 Product Backlog <span class="cnt" id="bl-cnt">0</span><small>排越前面越先做</small></h3>
@@ -286,15 +393,16 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
       </select>
       <select class="ti" id="bl-pri" aria-label="優先"><option>P0</option><option selected>P1</option><option>P2</option></select>
       <select class="ti" id="bl-size" aria-label="大小"><option>S</option><option selected>M</option><option>L</option></select>
-      <button class="btn primary" type="submit">＋ 新增</button>
+      <button class="btn primary" type="submit">＋ 新增 Backlog</button>
     </form>
+    <label class="bl-q"><input type="checkbox" id="bl-queue"> 🚀 交給總管理者派工</label>
     <div id="backlog"></div><div class="eqv" id="eqv-bl"></div></div>
 </section>
 
-<!-- ⑥ -->
-<section class="sec" id="s6">
+<!-- ⑧ -->
+<section class="sec" id="s8">
   <aside class="guide">
-    <h2><span class="g-num">6</span>回顧 Retro</h2>
+    <h2><span class="g-num">8</span>回顧 Retro</h2>
     <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>每週五寫回顧：做得好的、要改進的、下週試試看的。下週照著改。</div>
     <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>在「🧪 下週試試」打一句話按「＋」，它會加在最後面（只會加，不會蓋掉舊的）。</div>
     <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
@@ -306,63 +414,72 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   <div class="paper"><h3 class="bt">🔁 回顧 Retro <small>週五寫，下週照著改</small></h3><div class="retro-grid" id="retro"></div><div class="eqv" id="eqv-retro"></div></div>
 </section>
 
-<!-- ⑦ -->
-<section class="sec" id="s7">
-  <aside class="guide">
-    <h2><span class="g-num">7</span>AI 用量</h2>
-    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>AI 花了多少 credits：「今天」和「本月」兩個大數字，下面是今天用最多的前 5 名。</div>
-    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>按「🔄 模擬 5 分鐘後更新」，數字和紅色長條會變長（真看板每 5 分鐘自動更新）。</div>
-    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
-      <li>collection <code>meta</code> 裡 <code>_id: "ai_usage"</code> 那份文件。</li>
-      <li>由 ai_usage.py 讀本機 Copilot 的 session-store.db（<code>assistant_usage_events</code> 表）算好寫進去；放在 <code>GET /api/state</code> 的 <code>aiUsage</code>。</li>
-      <li>CLI：<code>ai-usage</code>（立刻重算）。</li>
-    </ul></div>
-  </aside>
-  <div class="paper"><h3 class="bt">💳 AI 用量 <small>估算值</small><span class="spacer"></span><button class="btn mini" type="button" id="btn-ai">🔄 模擬 5 分鐘後更新</button></h3><div id="ai"></div></div>
-</section>
-
-<!-- ⑧ -->
-<section class="sec" id="s8">
-  <aside class="guide">
-    <h2><span class="g-num">8</span>成果 Increment</h2>
-    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>這週真正交出去的「成果」字卡：做了什麼、屬於哪個 PO 目標。沒綁目標會標「⚠️ 未綁定 PO 目標」。</div>
-    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>先在 ④ 核准一張卡，再按「＋ 彙整成果」，剛完成的工作會變成一張新成果卡。</div>
-    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
-      <li>collection <code>outcomes</code>：編號 <code>O-YYYYMMDD-01</code>，<code>goalId</code> 綁目標、<code>taskIds</code> 綁工作。</li>
-      <li>API：<code>POST /api/outcomes</code>、<code>PATCH /api/outcomes/{id}</code>。</li>
-      <li>CLI：<code>outcome-add --title "…" --summary "…" --task T-xxx --goal G-01</code>、<code>outcome-pending</code>（列出還沒彙整的完工工作）、<code>outcome-auto</code>（自動彙整）。</li>
-    </ul></div>
-  </aside>
-  <div class="paper"><h3 class="bt">🏆 成果 Increment <span class="spacer"></span><button class="btn mini" type="button" id="btn-inc">＋ 彙整成果</button></h3><div id="inc-filter"></div><div class="inc-scroll" id="inc"></div><div class="eqv" id="eqv-inc"></div></div>
-</section>
-
 <!-- ⑨ -->
 <section class="sec" id="s9">
   <aside class="guide">
-    <h2><span class="g-num">9</span>工作／成果查詢</h2>
-    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>用編號、標題或關鍵字，找出所有工作和成果（包含以前的）。</div>
+    <h2><span class="g-num">9</span>AI 用量</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>AI 花了多少 credits：「今天」和「本月」兩個大數字，下面是今天用最多的前 5 名。最下面可展開「說明與讀信花費」。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>按「🔄 模擬 5 分鐘後更新」，數字和紅色長條會變長（真看板每 5 分鐘自動更新）。再點開「說明與讀信花費」。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>collection <code>meta</code> 裡 <code>_id: "ai_usage"</code> 那份文件。</li>
+      <li>由 ai_usage.py 讀本機 Copilot 的 session-store.db（<code>assistant_usage_events</code> 表）算好寫進去；放在 <code>GET /api/state</code> 的 <code>aiUsage</code>。</li>
+      <li>讀信花費：<code>GET /api/state</code> 的 <code>mailCost</code>（排程器模式 0 credits）。</li>
+      <li>CLI：<code>ai-usage</code>、<code>mail-cost</code>（立刻重算）。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">💳 AI 用量 <small>今天／本月花多少 credits、花在哪（估算，每 5 分鐘更新）</small><span class="spacer"></span><button class="btn mini" type="button" id="btn-ai">🔄 模擬 5 分鐘後更新</button></h3><div id="ai"></div></div>
+</section>
+
+<!-- ⑩ -->
+<section class="sec" id="s10">
+  <aside class="guide">
+    <h2><span class="g-num">10</span>成果 Increment</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>這週真正交出去的「成果」字卡（電腦上 3 欄）：屬於哪個 PO 目標、包含幾項工作。點卡片標題展開，看裡面的工作。沒綁目標會標「⚠️ 未綁定 PO 目標」。下面還會列「✅ 本週完成、還沒彙整」的工作。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>①點一張成果卡的標題展開。②按「看歷史」看以前的成果。③先在 ⑤ 通過一張卡，再按「＋ 彙整成果」，它會從「還沒彙整」變成新成果卡。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>collection <code>outcomes</code>：編號 <code>O-YYYYMMDD-01</code>，<code>goalId</code> 綁目標、<code>taskIds</code> 綁工作、<code>outputs</code> 產出檔。</li>
+      <li>API：<code>POST /api/outcomes</code>、<code>PATCH /api/outcomes/{id}</code>（真看板按「＋ 彙整成果」會跳出視窗勾選完工工作）。</li>
+      <li>CLI：<code>outcome-add --title "…" --summary "…" --task T-xxx --goal G-01</code>、<code>outcome-pending</code>（列出還沒彙整的）、<code>outcome-auto</code>（自動彙整）。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">🏆 成果 Increment <small id="inc-scope">本 Sprint</small><span class="spacer"></span><button class="linkbtn" type="button" data-act="inc-history" id="btn-hist">看歷史</button><button class="btn mini" type="button" id="btn-inc">＋ 彙整成果</button></h3><div id="inc-filter"></div><div class="inc-scroll" id="inc"></div><div id="inc-loose"></div><div class="eqv" id="eqv-inc"></div></div>
+</section>
+
+<!-- ⑪ -->
+<section class="sec" id="s11">
+  <aside class="guide">
+    <h2><span class="g-num">11</span>工作／成果查詢</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>用編號、標題或關鍵字，找出所有工作和成果（包含以前的）。真看板例子：「T-043、資料治理」。</div>
     <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>輸入「<b>T-903</b>」或「<b>簡報</b>」，下面會跳出符合的工作和成果。</div>
     <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
       <li>不另外打 API：前端直接在 <code>GET /api/state</code> 拿到的 <code>tasks</code>、<code>outcomes</code> 裡比對（scrum.js <code>searchResultsHtml</code>）。</li>
-      <li>工作比對：編號、標題、成果、負責人、狀態、說明、產出檔；成果比對：編號、標題、摘要、目標、工作編號。</li>
+      <li>工作比對：編號、標題、成果、負責人、狀態、說明、產出檔（最多 50 筆）；成果比對：編號、標題、摘要、目標、工作編號（最多 30 筆）。</li>
     </ul></div>
   </aside>
   <div class="paper"><h3 class="bt">🔎 工作／成果 查詢 <small>全部歷史</small></h3>
-    <input class="sr-input" id="sr" type="search" placeholder="輸入編號、標題或關鍵字，例如 T-903、簡報" aria-label="查詢">
-    <div class="chips">快速試：<button class="linkbtn" type="button" data-q="T-903">T-903</button><button class="linkbtn" type="button" data-q="簡報">簡報</button><button class="linkbtn" type="button" data-q="G-01">G-01</button></div>
+    <input class="sr-input" id="sr" type="search" placeholder="輸入編號、標題或關鍵字，例如 T-903、簡報（真看板例：T-043、資料治理）" aria-label="查詢">
+    <div class="chips">快速試：<button class="linkbtn" type="button" data-q="T-903">T-903</button><button class="linkbtn" type="button" data-q="簡報">簡報</button><button class="linkbtn" type="button" data-q="G-01">G-01</button><button class="linkbtn" type="button" data-q="協辦">協辦</button></div>
     <div id="sr-out"></div></div>
 </section>
 
-<footer>模擬教學頁｜資料存在瀏覽器 localStorage（t066-*）｜真看板：本機 MongoDB（agent_dashboard）・SSE 即時同步</footer>
+<footer>模擬教學頁｜資料存在瀏覽器 localStorage（t071-*）｜真看板：本機 MongoDB（agent_dashboard）・SSE 即時同步</footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
   'use strict';
-  var PREFIX = 't066-';
-  var KEY = PREFIX + 'data';
+  var PREFIX = 't071-';
   var GROUP = { A: 'A 架構', B: 'B 簡報', C: 'C 進度', D: 'D 人資', E: 'E 知識', U: '👤 FRANK' };
   var STATUS = { todo: '待做', in_progress: '進行中', review: '組長審核', blocked: '卡關', done: '已完成' };
+  var QREASON = { new_dispatch: '新單', approved_continue: '已核准待續', rework: '退回重做' };
+  var AGENTS = [['FRANK', '👤 FRANK（我自己）'], ['A-lead', '🤖 A 架構 組長'], ['B-lead', '🤖 B 簡報 組長'], ['C-lead', '🤖 C 進度 組長'], ['D-lead', '🤖 D 人資 組長'], ['E-lead', '🤖 E 知識 組長']];
+  var MAIL_TYPES = [
+    { key: 'meeting', label: '📅 會議', hint: '開會通知、會議紀錄、會議往來信都收在同一張' },
+    { key: 'assist', label: '🤝 協辦', hint: '營發處訂單科來信／處外單位要你配合交資料' },
+    { key: 'other', label: '📌 其它', hint: '不屬上兩類，但需要你處理' },
+    { key: 'teams', label: '💬 Teams', hint: 'Teams 私訊、@你、你按「分享到 Outlook」的對話' }
+  ];
+  var BACKLOG_PREVIEW = 5;
   var DAYS = [
     { k: 'mon', l: '週一', d: '2026-01-05', s: '1/5（一）' },
     { k: 'tue', l: '週二', d: '2026-01-06', s: '1/6（二）' },
@@ -370,42 +487,57 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     { k: 'thu', l: '週四', d: '2026-01-08', s: '1/8（四）' },
     { k: 'fri', l: '週五', d: '2026-01-09', s: '1/9（五）' }
   ];
+  var SPRINT_START = '2026-01-05', SPRINT_END = '2026-01-09';
   var DONE_BY_DAY = [0, 1, 1, 2, 2];
 
   function seed() {
     function t(id, g, title, status, extra) {
-      var o = { id: id, group: g, agentId: g === 'U' ? 'FRANK' : g + '-lead', title: title, status: status, sprint: 'current', priority: 'P1', size: 'M', result: '', goalId: '', doneAt: '' };
+      var o = { id: id, group: g, agentId: g === 'U' ? 'FRANK' : g + '-lead', title: title, status: status, sprint: 'current', priority: 'P1', size: 'M', result: '', goalId: '', doneAt: '', dispatch: 'manual', reason: '', approval: '', mailType: '', mails: [], aiRequest: '', outcomeId: '', note: '' };
+      for (var k in extra) o[k] = extra[k];
+      return o;
+    }
+    function m(id, kind, title, mails, extra) {
+      var o = t(id, 'U', title, 'todo', { sprint: '', mailType: kind, mails: mails });
       for (var k in extra) o[k] = extra[k];
       return o;
     }
     return {
       sprint: { id: 'S-DEMO01', range: '1/5（一）– 1/9（五）', goal: '把示範專案整理到可以對外展示' },
       goals: [
-        { id: 'G-01', title: '架構文件補齊', po: '補上系統架構圖與資料表說明', status: 'in_progress' },
-        { id: 'G-02', title: '週會簡報自動化', po: '每週五前自動產出週會簡報', status: 'in_progress' },
-        { id: 'G-03', title: '知識庫可搜尋', po: '文章分類好、找得到', status: 'achieved' },
-        { id: 'G-04', title: '人資 FAQ 上線', po: '常見請假問題整理成 FAQ', status: 'planned' }
+        { id: 'G-01', title: '架構文件補齊', po: '補上系統架構圖與資料表說明', status: 'in_progress', achievedAt: '' },
+        { id: 'G-02', title: '週會簡報自動化', po: '每週五前自動產出週會簡報', status: 'in_progress', achievedAt: '' },
+        { id: 'G-03', title: '知識庫可搜尋', po: '文章分類好、找得到', status: 'achieved', achievedAt: '2026-01-07' },
+        { id: 'G-04', title: '人資 FAQ 上線', po: '常見請假問題整理成 FAQ', status: 'planned', achievedAt: '' }
       ],
       tasks: [
-        t('T-901', 'A', '畫系統架構圖', 'done', { result: '架構圖 v1 完成', goalId: 'G-01', doneAt: '2026-01-06', size: 'L' }),
-        t('T-902', 'B', '準備週會簡報', 'in_progress', { goalId: 'G-02', priority: 'P0' }),
+        t('T-901', 'A', '畫系統架構圖', 'done', { result: '架構圖 v1 完成', goalId: 'G-01', doneAt: '2026-01-06', size: 'L', outcomeId: 'O-20260106-01' }),
+        t('T-902', 'B', '準備週會簡報', 'in_progress', { goalId: 'G-02', priority: 'P0', outcomeId: 'O-20260107-02' }),
         t('T-903', 'B', '簡報配色統一', 'review', { result: '10 頁簡報配色改好', goalId: 'G-02', size: 'S' }),
         t('T-904', 'C', '更新專案進度表', 'todo', { size: 'S' }),
-        t('T-905', 'D', '整理請假規則 FAQ', 'todo', { goalId: 'G-04' }),
+        t('T-905', 'D', '整理請假規則 FAQ', 'todo', { goalId: 'G-04', dispatch: 'queued', reason: 'new_dispatch' }),
         t('T-906', 'E', '知識庫文章分類', 'in_progress', { goalId: 'G-03' }),
-        t('T-907', 'C', '對外報表匯出', 'blocked', { result: '等資料權限開通' }),
+        t('T-907', 'C', '對外報表匯出', 'blocked', { note: '等資料權限開通' }),
         t('T-908', 'U', '回覆主管會議通知', 'todo', { size: 'S', priority: 'P0' }),
         t('T-909', 'A', '資料表說明文件', 'review', { result: '12 張表的欄位說明寫好', goalId: 'G-01' }),
-        t('T-910', 'E', '教學影片加字幕', 'done', { result: '3 支影片字幕完成', goalId: 'G-03', doneAt: '2026-01-07' }),
+        t('T-910', 'E', '教學影片加字幕', 'done', { result: '3 支影片字幕完成', goalId: 'G-03', doneAt: '2026-01-07', outcomeId: 'O-20260107-01' }),
+        t('T-918', 'B', '週報格式調整', 'done', { result: '週報改成一頁版', goalId: 'G-02', doneAt: '2026-01-07', size: 'S' }),
         t('T-911', 'D', '新人訓練清單', 'todo', { sprint: '', priority: 'P2', goalId: 'G-04' }),
         t('T-912', 'A', '監控告警規則', 'todo', { sprint: '', size: 'L' }),
-        t('T-913', 'B', '月報簡報範本', 'todo', { sprint: '', goalId: 'G-02' })
+        t('T-913', 'B', '月報簡報範本', 'todo', { sprint: '', goalId: 'G-02' }),
+        t('T-919', 'E', '整理常用查詢範例', 'todo', { sprint: '', priority: 'P2', size: 'S' }),
+        t('T-920', 'D', '更新新人手冊', 'todo', { sprint: '', priority: 'P2' }),
+        t('T-921', 'A', 'API 文件補範例', 'todo', { sprint: '', priority: 'P2', size: 'S' }),
+        m('T-914', 'meeting', '季度檢討會議（通知＋議程）', [{ from: '業務處 窗口', at: '2026-01-06 09:12' }, { from: '業務處 窗口', at: '2026-01-07 16:40' }], { priority: 'P1' }),
+        m('T-915', 'assist', '協助提供 12 月訂單統計', [{ from: '營發處訂單科', at: '2026-01-06 10:05' }, { from: '營發處訂單科', at: '2026-01-07 11:20' }, { from: '營發處訂單科', at: '2026-01-07 15:02' }], { priority: 'P0' }),
+        m('T-916', 'other', '系統帳號到期提醒', [{ from: '系統管理員', at: '2026-01-07 08:30' }], { priority: 'P2' }),
+        m('T-917', 'teams', '簡報第 3 頁數字請確認', [{ from: '週會群組', at: '2026-01-07 14:10' }, { from: '週會群組', at: '2026-01-07 14:25' }], { priority: 'P1', agentId: 'B-lead', group: 'B', aiRequest: '比對第 3 頁數字與月報是否一致' })
       ],
       outcomes: [
         { id: 'O-20260106-01', title: '系統架構圖 v1', date: '2026-01-06', goalId: 'G-01', taskIds: ['T-901'], summary: '把 5 個子系統和資料流畫成一張圖。' },
         { id: 'O-20260107-01', title: '教學影片字幕', date: '2026-01-07', goalId: 'G-03', taskIds: ['T-910'], summary: '3 支教學影片補上中文字幕，可用關鍵字找到。' },
         { id: 'O-20260107-02', title: '簡報範本試做', date: '2026-01-07', goalId: 'G-02', taskIds: ['T-902'], summary: '先做出一版週會簡報範本給 PO 看。' },
-        { id: 'O-20260107-03', title: '會議紀錄整理', date: '2026-01-07', goalId: '', taskIds: [], summary: '把上週 3 場會議重點整理成一頁。' }
+        { id: 'O-20260107-03', title: '會議紀錄整理', date: '2026-01-07', goalId: '', taskIds: [], summary: '把上週 3 場會議重點整理成一頁。' },
+        { id: 'O-20251231-01', title: '上一期：看板操作說明 v0', date: '2025-12-31', goalId: '', taskIds: [], summary: '上一個 Sprint 的成果（按「看歷史」才看得到）。' }
       ],
       retro: {
         good: ['組長送審都有寫一句話成果，好審很多'],
@@ -426,7 +558,7 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
       standup: {
         mon: { A: [['T-901 架構圖草稿'], ['T-901 畫系統架構圖'], []], B: [[], ['T-902 準備週會簡報'], []], C: [[], ['T-904 更新專案進度表'], []], D: [[], ['T-905 整理請假規則'], []], E: [[], ['T-906 知識庫文章分類'], []], U: [[], ['T-908 回覆主管會議通知'], []] },
         tue: { A: [['✅ T-901 畫系統架構圖'], ['T-909 資料表說明文件'], []], B: [['T-902 簡報大綱'], ['T-902 準備週會簡報'], []], C: [['T-904 進度表欄位'], ['T-907 對外報表匯出'], []], D: [[], ['T-905 整理請假規則'], []], E: [['T-906 分類規則'], ['T-910 教學影片字幕'], []], U: [[], ['T-908 回覆主管會議通知'], []] },
-        wed: { A: [['T-909 欄位說明 6/12'], ['T-909 資料表說明文件'], []], B: [['T-902 簡報 8 頁'], ['T-903 簡報配色統一'], []], C: [['T-907 報表格式'], ['T-907 對外報表匯出'], []], D: [[], ['T-905 整理請假規則'], []], E: [['✅ T-910 教學影片字幕'], ['T-906 知識庫文章分類'], []], U: [['看過 T-901 架構圖'], ['T-908 回覆主管會議通知'], []] },
+        wed: { A: [['T-909 欄位說明 6/12'], ['T-909 資料表說明文件'], []], B: [['T-902 簡報 8 頁'], ['✅ T-918 週報格式調整', 'T-903 簡報配色統一'], []], C: [['T-907 報表格式'], ['T-907 對外報表匯出'], []], D: [[], ['T-905 整理請假規則'], []], E: [['✅ T-910 教學影片字幕'], ['T-906 知識庫文章分類'], []], U: [['看過 T-901 架構圖'], ['T-908 回覆主管會議通知'], []] },
         thu: { A: [['T-909 送審'], ['等 Frank 審核 T-909'], []], B: [['T-903 送審'], ['T-902 準備週會簡報'], []], C: [[], ['T-904 更新專案進度表'], ['⛔ T-907 等資料權限開通']], D: [[], ['T-905 整理請假規則'], []], E: [[], ['T-906 知識庫文章分類'], []], U: [[], ['審核 T-903、T-909'], []] },
         fri: { A: [[], ['寫回顧 Retro'], []], B: [[], ['T-902 週會簡報定稿'], []], C: [[], ['T-904 更新專案進度表'], ['⛔ T-907 等資料權限開通']], D: [[], ['T-905 整理請假規則'], []], E: [[], ['T-906 知識庫文章分類'], []], U: [[], ['開週會、寫 Retro'], []] }
       }
@@ -437,8 +569,8 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   function lsSet(k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) { /* 無痕模式寫不進去也照樣可玩 */ } }
 
   var S = lsGet('data', null) || seed();
-  var ui = { day: lsGet('day', 2), role: lsGet('role', 'human'), goal: lsGet('goal', ''), q: '' };
-  function save() { lsSet('data', S); lsSet('day', ui.day); lsSet('role', ui.role); lsSet('goal', ui.goal); }
+  var ui = { day: lsGet('day', 2), role: lsGet('role', 'human'), goal: lsGet('goal', ''), view: lsGet('view', 'list'), q: '', blAll: false, incHist: false, incOpen: {}, assign: '' };
+  function save() { lsSet('data', S); lsSet('day', ui.day); lsSet('role', ui.role); lsSet('goal', ui.goal); lsSet('view', ui.view); }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -446,37 +578,91 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   function task(id) { for (var i = 0; i < S.tasks.length; i++) if (S.tasks[i].id === id) return S.tasks[i]; return null; }
   function goal(id) { for (var i = 0; i < S.goals.length; i++) if (S.goals[i].id === id) return S.goals[i]; return null; }
   function sprintTasks() { return S.tasks.filter(function (t) { return t.sprint === 'current'; }); }
+  function groupName(t) { return t.group === 'U' ? '👤 FRANK' : GROUP[t.group] + ' 組長'; }
+  function mmdd(d) { return String(d || '').slice(5, 10).replace('-', '/'); }
+  function inSprint(o) { return o.date >= SPRINT_START && o.date <= SPRINT_END; }
   var toastTimer;
   function toast(msg, bad) {
     var el = $('toast');
     el.textContent = msg;
     el.className = 'toast show' + (bad ? ' bad' : '');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.className = 'toast'; }, 3600);
+    toastTimer = setTimeout(function () { el.className = 'toast'; }, 4200);
   }
   function eqv(id, api, cli) {
     $(id).innerHTML = '<b>真看板等同：</b>\nAPI  ' + esc(api) + (cli ? '\nCLI  ' + esc(cli) : '');
   }
+  var EQV_IDS = ['eqv-head', 'eqv-board', 'eqv-mail', 'eqv-bl', 'eqv-retro', 'eqv-inc'];
+  function eqvReset() { EQV_IDS.forEach(function (x) { $(x).innerHTML = '操作後，這裡會顯示「真看板等同的 API／CLI」。'; }); }
 
-  // ① 頂部總覽
+  // ① 頂部＋派工提示
+  var HEAD_DEMO = {
+    sprint: '📅 真看板：切換要看哪一期 Sprint。選過去的期別，頂部會顯示「📜 看的是過去的 Sprint（已結束）」。',
+    theme: '🎨 真看板：換畫面風格（原版／便當盒／瑞士網格／筆記本／企業藍白／深色戰情室／活潑貼紙），只存在你這台瀏覽器。',
+    unlock: '🔒 真看板：預設「唯讀」，輸入密碼解鎖後才能新增、審核、編輯（寫入時會帶 X-Dashboard-Token）。',
+    notify: '🔔 真看板：開啟後，有工作送審或卡關會跳 Windows 桌面通知。',
+    'goal-add': '真看板：按「＋ 新增 PO 目標」會跳出視窗，填標題、PO 交辦的話、狀態。'
+  };
   function renderHead() {
     var ts = sprintTasks();
-    var cnt = function (s) { return ts.filter(function (t) { return t.status === s; }).length; };
-    var done = cnt('done'), total = ts.length;
+    var done = ts.filter(function (t) { return t.status === 'done'; }).length;
     var achieved = S.goals.filter(function (g) { return g.status === 'achieved'; }).length;
-    var day = DAYS[ui.day];
     $('demo-head').innerHTML =
       '<div class="sp-head"><div><h1>Sprint 駕駛艙</h1>' +
       '<div class="sp-tag">' + esc(S.sprint.id) + '｜' + esc(S.sprint.range) + '｜PO：Frank｜Scrum Master：總管理者</div>' +
-      '<div class="goal">🎯 Sprint 目標：' + esc(S.sprint.goal) + '</div>' +
-      '<div class="pills"><span class="pill">今天 ' + esc(day.s) + '・剩 ' + (5 - ui.day) + ' 天</span><span class="pill">完成 ' + done + '／' + total + '</span><span class="pill">PO 目標 ' + achieved + '／' + S.goals.length + ' 已達成</span></div></div>' +
-      '<div class="head-actions"><span class="pill conn">● 模擬資料（離線）</span><a class="btn primary" href="#s5">＋ 新增工作</a></div></div>' +
-      '<div class="kpi-row"><div class="kpis">' +
-      '<div class="kpi k-done"><div class="n" id="kpi-done">' + done + '</div><div class="l">Sprint 完成</div></div>' +
-      '<div class="kpi k-prog"><div class="n">' + cnt('in_progress') + '</div><div class="l">進行中</div></div>' +
-      '<div class="kpi k-rev"><div class="n">' + cnt('review') + '</div><div class="l">待組長審核 🔍</div></div>' +
-      '<div class="kpi k-blk"><div class="n">' + cnt('blocked') + '</div><div class="l">卡關 ⛔</div></div>' +
-      '</div><div class="box bd"><div class="cap">📉 燃盡圖 <span class="muted">剩下幾項沒做完</span></div>' + burndownSvg(total, done) + '</div></div>';
+      '<button class="goal" type="button" data-demo="goal">🎯 Sprint 目標：' + esc(S.sprint.goal) + '</button>' +
+      '<div class="pills"><span class="pill">剩 ' + (5 - ui.day) + ' 天</span><span class="pill">完成 ' + done + '／' + ts.length + '</span><span class="pill">PO 目標 ' + achieved + '／' + S.goals.length + ' 已達成</span></div></div>' +
+      '<div class="head-actions">' +
+      '<button class="btn mini" type="button" data-demo="sprint">📅 ' + esc(S.sprint.id) + ' ▾</button>' +
+      '<button class="btn mini" type="button" data-demo="theme">🎨 風格 ▾</button>' +
+      '<span class="pill conn">● 模擬資料（離線）</span>' +
+      '<button class="btn mini" type="button" data-demo="unlock">🔓 已解鎖</button>' +
+      '<button class="btn mini" type="button" data-demo="notify">🔕 開啟通知</button>' +
+      '<a class="btn primary" href="#s7">＋ 新增工作</a></div></div>';
+    renderQueue();
+  }
+  function renderQueue() {
+    var q = S.tasks.filter(function (t) { return t.dispatch === 'queued' && t.status !== 'done'; });
+    var el = $('queue');
+    if (!q.length) { el.innerHTML = '<div class="qb-none">（目前沒有等派工的單，所以真看板不會出現 🚀 提示條）</div>'; return; }
+    el.innerHTML = '<div class="qb"><b>🚀 有 ' + q.length + ' 張單等總管理者派工</b>' +
+      '<span>請到<strong>總管理者對話</strong>說「派工」</span>' +
+      '<span class="qb-list">' + q.map(function (t) { return esc(t.id + ' ' + t.title) + '（' + (QREASON[t.reason] || '新單') + '）'; }).join('、') + '</span>' +
+      '<span class="muted qb-watch">排程上次檢查 01-0' + (5 + ui.day) + ' 09:45・每 15 分鐘查一次</span></div>';
+  }
+
+  // ② PO 目標
+  function renderGoals() {
+    var GST = { planned: '規劃中', in_progress: '進行中', achieved: '已達成' };
+    $('goal-cnt').textContent = S.goals.length;
+    $('goal-grid').innerHTML = S.goals.map(function (g) {
+      var n = S.outcomes.filter(function (o) { return o.goalId === g.id && inSprint(o); }).length;
+      var cls = 'goal-card st-' + g.status + (ui.goal === g.id ? ' sel' : (ui.goal ? ' dim' : ''));
+      return '<button type="button" class="' + cls + '" data-goal="' + g.id + '" aria-pressed="' + (ui.goal === g.id) + '">' +
+        '<span class="tid">' + g.id + '</span><span class="gst ' + g.status + '">' + GST[g.status] + '</span><span class="gc-edit" aria-hidden="true">✎</span>' +
+        '<div class="gc-title">' + esc(g.title) + '</div><div class="gc-po">💬 PO 交辦：' + esc(g.po) + '</div>' +
+        '<div class="gc-foot">📦 ' + n + ' 個成果' + (g.achievedAt ? '・達成 ' + mmdd(g.achievedAt) : '') + '</div></button>';
+    }).join('');
+    var out = $('goal-out');
+    if (!ui.goal) { out.innerHTML = '<div class="empty">↑ 點一張目標卡，這裡會列出它綁定的成果。</div>'; return; }
+    var g = goal(ui.goal);
+    var list = S.outcomes.filter(function (o) { return o.goalId === ui.goal && inSprint(o); });
+    out.innerHTML = '<b>' + esc(g.id + ' ' + g.title) + ' 的成果（' + list.length + '）</b> <button class="linkbtn" type="button" data-act="clear-goal">清除篩選（看全部成果）</button>' +
+      (list.map(function (o) { return '<div class="o">📦 <span class="tid">' + o.id + '</span> <b>' + esc(o.title) + '</b>　<span class="muted">' + esc(o.summary) + '</span></div>'; }).join('') ||
+        '<div class="empty">這個目標還沒有成果。到 ⑤ 通過工作、再到 ⑩ 按「＋ 彙整成果」就會長出來。</div>');
+  }
+
+  // ③ KPI＋燃盡
+  function renderKpi() {
+    var st = sprintTasks(), all = S.tasks;
+    var cnt = function (list, s) { return list.filter(function (t) { return t.status === s; }).length; };
+    var done = cnt(st, 'done');
+    $('demo-kpi').innerHTML = '<div class="kpi-row"><div class="kpis">' +
+      '<div class="kpi k-done"><div class="n" id="kpi-done">' + done + '／' + st.length + '</div><div class="l">Sprint 完成</div></div>' +
+      '<div class="kpi k-prog"><div class="n">' + cnt(all, 'in_progress') + '</div><div class="l">進行中</div></div>' +
+      '<div class="kpi k-rev"><div class="n">' + cnt(all, 'review') + '</div><div class="l">待組長審核 🔍</div></div>' +
+      '<div class="kpi k-blk"><div class="n">' + cnt(all, 'blocked') + '</div><div class="l">卡關 ⛔</div></div>' +
+      '</div><div class="box bd"><div class="cap">📉 燃盡圖 <span class="muted">剩下幾項沒做完</span></div>' + burndownSvg(st.length, done) + '</div></div>';
   }
 
   function burndownSvg(total, doneNow) {
@@ -494,33 +680,13 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     g += '<polyline fill="none" stroke="#C03936" stroke-width="3" points="' + pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '"/>';
     pts.forEach(function (p) { g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#C03936"/><text x="' + p[0] + '" y="' + (p[1] - 7) + '" font-size="11" text-anchor="middle" fill="#2B2B33">' + p[2] + '</text>'; });
     DAYS.forEach(function (d, i) { g += '<text x="' + x(i) + '" y="' + (H - 8) + '" font-size="11" text-anchor="middle" fill="#666674">' + d.l.slice(1) + '</text>'; });
-    g += '<text x="' + (W - R) + '" y="' + (T + 8) + '" font-size="10" text-anchor="end" fill="#8D9099">虛線＝理想　紅線＝實際</text>';
+    g += '<text x="' + (W - R) + '" y="' + (T + 8) + '" font-size="10" text-anchor="end" fill="#8D9099">虛線＝理想　紅線＝實際剩餘</text>';
     return g + '</svg>';
   }
 
-  // ② PO 目標
-  function renderGoals() {
-    var GST = { planned: '規劃中', in_progress: '進行中', achieved: '已達成' };
-    $('goal-grid').innerHTML = S.goals.map(function (g) {
-      var n = S.outcomes.filter(function (o) { return o.goalId === g.id; }).length;
-      var cls = 'goal-card st-' + g.status + (ui.goal === g.id ? ' sel' : (ui.goal ? ' dim' : ''));
-      return '<button type="button" class="' + cls + '" data-goal="' + g.id + '" aria-pressed="' + (ui.goal === g.id) + '">' +
-        '<span class="tid">' + g.id + '</span><span class="gst ' + g.status + '">' + GST[g.status] + '</span>' +
-        '<div class="gc-title">' + esc(g.title) + '</div><div class="gc-po">💬 PO 交辦：' + esc(g.po) + '</div>' +
-        '<div class="gc-foot">📦 ' + n + ' 個成果</div></button>';
-    }).join('');
-    var out = $('goal-out');
-    if (!ui.goal) { out.innerHTML = '<div class="empty">↑ 點一張目標卡，這裡會列出它綁定的成果。</div>'; return; }
-    var g = goal(ui.goal);
-    var list = S.outcomes.filter(function (o) { return o.goalId === ui.goal; });
-    out.innerHTML = '<b>' + esc(g.id + ' ' + g.title) + ' 的成果（' + list.length + '）</b> <button class="linkbtn" type="button" data-act="clear-goal">清除篩選（看全部成果）</button>' +
-      (list.map(function (o) { return '<div class="o">📦 <span class="tid">' + o.id + '</span> <b>' + esc(o.title) + '</b>　<span class="muted">' + esc(o.summary) + '</span></div>'; }).join('') ||
-        '<div class="empty">這個目標還沒有成果。到 ④ 核准工作、再到 ⑧ 按「＋ 彙整成果」就會長出來。</div>');
-  }
-
-  // ③ 每日站會
+  // ④ 每日站會
   function renderStandup() {
-    $('days').innerHTML = '<span class="muted">模擬日期：</span>' + DAYS.map(function (d, i) {
+    $('days').innerHTML = '<span class="muted">模擬日期（教學用）：</span>' + DAYS.map(function (d, i) {
       return '<button type="button" class="btn mini' + (i === ui.day ? ' on' : '') + '" data-day="' + i + '" aria-pressed="' + (i === ui.day) + '">' + d.l + ' ' + d.s.split('（')[0] + '</button>';
     }).join('');
     var data = S.standup[DAYS[ui.day].k];
@@ -535,12 +701,12 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     var rows = ['A', 'B', 'C', 'D', 'E', 'U'].map(function (g) {
       var r = data[g] || [[], [], []];
       return '<tr class="' + gcls(g) + '"><td class="grp">' + (g === 'U' ? '👤 FRANK (U)' : GROUP[g]) + '</td>' +
-        '<td data-l="昨天完成">' + cell(r[0], 'y') + '</td><td data-l="今天完成／要做">' + cell(r[1], 't') + '</td><td data-l="卡關">' + cell(r[2], 'b') + '</td></tr>';
+        '<td data-l="昨天完成">' + cell(r[0], 'y') + '</td><td data-l="今天完成/要做">' + cell(r[1], 't') + '</td><td data-l="卡關">' + cell(r[2], 'b') + '</td></tr>';
     }).join('');
-    $('standup').innerHTML = '<table class="grid"><thead><tr><th>小組</th><th>昨天完成</th><th>今天完成／要做</th><th>卡關</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    $('standup').innerHTML = '<table class="grid"><thead><tr><th>小組</th><th>昨天完成</th><th>今天完成/要做</th><th>卡關</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
 
-  // ④ 任務看板
+  // ⑤ 本週工作
   var COLS = [
     { s: 'todo', l: '📌 待做', c: 'c-todo' },
     { s: 'in_progress', l: '⚡ 進行中', c: 'c-prog' },
@@ -548,38 +714,64 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     { s: 'done', l: '✅ 完成', c: 'c-done' }
   ];
   function colOf(t) { return t.status === 'blocked' ? 'in_progress' : t.status; }
+  function reviewActs(t) {
+    return '<button class="btn mini ok" type="button" data-act="approve" data-id="' + t.id + '">✔ 通過</button><button class="btn mini no" type="button" data-act="reject" data-id="' + t.id + '">↩ 退回</button>';
+  }
+  function whyHtml(t) {
+    var w = '';
+    if (t.status === 'blocked') w += '<div class="why">⛔ ' + esc(t.note || '卡關，等待協助') + '</div>';
+    if (t.approval === 'rejected' && t.status === 'in_progress') w += '<div class="why">↩️ 審核退回，修改中</div>';
+    if (t.aiRequest && t.agentId !== 'FRANK') w += '<div class="ai-req">🤖 交辦 AI：' + esc(t.aiRequest) + '</div>';
+    return w;
+  }
+  function srcIcon(t) { return t.mailType === 'teams' ? '<span title="來源：Teams">💬</span> ' : (t.mailType ? '<span title="來源：Mail">📧</span> ' : ''); }
 
-  function cardHtml(t) {
+  function cardHtml(t, mode) {
     var cls = 'card ' + gcls(t.group) + (t.status === 'review' ? ' rev' : t.status === 'blocked' ? ' blk' : t.status === 'done' ? ' done' : '');
-    var idx = COLS.map(function (c) { return c.s; }).indexOf(colOf(t));
     var acts = '';
-    if (t.status === 'review') acts += '<button class="btn mini ok" type="button" data-act="approve" data-id="' + t.id + '">✔ 核准</button><button class="btn mini no" type="button" data-act="reject" data-id="' + t.id + '">↩ 退回</button>';
-    if (t.status === 'blocked') acts += '<button class="btn mini ok" type="button" data-act="unblock" data-id="' + t.id + '">▶ 核准續做</button>';
-    if (t.status !== 'done') {
+    if (t.status === 'review' || t.status === 'blocked') acts += reviewActs(t);
+    if (mode === 'drag' && t.status !== 'done') {
+      var idx = COLS.map(function (c) { return c.s; }).indexOf(colOf(t));
       if (idx > 0) acts += '<button class="btn mini" type="button" data-act="left" data-id="' + t.id + '" aria-label="往左移">◀</button>';
       acts += '<button class="btn mini" type="button" data-act="right" data-id="' + t.id + '" aria-label="往右移">▶</button>';
     }
-    return '<div class="' + cls + '" draggable="' + (t.status !== 'done') + '" data-card="' + t.id + '">' +
-      '<div class="ttl">' + esc(t.title) + '</div>' +
-      '<div class="meta"><span class="tid">' + t.id + '</span><span>' + (t.group === 'U' ? '👤 FRANK' : esc(GROUP[t.group]) + ' 組長') + '</span><span>' + t.priority + '・' + t.size + '</span>' +
-      (t.status === 'blocked' ? '<b style="color:var(--red)">⛔ 卡關</b>' : '') + (t.doneAt ? '<span>完成 ' + esc(t.doneAt.slice(5)) + '</span>' : '') + '</div>' +
+    return '<div class="' + cls + '"' + (mode === 'drag' ? ' draggable="' + (t.status !== 'done') + '"' : '') + ' data-card="' + t.id + '">' +
+      '<div class="ttl"><span class="tid">' + t.id + '</span> ' + srcIcon(t) + esc(t.title) + '</div>' + whyHtml(t) +
+      '<div class="meta"><span>' + esc(groupName(t)) + '</span><span>' + t.priority + '・' + t.size + '</span>' +
+      (t.sprint ? '' : '<span>（Backlog）</span>') + (t.doneAt ? '<span>完成 ' + mmdd(t.doneAt) + '</span>' : '') + '</div>' +
       (t.result ? '<div class="res">📝 ' + esc(t.result) + '</div>' : '') +
       (acts ? '<div class="acts">' + acts + '</div>' : '') + '</div>';
   }
 
-  function renderBoard() {
+  function renderWip() {
+    var all = S.tasks;
+    var by = function (s) { return all.filter(function (t) { return t.status === s; }); };
+    var todo = all.filter(function (t) { return t.status === 'todo' && t.sprint === 'current'; });
+    var secs = [['🔍 等組長審核', by('review')], ['⛔ 卡關', by('blocked')], ['⚡ 進行中', by('in_progress')], ['📌 本 Sprint 待做', todo]];
+    var total = 0;
+    $('wip-list').innerHTML = secs.map(function (s) {
+      total += s[1].length;
+      if (!s[1].length) return '';
+      return '<div class="sec-title">' + s[0] + '（' + s[1].length + '）</div>' + s[1].map(function (t) { return cardHtml(t, 'list'); }).join('');
+    }).join('') || '<div class="empty">目前沒有進行中的工作。</div>';
+    $('wip-cnt').textContent = total;
     var ts = sprintTasks();
     $('board').innerHTML = COLS.map(function (c) {
       var list = ts.filter(function (t) { return colOf(t) === c.s; });
       return '<div class="col ' + c.c + '" data-col="' + c.s + '"><h4>' + c.l + ' <span class="cnt">' + list.length + '</span></h4>' +
-        (list.map(cardHtml).join('') || '<div class="empty">（空）把卡片拖進來</div>') + '</div>';
+        (list.map(function (t) { return cardHtml(t, 'drag'); }).join('') || '<div class="empty">（空）把卡片拖進來</div>') + '</div>';
     }).join('');
+    $('wip-list').hidden = ui.view !== 'list';
+    $('board').hidden = ui.view !== 'drag';
+    document.querySelectorAll('[data-view]').forEach(function (b) {
+      var on = b.getAttribute('data-view') === ui.view;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    });
     document.querySelectorAll('[data-role]').forEach(function (b) {
       var on = b.getAttribute('data-role') === ui.role;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on);
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     });
-    $('role-hint').textContent = ui.role === 'human' ? '人可以按「✔ 核准」把卡片變完成。' : 'Agent 只能送審，不能核准。';
+    $('role-hint').textContent = ui.role === 'human' ? '人可以按「✔ 通過」把卡片變完成。' : 'Agent 只能送審，不能通過。';
   }
 
   function moveTo(id, to) {
@@ -594,8 +786,8 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
       save(); renderAll();
       eqv('eqv-board', 'PATCH /api/tasks/' + id + '  {"status":"review"}', 'task-status --id ' + id + ' --status review --result "一句話成果" --output <產出檔>');
       toast(ui.role === 'agent'
-        ? '🙅 Agent 不能直接設「完成」！已改成「送審」，要切到 👤 人 按 ✔ 核准。'
-        : '✋ 拖到「完成」不算數：卡片先放「審核」，請按卡片上的 ✔ 核准。', true);
+        ? '🙅 Agent 不能直接設「完成」！已改成「送審」，要切到 👤 人 按 ✔ 通過。'
+        : '✋ 拖到「完成」不算數：卡片先放「審核」，請按卡片上的 ✔ 通過。', true);
       return;
     }
     if (to === from || (to === 'in_progress' && from === 'blocked')) return;
@@ -604,7 +796,7 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     save(); renderAll();
     if (to === 'review') {
       eqv('eqv-board', 'PATCH /api/tasks/' + id + '  {"status":"review"}', 'task-status --id ' + id + ' --status review --result "一句話成果" --output <產出檔>');
-      toast('📤 ' + id + ' 已送審。接下來由人按 ✔ 核准。');
+      toast('📤 ' + id + ' 已送審。接下來由人按 ✔ 通過。');
     } else {
       eqv('eqv-board', 'PATCH /api/tasks/' + id + '  {"status":"' + to + '"}', 'task-status --id ' + id + ' --status ' + to);
       toast('➡️ ' + id + ' 移到「' + STATUS[to] + '」');
@@ -614,37 +806,90 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   function approve(id) {
     var t = task(id);
     if (!t) return;
-    if (ui.role !== 'human') { toast('🙅 只有人能核准。請先把身分切到「👤 人（Frank）」。', true); return; }
-    var wasBlocked = t.status === 'blocked';
-    t.status = wasBlocked ? 'in_progress' : 'done';
-    if (!wasBlocked) t.doneAt = DAYS[ui.day].d;
+    if (ui.role !== 'human') { toast('🙅 只有人能按「✔ 通過」。請先把身分切到「👤 人（Frank）」。', true); return; }
+    var wasReview = t.status === 'review';
+    if (wasReview) {
+      t.status = 'done'; t.doneAt = DAYS[ui.day].d; t.dispatch = 'manual'; t.reason = ''; t.approval = 'approved';
+    } else {
+      t.status = 'in_progress'; t.dispatch = 'queued'; t.reason = 'approved_continue'; t.approval = 'approved';
+    }
     save(); renderAll();
     eqv('eqv-board', 'POST /api/tasks/' + id + '/approve', 'approve --id ' + id);
-    toast(wasBlocked ? '▶ ' + id + ' 解除卡關，回到進行中。' : '🎉 ' + id + ' 核准完成！① 的「Sprint 完成」+1，可到 ⑧ 彙整成果。');
+    toast(wasReview ? '🎉 ' + id + ' 審核通過！③「Sprint 完成」+1，可到 ⑩ 彙整成果。' : '▶ ' + id + ' 已核准續做：回到進行中，並排進 ① 的 🚀 派工（已核准待續）。');
   }
 
   function reject(id) {
     var t = task(id);
     if (!t) return;
     if (ui.role !== 'human') { toast('🙅 只有人能退回。請先把身分切到「👤 人（Frank）」。', true); return; }
-    t.status = 'in_progress';
-    t.result = '';
+    var wasReview = t.status === 'review';
+    if (wasReview) {
+      t.status = 'in_progress'; t.dispatch = 'queued'; t.reason = 'rework'; t.approval = 'rejected';
+    } else {
+      t.status = 'todo'; t.approval = 'rejected';
+    }
     save(); renderAll();
-    eqv('eqv-board', 'POST /api/tasks/' + id + '/reject  {"note":"退回原因"}', 'reject --id ' + id + ' --note "退回原因"');
-    toast('↩ ' + id + ' 退回進行中，組長要再改。');
+    eqv('eqv-board', 'POST /api/tasks/' + id + '/reject  {"note":"退回原因"}', 'reject --id ' + id + ' --note "退回原因"' + (wasReview ? '' : '   （要重新排派工再加 --requeue）'));
+    toast(wasReview ? '↩ ' + id + ' 退回重做：回進行中，並排進 ① 的 🚀 派工。' : '↩ ' + id + ' 退回待做。');
   }
 
-  // ⑤ Backlog
-  function backlogTasks() { return S.tasks.filter(function (t) { return !t.sprint; }); }
+  // ⑥ Mail／Teams
+  function mailTasks(kind) {
+    var pr = { P0: 0, P1: 1, P2: 2 };
+    return S.tasks.filter(function (t) { return t.mailType === kind && t.status !== 'done' && !t.sprint; })
+      .sort(function (a, b) { return pr[a.priority] - pr[b.priority]; });
+  }
+  function agentOpts(sel) {
+    return AGENTS.map(function (a) { return '<option value="' + a[0] + '"' + (a[0] === sel ? ' selected' : '') + '>' + a[1] + '</option>'; }).join('');
+  }
+  function renderMail() {
+    var total = 0;
+    $('mail').innerHTML = MAIL_TYPES.map(function (mt) {
+      var list = mailTasks(mt.key);
+      total += list.length;
+      return '<div class="mail-col"><h4>' + mt.label + ' <span class="cnt">' + list.length + '</span></h4><div class="hint">' + esc(mt.hint) + '</div>' +
+        (list.map(function (t) {
+          var last = t.mails[t.mails.length - 1];
+          var unit = t.mailType === 'teams' ? ' 則' : ' 封';
+          var who = t.agentId === 'FRANK' ? '' : '<span class="who">→ ' + esc(groupName(t)) + '</span>';
+          var pri = t.priority === 'P0' || t.priority === 'P1' ? '<span class="sz">' + t.priority + '</span>' : '';
+          var form = ui.assign === t.id
+            ? '<div class="assign"><select class="ti" id="as-agent" aria-label="指派給">' + agentOpts(t.agentId) + '</select>' +
+              '<input class="ti" id="as-ai" placeholder="要 AI 做什麼（交給 AI 時填）" value="' + esc(t.aiRequest) + '" aria-label="要 AI 做什麼">' +
+              '<button class="btn mini ok" type="button" data-act="assign-ok" data-id="' + t.id + '">確定</button></div>' : '';
+          return '<div class="card mcard ' + gcls(t.group) + '" data-card="' + t.id + '"><div class="ttl"><span class="tid">' + t.id + '</span> ' + srcIcon(t) + esc(t.title) + '</div>' +
+            whyHtml(t) +
+            (last ? '<div class="mfrom">' + t.mails.length + unit + '・最新：' + esc(last.from) + ' ' + esc(last.at.slice(5)) + '</div>' : '') +
+            '<div class="acts">' + who + '<button class="btn mini" type="button" data-act="to-sprint" data-id="' + t.id + '">排進 Sprint</button>' +
+            '<button class="btn mini" type="button" data-act="assign" data-id="' + t.id + '">✎ 指派</button>' + pri + '</div>' + form + '</div>';
+        }).join('') || '<div class="empty">目前沒有</div>') + '</div>';
+    }).join('');
+    $('mail-cnt').textContent = total;
+  }
+  function assignOk(id) {
+    var t = task(id);
+    if (!t) return;
+    var a = $('as-agent').value, ai = $('as-ai').value.trim();
+    t.agentId = a; t.group = a === 'FRANK' ? 'U' : a.charAt(0); t.aiRequest = a === 'FRANK' ? '' : ai;
+    ui.assign = '';
+    save(); renderAll();
+    eqv('eqv-mail', 'PATCH /api/tasks/' + id + '  {"agentId":"' + a + '"' + (t.aiRequest ? ',"aiRequest":"' + t.aiRequest + '"' : '') + '}', '');
+    toast(a === 'FRANK' ? '👤 ' + id + ' 由你自己處理。' : '🤖 ' + id + ' 交給 ' + groupName(t) + '，卡片會顯示「→ 組名」。');
+  }
+
+  // ⑦ Backlog
+  function backlogTasks() { return S.tasks.filter(function (t) { return !t.sprint && t.status !== 'done' && !t.mailType; }); }
   function renderBacklog(flashId) {
     var list = backlogTasks();
+    var shown = ui.blAll ? list : list.slice(0, BACKLOG_PREVIEW);
     $('bl-cnt').textContent = list.length;
-    $('backlog').innerHTML = list.map(function (t, i) {
+    $('backlog').innerHTML = (shown.map(function (t, i) {
       return '<div class="bl-item ' + gcls(t.group) + (t.id === flashId ? ' flash' : '') + '"><span class="tid">' + t.id + '</span><span class="t"><b>' + esc(t.title) + '</b><br><span class="muted" style="font-size:12px">' +
-        (t.group === 'U' ? '👤 FRANK' : esc(GROUP[t.group]) + ' 組長') + '・' + t.priority + '・' + t.size + '</span></span>' +
-        (i > 0 ? '<button class="btn mini" type="button" data-act="up" data-id="' + t.id + '" aria-label="往上移">↑</button>' : '') +
-        '<button class="btn mini" type="button" data-act="to-sprint" data-id="' + t.id + '">排進 Sprint</button></div>';
-    }).join('') || '<div class="empty">Backlog 是空的。用上面的框新增一筆。</div>';
+        esc(groupName(t)) + '・' + t.priority + '・' + t.size + (t.dispatch === 'queued' ? '・🚀 等派工' : '') + '</span></span>' +
+        '<button class="btn mini" type="button" data-act="to-sprint" data-id="' + t.id + '">排進 Sprint</button>' +
+        (i > 0 ? '<button class="btn mini" type="button" data-act="up" data-id="' + t.id + '" aria-label="往上移">↑</button>' : '') + '</div>';
+    }).join('') || '<div class="empty">Backlog 是空的。用上面的框新增一筆。</div>') +
+      (list.length > BACKLOG_PREVIEW ? '<button class="linkbtn" type="button" data-act="bl-more">' + (ui.blAll ? '收合' : '展開全部 ' + list.length + ' 項') + '</button>' : '');
   }
   function nextTaskId() {
     var max = 0;
@@ -654,13 +899,15 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   function addBacklog() {
     var title = $('bl-title').value.trim();
     if (!title) { toast('請先輸入任務名稱。', true); $('bl-title').focus(); return; }
-    var agent = $('bl-agent').value, pri = $('bl-pri').value, size = $('bl-size').value;
+    var agent = $('bl-agent').value, pri = $('bl-pri').value, size = $('bl-size').value, q = $('bl-queue').checked;
     var id = nextTaskId();
-    S.tasks.push({ id: id, group: agent === 'FRANK' ? 'U' : agent.charAt(0), agentId: agent, title: title, status: 'todo', sprint: '', priority: pri, size: size, result: '', goalId: '', doneAt: '' });
-    $('bl-title').value = '';
+    S.tasks.push({ id: id, group: agent === 'FRANK' ? 'U' : agent.charAt(0), agentId: agent, title: title, status: 'todo', sprint: '', priority: pri, size: size, result: '', goalId: '', doneAt: '', dispatch: q ? 'queued' : 'manual', reason: q ? 'new_dispatch' : '', approval: '', mailType: '', mails: [], aiRequest: '', outcomeId: '', note: '' });
+    $('bl-title').value = ''; $('bl-queue').checked = false;
+    ui.blAll = true;
     save(); renderAll(id);
-    eqv('eqv-bl', 'POST /api/tasks  {"title":"' + title + '","agentId":"' + agent + '","priority":"' + pri + '","size":"' + size + '"}', 'task-add --title "' + title + '" --agent ' + agent + ' --priority ' + pri + ' --size ' + size);
-    toast('📥 ' + id + ' 放進 Backlog 了。按「排進 Sprint」就會到 ④。');
+    eqv('eqv-bl', 'POST /api/tasks  {"title":"' + title + '","agentId":"' + agent + '","priority":"' + pri + '","size":"' + size + '","sprintId":null,"dispatch":"' + (q ? 'queued' : 'manual') + '"}',
+      'task-add --title "' + title + '" --agent ' + agent + ' --priority ' + pri + ' --size ' + size + (q ? ' --dispatch queued' : ''));
+    toast('📥 ' + id + ' 放進 Backlog 了' + (q ? '，也出現在 ① 的 🚀 派工提示' : '') + '。按「排進 Sprint」就會到 ⑤。');
   }
   function moveUp(id) {
     var bl = backlogTasks(), i = bl.map(function (t) { return t.id; }).indexOf(id);
@@ -673,15 +920,16 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   function toSprint(id) {
     var t = task(id);
     if (!t) return;
+    var fromMail = !!t.mailType;
     t.sprint = 'current'; t.status = 'todo';
     save(); renderAll();
-    var card = document.querySelector('[data-card="' + id + '"]');
+    var card = document.querySelector('#wip-list [data-card="' + id + '"]');
     if (card) card.classList.add('flash');
-    eqv('eqv-bl', 'PATCH /api/tasks/' + id + '  {"sprintId":"current"}', 'task-status --id ' + id + ' --status todo --sprint current');
-    toast('📌 ' + id + ' 排進本週了，到 ④「待做」欄看看。');
+    eqv(fromMail ? 'eqv-mail' : 'eqv-bl', 'PATCH /api/tasks/' + id + '  {"sprintId":"current"}', 'task-status --id ' + id + ' --status todo --sprint current');
+    toast('📌 ' + id + ' 排進本週了，到 ⑤「📌 本 Sprint 待做」看看。');
   }
 
-  // ⑥ Retro
+  // ⑧ Retro
   var RETRO = [['good', '👍 做得好'], ['improve', '🔧 要改進'], ['tryNext', '🧪 下週試試']];
   function renderRetro() {
     $('retro').innerHTML = RETRO.map(function (r) {
@@ -699,7 +947,7 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     toast('🔁 已加到最後面（不會蓋掉舊的）。');
   }
 
-  // ⑦ AI 用量
+  // ⑨ AI 用量
   function renderAi() {
     var a = S.ai;
     var today = a.rows.reduce(function (s, r) { return s + r.today; }, 0);
@@ -711,7 +959,8 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
       '<div class="ai-cap">前 5 名・今天 / 本月 credits</div>' +
       top.map(function (r) {
         return '<div class="ai-row"><span class="ai-nm">' + esc(r.name) + '</span><span class="ai-track"><span class="ai-bar" style="width:' + Math.round(r.today / max * 100) + '%"></span></span><span class="ai-v">' + r.today + '<small> / ' + r.month + '</small></span></div>';
-      }).join('');
+      }).join('') +
+      '<details class="ai-more"><summary>說明與讀信花費</summary><div class="muted">📧 讀信：排程器模式 0 credits（Windows 排程「AGENT Mail Sync」每小時直接跑讀信程式，不經 AI）。<br>用量是估算：讀本機 Copilot 的使用紀錄換算 credits，每 5 分鐘更新。</div></details>';
   }
   function bumpAi() {
     var add = 0;
@@ -721,35 +970,43 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     toast('🔄 更新完成：今天又多用了 ' + add + ' credits。');
   }
 
-  // ⑧ Increment
+  // ⑩ Increment
   function renderInc(flashId) {
-    var list = ui.goal ? S.outcomes.filter(function (o) { return o.goalId === ui.goal; }) : S.outcomes;
+    var list = S.outcomes.slice();
+    if (!ui.incHist || ui.goal) list = list.filter(inSprint);
+    if (ui.goal) list = list.filter(function (o) { return o.goalId === ui.goal; });
+    list.sort(function (a, b) { return b.date.localeCompare(a.date); });
+    $('inc-scope').textContent = ui.goal ? '只看 ' + ui.goal : (ui.incHist ? '全部歷史' : '本 Sprint');
+    $('btn-hist').hidden = !!ui.goal;
+    $('btn-hist').textContent = ui.incHist ? '只看這期' : '看歷史';
     $('inc-filter').innerHTML = ui.goal
       ? '<div style="margin-bottom:8px">🎯 只看 <b>' + esc(ui.goal) + '</b> 的成果　<button class="linkbtn" type="button" data-act="clear-goal">清除篩選（看全部成果）</button></div>' : '';
     $('inc').innerHTML = list.map(function (o) {
-      var g = goal(o.goalId);
-      return '<div class="inc' + (o.id === flashId ? ' flash' : '') + '"><h4>📦 ' + esc(o.title) + '</h4><div class="dt"><span class="tid">' + o.id + '</span> ' + esc(o.date.slice(5).replace('-', '/')) + '・' + o.taskIds.length + ' 項 ' + esc(o.taskIds.join('、')) + '</div>' +
-        (g ? '<span class="gtag">🎯 ' + g.id + '｜' + esc(g.title) + '</span>' : '<span class="gtag none">⚠️ 未綁定 PO 目標</span>') +
-        '<div class="sum">' + esc(o.summary) + '</div></div>';
+      var g = goal(o.goalId), open = !!ui.incOpen[o.id], ins = inSprint(o);
+      var tag = o.goalId ? '<span class="gtag">🎯 ' + o.goalId + (g && ins ? '｜' + esc(g.title) : '') + '</span>' : (ins ? '<span class="gtag none">⚠️ 未綁定 PO 目標</span>' : '');
+      var detail = open ? '<ul class="inc-tasks">' + (o.taskIds.map(function (id) { var t = task(id); return '<li><span class="tid">' + id + '</span> ' + esc(t ? t.title : '') + '</li>'; }).join('') || '<li class="muted">（沒有綁工作）</li>') + '</ul>' : '';
+      return '<div class="inc' + (o.id === flashId ? ' flash' : '') + '"><div class="inc-row"><button class="inc-head" type="button" data-act="inc-toggle" data-id="' + o.id + '" aria-expanded="' + open + '">📦 <b>' + esc(o.title) + '</b> <span class="n">' + mmdd(o.date) + '・' + o.taskIds.length + ' 項 ' + (open ? '▲' : '▼') + '</span></button>' +
+        (ins ? '<span class="gc-edit" aria-hidden="true">✎</span>' : '') + '</div>' + tag + '<div class="sum">' + esc(o.summary) + '</div>' + detail + '</div>';
     }).join('') || '<div class="empty">這個目標還沒有成果。</div>';
+    var loose = ui.goal ? [] : sprintTasks().filter(function (t) { return t.status === 'done' && !t.outcomeId; });
+    $('inc-loose').innerHTML = loose.length ? '<div class="sec-title">✅ 本週完成、還沒彙整（' + loose.length + '）</div>' + loose.map(function (t) { return cardHtml(t, 'list'); }).join('') : '';
   }
   function addOutcome() {
-    var used = {};
-    S.outcomes.forEach(function (o) { o.taskIds.forEach(function (id) { used[id] = 1; }); });
-    var pend = S.tasks.filter(function (t) { return t.status === 'done' && !used[t.id]; });
-    if (!pend.length) { toast('沒有還沒彙整的完工工作。先到 ④ 按 ✔ 核准一張卡。', true); return; }
+    var pend = sprintTasks().filter(function (t) { return t.status === 'done' && !t.outcomeId; });
+    if (!pend.length) { toast('沒有「本週完成、還沒彙整」的工作。先到 ⑤ 按 ✔ 通過一張審核卡。', true); return; }
     var day = DAYS[ui.day].d, prefix = 'O-' + day.replace(/-/g, '') + '-', max = 0;
     S.outcomes.forEach(function (o) { if (o.id.indexOf(prefix) === 0) max = Math.max(max, parseInt(o.id.slice(prefix.length), 10)); });
     var id = prefix + (max < 9 ? '0' : '') + (max + 1);
     var t = pend[0];
     var gid = ui.goal || t.goalId || '';
     S.outcomes.unshift({ id: id, title: t.title, date: day, goalId: gid, taskIds: [t.id], summary: t.result || '完成「' + t.title + '」。' });
+    t.outcomeId = id;
     save(); renderAll(null, id);
     eqv('eqv-inc', 'POST /api/outcomes  {"title":"' + t.title + '","taskIds":["' + t.id + '"]' + (gid ? ',"goalId":"' + gid + '"' : '') + '}', 'outcome-add --title "' + t.title + '" --summary "…" --task ' + t.id + (gid ? ' --goal ' + gid : ''));
     toast('🏆 ' + t.id + ' 彙整成成果 ' + id + (gid ? '，綁到 ' + gid : '（沒綁目標）'));
   }
 
-  // ⑨ 查詢
+  // ⑪ 查詢
   function hl(s, q) {
     s = esc(s);
     if (!q) return s;
@@ -760,12 +1017,14 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     var q = ui.q.trim().toLowerCase(), out = $('sr-out');
     if (!q) { out.innerHTML = '<div class="empty">輸入關鍵字（編號、標題、成果、負責人）。</div>'; return; }
     var hit = function (arr) { return arr.some(function (x) { return String(x || '').toLowerCase().indexOf(q) >= 0; }); };
-    var ts = S.tasks.filter(function (t) { return hit([t.id, t.title, t.result, t.agentId, STATUS[t.status], t.status, t.goalId]); });
-    var os = S.outcomes.filter(function (o) { return hit([o.id, o.title, o.summary, o.goalId].concat(o.taskIds)); });
+    var mtLabel = function (t) { for (var i = 0; i < MAIL_TYPES.length; i++) if (MAIL_TYPES[i].key === t.mailType) return MAIL_TYPES[i].label; return ''; };
+    var ts = S.tasks.filter(function (t) { return hit([t.id, t.title, t.result, t.agentId, STATUS[t.status], t.status, t.goalId, mtLabel(t), t.note]); }).slice(0, 50);
+    var os = S.outcomes.filter(function (o) { return hit([o.id, o.title, o.summary, o.goalId].concat(o.taskIds)); }).slice(0, 30);
+    var where = function (t) { return t.sprint ? '本 Sprint' : (t.mailType ? mtLabel(t) : 'Backlog'); };
     out.innerHTML = '<div class="sec-title">工作（' + ts.length + '）</div>' +
       (ts.map(function (t) {
         return '<div class="sr-item"><span class="tid">' + hl(t.id, ui.q.trim()) + '</span> <b>' + hl(t.title, ui.q.trim()) + '</b>　<span class="muted">' +
-          STATUS[t.status] + '・' + (t.sprint ? '本 Sprint' : 'Backlog') + '・' + esc(t.agentId) + (t.result ? '・' + hl(t.result, ui.q.trim()) : '') + '</span></div>';
+          STATUS[t.status] + '・' + esc(where(t)) + '・' + esc(t.agentId) + (t.result ? '・' + hl(t.result, ui.q.trim()) : '') + '</span></div>';
       }).join('') || '<div class="empty">沒有符合的工作</div>') +
       '<div class="sec-title">成果（' + os.length + '）</div>' +
       (os.map(function (o) {
@@ -774,7 +1033,7 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   }
 
   function renderAll(blFlash, incFlash) {
-    renderHead(); renderGoals(); renderStandup(); renderBoard(); renderBacklog(blFlash); renderRetro(); renderAi(); renderInc(incFlash); renderSearch();
+    renderHead(); renderGoals(); renderKpi(); renderStandup(); renderWip(); renderMail(); renderBacklog(blFlash); renderRetro(); renderAi(); renderInc(incFlash); renderSearch();
   }
 
   // 事件
@@ -789,11 +1048,20 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
       eqv('eqv-inc', 'GET /api/state  →  前端依 outcomes.goalId 篩選（不另外打 API）', '');
       return;
     }
-    if (el.hasAttribute('data-day')) { ui.day = +el.getAttribute('data-day'); save(); renderHead(); renderStandup(); return; }
-    if (el.hasAttribute('data-role')) { ui.role = el.getAttribute('data-role'); save(); renderBoard(); return; }
+    if (el.hasAttribute('data-demo')) {
+      var k = el.getAttribute('data-demo');
+      if (k === 'goal') {
+        toast('🎯 真看板：點目標可以直接改這週 Sprint 目標。');
+        eqv('eqv-head', 'PATCH /api/sprints/current  {"goal":"新的目標"}', 'sprint-goal --goal "新的目標"');
+      } else toast(HEAD_DEMO[k]);
+      return;
+    }
+    if (el.hasAttribute('data-day')) { ui.day = +el.getAttribute('data-day'); save(); renderHead(); renderKpi(); renderStandup(); return; }
+    if (el.hasAttribute('data-role')) { ui.role = el.getAttribute('data-role'); save(); renderWip(); return; }
+    if (el.hasAttribute('data-view')) { ui.view = el.getAttribute('data-view'); save(); renderWip(); return; }
     if (el.hasAttribute('data-q')) { ui.q = el.getAttribute('data-q'); $('sr').value = ui.q; renderSearch(); return; }
     switch (act) {
-      case 'approve': case 'unblock': approve(id); break;
+      case 'approve': approve(id); break;
       case 'reject': reject(id); break;
       case 'left': case 'right': {
         var t = task(id), order = COLS.map(function (c) { return c.s; }), i = order.indexOf(colOf(t));
@@ -803,13 +1071,18 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
       }
       case 'up': moveUp(id); break;
       case 'to-sprint': toSprint(id); break;
+      case 'assign': ui.assign = ui.assign === id ? '' : id; renderMail(); break;
+      case 'assign-ok': assignOk(id); break;
+      case 'bl-more': ui.blAll = !ui.blAll; renderBacklog(); break;
+      case 'inc-toggle': ui.incOpen[id] = !ui.incOpen[id]; renderInc(); break;
+      case 'inc-history': ui.incHist = !ui.incHist; renderInc(); toast(ui.incHist ? '📜 改看全部歷史成果（含上一期）。' : '只看本 Sprint 的成果。'); break;
       case 'clear-goal': ui.goal = ''; save(); renderGoals(); renderInc(); break;
     }
   });
   $('btn-reset').addEventListener('click', function () {
     Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.removeItem(k); });
-    S = seed(); ui.day = 2; ui.role = 'human'; ui.goal = ''; ui.q = ''; $('sr').value = '';
-    ['eqv-board', 'eqv-bl', 'eqv-retro', 'eqv-inc'].forEach(function (x) { $(x).innerHTML = '操作後，這裡會顯示「真看板等同的 API／CLI」。'; });
+    S = seed(); ui.day = 2; ui.role = 'human'; ui.goal = ''; ui.view = 'list'; ui.q = ''; ui.blAll = false; ui.incHist = false; ui.incOpen = {}; ui.assign = ''; $('sr').value = '';
+    eqvReset();
     save(); renderAll();
     toast('↺ 示範資料已重設。');
   });
@@ -823,7 +1096,7 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
   });
   $('sr').addEventListener('input', function (e) { ui.q = e.target.value; renderSearch(); });
 
-  // 拖拉（HTML5 drag and drop）
+  // 拖拉（教學版）
   var board = $('board');
   board.addEventListener('dragstart', function (e) {
     var c = e.target.closest && e.target.closest('[data-card]');
@@ -856,7 +1129,7 @@ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(-
     moveTo(e.dataTransfer.getData('text/plain'), col.getAttribute('data-col'));
   });
 
-  ['eqv-board', 'eqv-bl', 'eqv-retro', 'eqv-inc'].forEach(function (x) { $(x).innerHTML = '操作後，這裡會顯示「真看板等同的 API／CLI」。'; });
+  eqvReset();
   save();
   renderAll();
 })();
