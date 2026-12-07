@@ -228,6 +228,7 @@
     <h1 class="kai">AI 團隊協作<br>與工作儀表板</h1>
     <p class="sub">8 段，拆開這張 Scrum 工作看板：架構、資料模型、計算規則、背景作業和部署。</p>
     <p class="sum"><span class="tag">一句話</span>AI 用 CLI 把狀態寫進本機 MongoDB，FastAPI 用 SSE 推到網頁；<span class="mk">例行作業不花 AI credits，完成由人按「通過」</span>。</p>
+    <p class="note">建議先上前導課 <a href="multi-agent-collab.html">多 Agent 協作模式（54 分）</a>：先懂為什麼要這樣分工，這課會更好懂。</p>
     <aside class="sticky" aria-label="本課長度"><b class="hand">本課長度</b><span class="big hand">70<small>分</small></span><span>8 段 · 6 個練習</span></aside>
   </header>
   <main>
@@ -253,6 +254,7 @@
         <tr><td>組員</td><td>一件工作一個 session，代號如 <code>B-w01</code></td><td>動手做，回報進度</td></tr>
       </table></div>
       <figure class="ill"><img src="assets/img/ai-team/l2.webp" alt="團隊分工示意：主管、小組長和組員人偶" loading="lazy" width="1200" height="669"><figcaption>一件工作一個對話，彼此不干擾；看板是大家共用的白板。</figcaption></figure>
+      <p class="note">派工單怎麼寫、什麼時候該開組員、什麼時候組長自己做就好，見前導課 <a href="multi-agent-collab.html#s3">多 Agent 協作模式第 3、4 段</a>。</p>
 
       <div class="nc blue">
         <h3>3 個設計原則</h3>
@@ -395,6 +397,7 @@
     <section class="seg" id="s5">
       <h2 class="kai"><span class="sn hand">5</span><span class="tt">看板各區怎麼算</span><small class="tm">第 5 段 · 10 分</small></h2>
       <p class="sum"><span class="tag">一句話</span>畫面由上到下 7 列，<span class="mk">每個數字都能對回一個集合和一條規則</span>。</p>
+      <p class="note">想實際點點看？打開 <a href="scrum-board-simulator.html">Scrum 看板操作模擬</a>：由上到下 9 個區塊都能操作，用假資料，不會影響真看板。</p>
 
       <figure class="ill shot"><a href="assets/img/ai-team/dashboard.webp" target="_blank" rel="noopener"><img src="assets/img/ai-team/dashboard.webp" alt="工作儀表板畫面：上方是本週目標和 4 個數字，中間是每日站會和本週工作" loading="lazy" width="1240" height="940"></a><figcaption>較早期的畫面（工作名稱已換成範例）；最新的版面順序以下表為準。</figcaption></figure>
 
@@ -585,6 +588,7 @@ python dashboard_cli.py sprint-retro --good "…" --improve "…" --try "…"</p
         <li>貼上：「請照這份說明書，在我的電腦建一套 AI 團隊工作儀表板。先提出你的規劃和需要我準備的東西，我核准後再動工。」</li>
         <li>AI 會分 6 個階段做，每做完一段就照說明書的「驗收清單」測給你看。</li>
       </ol>
+      <p class="next">前導課：還沒看過三層分工、派工與回報規則？請看 <a href="multi-agent-collab.html">多 Agent 協作模式（54 分）</a>。</p>
       <p class="next">補充教材：Sprint、Backlog、燃盡圖是什麼？請看 <a href="scrum-basics.html">Scrum 入門（45 分）</a>。使用者的日常用法，請看 <a href="ai-secretary.html">AI 個人秘書</a>。</p>
     </section>
   </main>
