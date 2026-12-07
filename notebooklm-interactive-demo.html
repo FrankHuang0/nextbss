@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>範例｜企業網路方案比較＋產品 FAQ（示意）</title>
+<style>
+  :root{
+    --bg:#fff8f7; --surface:#fff; --surface2:#fff4f2; --line:#f1dedb;
+    --text:#3a3f47; --muted:#6b6b6b; --heading:#2b2f36;
+    --brand:#fc6a65; --brand-ink:#c2413c; --accent:#12a594; --accent-ink:#0a7468;
+    --warn:#e0900c; --warn-ink:#9c630a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  .badge{display:inline-block;background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn-ink);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+  h1{color:var(--heading);font-size:28px;margin:12px 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:18px}
+  .tab{border:0;background:none;padding:10px 16px;font-size:16px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+  .tab[aria-selected=true]{color:var(--brand-ink);border-bottom-color:var(--brand)}
+  .panel{display:none}.panel.on{display:block}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 8px 24px rgba(200,80,70,.08)}
+  .row{display:grid;grid-template-columns:320px 1fr;gap:18px}
+  label{display:block;font-weight:700;color:var(--heading);margin:12px 0 6px}
+  label:first-child{margin-top:0}
+  input[type=range]{width:100%;accent-color:var(--brand)}
+  select,input[type=search],textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--text);margin:8px 0}
+  .chk input{margin-top:5px;accent-color:var(--brand)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .plan{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+  .plan h3{margin:0 0 4px;color:var(--heading);font-size:18px}
+  .plan .fit{font-size:14px;color:var(--muted);min-height:66px}
+  .plan.best{border-color:var(--brand);background:var(--surface2)}
+  .plan .tag{display:none;font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:999px;padding:2px 10px}
+  .plan.best .tag{display:inline-block}
+  .meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+  .meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .why{margin-top:14px}
+  .why ul{margin:6px 0 0;padding-left:20px}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);color:var(--heading)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-size:14px}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;padding:10px 14px}
+  summary{cursor:pointer;font-weight:700;color:var(--heading)}
+  .src{font-size:12.5px;color:var(--accent-ink);margin-top:6px}
+  .cat{font-size:12px;color:var(--brand-ink);font-weight:700;margin-right:6px}
+  .empty{color:var(--muted);padding:12px 0}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  .how{margin-top:22px;background:color-mix(in srgb,var(--accent) 8%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent)}
+  .prompt{font-family:inherit;background:#fff;border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);padding:10px 12px;border-radius:8px;margin-top:8px;font-size:14px}
+  .saved{font-size:13px;color:var(--accent-ink);margin-left:8px}
+  @media (max-width:820px){.row{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.plan .fit{min-height:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">示意範例｜模擬 Gemini Notebook「sites」可做出的互動頁，內容與規則皆為示意</span>
+  <h1>企業網路方案比較＋產品 FAQ</h1>
+  <p class="sub">業務拜訪時，跟客戶一起輸入需求，畫面立即標出建議方案；客戶的常見問題可直接搜尋。</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="cmp">① 方案比較</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="faq">② 產品 FAQ</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="note">③ 我的拜訪筆記</button>
+  </div>
+
+  <!-- ① 方案比較 -->
+  <section class="panel on" id="cmp">
+    <div class="row">
+      <div class="box">
+        <label for="sites">客戶據點數：<b id="sitesV">3</b> 個</label>
+        <input type="range" id="sites" min="1" max="50" value="3">
+        <label for="bw">單一據點頻寬需求</label>
+        <select id="bw">
+          <option value="low">100M 以下</option>
+          <option value="mid" selected>100M～1G</option>
+          <option value="high">1G 以上</option>
+        </select>
+        <label>客戶在意的事</label>
+        <label class="chk"><input type="checkbox" id="p2p">兩點之間要專屬、穩定的頻寬（如總部 ↔ 機房）</label>
+        <label class="chk"><input type="checkbox" id="cloud">雲端應用多，想集中管理各據點網路</label>
+        <label class="chk"><input type="checkbox" id="backup">斷線不能停，需要多條線路互相備援</label>
+        <label class="chk"><input type="checkbox" id="intra">各分店要連回總部的內部系統</label>
+      </div>
+      <div>
+        <div class="plans">
+          <div class="plan" id="pl-dl"><span class="tag">建議方案</span><h3>數據專線</h3><div class="fit">兩個地點之間的專屬線路，適合固定點對點、大流量傳輸。</div><div class="meter"><i></i></div><div class="note sc"></div></div>
+          <div class="plan" id="pl-vpn"><span class="tag">建議方案</span><h3>IP-VPN</h3><div class="fit">多個據點組成企業內部網路，適合分店連回總部系統。</div><div class="meter"><i></i></div><div class="note sc"></div></div>
+          <div class="plan" id="pl-sd"><span class="tag">建議方案</span><h3>SD-WAN</h3><div class="fit">多條線路智慧調度、集中管理，適合據點多、雲端應用多。</div><div class="meter"><i></i></div><div class="note sc"></div></div>
+        </div>
+        <div class="box why"><b>為什麼建議這個方案？</b><ul id="why"></ul></div>
+      </div>
+    </div>
+    <table>
+      <tr><th>比較項目</th><th>數據專線</th><th>IP-VPN</th><th>SD-WAN</th></tr>
+      <tr><td>最適合的連線方式</td><td>點對點</td><td>多點互連</td><td>多點互連＋多線路</td></tr>
+      <tr><td>集中管理各據點</td><td>—</td><td>可</td><td>強項</td></tr>
+      <tr><td>多線路備援</td><td>需另行規劃</td><td>需另行規劃</td><td>強項</td></tr>
+      <tr><td>費率</td><td colspan="3">一律以專案報價為準</td></tr>
+    </table>
+    <p class="note">＊評分規則為教學示意，不代表正式產品規格或選型建議；實際方案請依業務評估與專案報價。</p>
+  </section>
+
+  <!-- ② FAQ -->
+  <section class="panel" id="faq">
+    <div class="box">
+      <input type="search" id="q" placeholder="輸入關鍵字，例如：備援、帳單、斷線" aria-label="搜尋 FAQ">
+      <div class="chips" id="chips"></div>
+      <div id="list"></div>
+    </div>
+    <p class="note">＊題目與答案為教學示意。實際用 sites 製作時，每題會附回來源文件，可回查原文。</p>
+  </section>
+
+  <!-- ③ 筆記 -->
+  <section class="panel" id="note">
+    <div class="box">
+      <label>拜訪前檢查清單</label>
+      <label class="chk"><input type="checkbox" class="ck" data-k="c1">確認客戶據點數與地址</label>
+      <label class="chk"><input type="checkbox" class="ck" data-k="c2">確認目前用的線路與合約到期日</label>
+      <label class="chk"><input type="checkbox" class="ck" data-k="c3">準備 1 個同業成功案例</label>
+      <label class="chk"><input type="checkbox" class="ck" data-k="c4">報價需求轉給報價窗口</label>
+      <label for="memo">客戶說了什麼（自動儲存）<span class="saved" id="saved"></span></label>
+      <textarea id="memo" rows="6" placeholder="例：客戶擔心門市斷線影響刷卡，下月要再開 2 家分店…"></textarea>
+    </div>
+    <p class="note">＊官方說明：sites 裡的勾選與輸入會被保存；分享給別人時，每個人只看得到自己的輸入。本範例以瀏覽器本機儲存模擬。</p>
+  </section>
+
+  <div class="box how">
+    <b>這種頁面怎麼用 Gemini Notebook 做？</b>
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>在 notebook.google.com 開一本筆記本，匯入產品 DM、方案規格表、FAQ 文件。</li>
+      <li>在對話框輸入「make me a site」加上需求，例如：</li>
+    </ol>
+    <div class="prompt">make me a site：依來源比較數據專線、IP-VPN、SD-WAN。讓使用者輸入據點數、頻寬需求與在意的事，標出建議方案並說明理由；另做一個可搜尋的 FAQ 分頁，依申裝／計費／障礙／資安分類，每題附出處。費率一律寫「以專案報價為準」。</div>
+    <ol start="3" style="margin:8px 0 0;padding-left:20px">
+      <li>完成後在右側 Studio 點開 site，用「More → Open in new tab」全螢幕操作。</li>
+    </ol>
+    <p class="note">提醒：公司 Workspace 帳號做的 site 不能公開連結，只能分享給有筆記本權限的人。</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === t.dataset.p));
+  });
+
+  // ① 方案比較（示意規則）
+  const ids = ['sites','bw','p2p','cloud','backup','intra'];
+  function calc(){
+    const n = +$('#sites').value, bw = $('#bw').value;
+    $('#sitesV').textContent = n;
+    const s = {dl:0, vpn:0, sd:0}, why = {dl:[], vpn:[], sd:[]};
+    if (n <= 2){ s.dl += 3; why.dl.push(`只有 ${n} 個據點，點對點連線最單純`); }
+    if (n >= 3){ s.vpn += 2; s.sd += 2; why.vpn.push(`${n} 個據點需要互連`); why.sd.push(`${n} 個據點需要互連`); }
+    if (n >= 10){ s.sd += 2; why.sd.push('據點多，集中管理可省人力'); }
+    if (bw === 'high'){ s.dl += 2; why.dl.push('單點頻寬需求 1G 以上'); }
+    if ($('#p2p').checked){ s.dl += 3; why.dl.push('要兩點之間的專屬頻寬'); }
+    if ($('#cloud').checked){ s.sd += 3; why.sd.push('雲端應用多、要集中管理'); }
+    if ($('#backup').checked){ s.sd += 2; why.sd.push('要多線路互相備援'); }
+    if ($('#intra').checked){ s.vpn += 3; why.vpn.push('分店要連回總部內部系統'); }
+    const max = Math.max(1, s.dl, s.vpn, s.sd);
+    const best = Object.keys(s).reduce((a, b) => s[b] > s[a] ? b : a);
+    const name = {dl:'數據專線', vpn:'IP-VPN', sd:'SD-WAN'};
+    for (const k of Object.keys(s)){
+      const el = $('#pl-' + k);
+      el.classList.toggle('best', k === best && s[k] > 0);
+      el.querySelector('.meter i').style.width = (s[k] / max * 100) + '%';
+      el.querySelector('.sc').textContent = `符合度 ${s[k]} 分`;
+    }
+    const list = why[best].length ? why[best] : ['請先在左邊輸入客戶需求'];
+    $('#why').innerHTML = `<li><b>${name[best]}</b>：</li>` + list.map(t => `<li>${t}</li>`).join('');
+  }
+  ids.forEach(i => $('#' + i).addEventListener('input', calc));
+  calc();
+
+  // ② FAQ（示意）
+  const FAQ = [
+    {c:'申裝', q:'申裝前要準備哪些資料？', a:'據點地址、聯絡窗口、各據點頻寬需求、預計啟用日期。實際文件清單以業務窗口提供為準。', s:'產品 FAQ 文件（示意）'},
+    {c:'申裝', q:'多個據點可以分批開通嗎？', a:'可以依據點分批規劃，建議在提案時就列出時程，避免總部與分店系統不同步。', s:'方案規格表（示意）'},
+    {c:'計費', q:'費率怎麼算？', a:'依方案、頻寬與據點數不同，一律以專案報價為準。', s:'報價規則（示意）'},
+    {c:'計費', q:'帳單可以依分店拆開嗎？', a:'可於申請時提出需求，由帳務窗口確認可行方式。', s:'產品 FAQ 文件（示意）', k:'帳單 分帳'},
+    {c:'障礙', q:'線路斷了怎麼辦？', a:'先撥打企業客服報修；若有規劃多線路備援，流量會改走備援線路，降低營運中斷。', s:'障礙處理說明（示意）', k:'斷線 報修 備援'},
+    {c:'障礙', q:'怎麼知道各據點網路狀況？', a:'集中管理型方案可在管理介面看各據點狀態；其他方案依合約提供的監控方式。', s:'方案規格表（示意）'},
+    {c:'資安', q:'分店連線會不會被看到內容？', a:'企業內部網路與加密機制可降低風險，實際防護等級依所選方案與加購的資安服務而定。', s:'資安服務說明（示意）'},
+    {c:'資安', q:'可以加購資安防護嗎？', a:'可搭配資安服務一起規劃，建議與網路方案同時提案。', s:'資安服務說明（示意）'}
+  ];
+  const cats = ['全部', '申裝', '計費', '障礙', '資安'];
+  let cur = '全部';
+  $('#chips').innerHTML = cats.map(c => `<button class="chip${c === cur ? ' on' : ''}" data-c="${c}">${c}</button>`).join('');
+  $('#chips').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    cur = b.dataset.c;
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    renderFaq();
+  };
+  function renderFaq(){
+    const k = $('#q').value.trim();
+    const hit = FAQ.filter(f => (cur === '全部' || f.c === cur) && (!k || (f.q + f.a + (f.k || '')).includes(k)));
+    $('#list').innerHTML = hit.length ? hit.map(f =>
+      `<details><summary><span class="cat">${f.c}</span>${f.q}</summary><div>${f.a}</div><div class="src">出處：${f.s}</div></details>`
+    ).join('') : '<div class="empty">找不到相關問題，換個關鍵字試試。</div>';
+  }
+  $('#q').addEventListener('input', renderFaq);
+  renderFaq();
+
+  // ③ 筆記：本機儲存
+  const KEY = 't065-demo-';
+  document.querySelectorAll('.ck').forEach(c => {
+    c.checked = localStorage.getItem(KEY + c.dataset.k) === '1';
+    c.onchange = () => localStorage.setItem(KEY + c.dataset.k, c.checked ? '1' : '0');
+  });
+  const memo = $('#memo');
+  memo.value = localStorage.getItem(KEY + 'memo') || '';
+  let t;
+  memo.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(() => { localStorage.setItem(KEY + 'memo', memo.value); $('#saved').textContent = '已儲存'; }, 400);
+  });
+})();
+</script>
+</body>
+</html>

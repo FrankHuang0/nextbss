@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrum 看板操作說明（模擬教學）</title>
+<style>
+:root{--desk:#E7E1D5;--paper:#FFFDF7;--ink:#2B2B33;--muted:#666674;--line:#DDE7F1;--sticky:#FFE679;--red:#C03936;--green:#1C6E3B;--teal:#12706C;--amber:#B45309;
+--gU:#B91C1C;--gA:#12706C;--gB:#C2410C;--gC:#1D4ED8;--gD:#6D28D9;--gE:#15803D;--gX:#8D9099}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.55 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:0 20px 40px}
+.ga{--c:var(--gA)}.gb{--c:var(--gB)}.gc{--c:var(--gC)}.gd{--c:var(--gD)}.ge{--c:var(--gE)}.gu{--c:var(--gU)}.gx{--c:var(--gX)}
+.simbar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;margin:0 -20px 16px;padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.simbar .tag{background:var(--sticky);color:var(--ink);font-weight:800;padding:2px 12px;border-radius:99px;white-space:nowrap}
+.simbar nav{display:flex;gap:4px;flex-wrap:wrap}
+.simbar nav a{color:#fff;text-decoration:none;border:1px solid #777;border-radius:6px;padding:0 7px;font-size:13px}
+.simbar nav a:hover{background:#444}
+.simbar .reset{margin-left:auto;background:var(--sticky);color:var(--ink);border-color:var(--sticky)}
+.wrap{max-width:1640px;margin:0 auto}
+.intro{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px 18px;margin-bottom:22px;box-shadow:4px 5px 0 var(--ink)}
+.intro h1{margin:0 0 6px;font-size:24px}
+.intro ol{margin:6px 0;padding-left:22px}
+.intro .diff{background:#FDF3E1;border:2px dashed var(--amber);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
+.intro .diff ul{margin:4px 0;padding-left:20px}
+.sec{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;margin:0 0 26px;scroll-margin-top:56px}
+.guide{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:14px;align-self:start;position:sticky;top:56px}
+.guide h2{margin:0 0 8px;font-size:20px;display:flex;align-items:center;gap:8px}
+.g-num{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border-radius:99px;width:30px;height:30px;font-weight:800;flex:none}
+.g-blk{margin:8px 0;padding:8px 10px;border-radius:6px;font-size:14.5px}
+.g-lbl{font-weight:800;display:block;margin-bottom:2px}
+.g-what{background:#F1F4F8}
+.g-try{background:#FFF3C4;border:2px dashed var(--amber)}
+.g-src{background:#EEF6F3;font-size:13px;border:1px solid #BFD9CF}
+.g-src ul{margin:2px 0;padding-left:18px}
+.g-src li{margin:2px 0}
+code{font-family:Consolas,"Courier New",monospace;background:#fff;border:1px solid #CFD8DC;border-radius:4px;padding:0 4px;font-size:12px;word-break:break-all}
+.warn-note{color:var(--amber);font-weight:700}
+.paper{background:var(--paper) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px;border:2px solid var(--ink);border-radius:10px;box-shadow:4px 5px 0 var(--ink);padding:16px;min-width:0}
+.box{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px}
+h3.bt{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h3.bt small{font-size:13px;color:var(--muted);font-weight:400}
+.spacer{flex:1}
+.tid{font-family:Consolas,monospace;font-size:12px;background:#EEF1F5;border:1px solid #C9D1DA;border-radius:4px;padding:0 5px;white-space:nowrap}
+.cnt{background:var(--ink);color:#fff;border-radius:99px;padding:0 8px;font-size:12px}
+.btn{font:inherit;font-size:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer;font-weight:700}
+.btn:hover{filter:brightness(.95)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ok{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.no{background:#fff;color:var(--red);border-color:var(--red)}
+.btn.mini{font-size:12px;padding:0 7px}
+.btn.on{background:var(--ink);color:#fff}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:1px 10px;font-weight:700;background:#fff;font-size:14px;white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:6px}
+.muted{color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--gC);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0}
+input.ti,select.ti{font:inherit;font-size:14px;border:2px solid var(--ink);border-radius:6px;padding:4px 6px;min-width:0;background:#fff}
+.eqv{margin-top:12px;font-family:Consolas,monospace;font-size:12.5px;background:#1E1E24;color:#C8F7C5;border-radius:6px;padding:8px 10px;white-space:pre-wrap;word-break:break-all}
+.eqv b{color:#FFE679}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;z-index:99;max-width:92vw;box-shadow:3px 4px 0 rgba(0,0,0,.3);display:none}
+.toast.bad{background:var(--red)}
+.toast.show{display:block}
+@keyframes flash{from{background:#FFE679}to{background:#fff}}
+.flash{animation:flash 1.4s}
+/* ① 頂部總覽 */
+.sp-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;border-bottom:2px dashed var(--ink);padding-bottom:12px;margin-bottom:12px}
+.sp-head h1{margin:0;font-size:26px}
+.sp-tag{color:var(--muted);font-size:14px}
+.goal{display:inline-block;background:var(--sticky);border:2px solid var(--ink);border-radius:6px;padding:5px 12px;font-weight:800;box-shadow:2px 3px 0 var(--ink);transform:rotate(-.6deg);margin:8px 0 6px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.head-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.conn{background:#E7F6EC;border-color:var(--green);color:var(--green)}
+.kpi-row{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px;text-align:center}
+.kpi .n{font-size:40px;font-weight:900;line-height:1.1}
+.kpi .l{font-size:13px;font-weight:700}
+.k-done .n{color:var(--green)}.k-prog .n{color:var(--teal)}.k-rev .n{color:var(--amber)}.k-blk .n{color:var(--red)}
+.bd svg{width:100%;height:auto;display:block}
+.bd .cap{font-size:13px;font-weight:800;margin-bottom:4px}
+/* ② PO 目標 */
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.goal-card{text-align:left;font:inherit;background:#fff;border:2px solid var(--ink);border-top:7px solid var(--gX);border-radius:8px;padding:10px;cursor:pointer;box-shadow:2px 3px 0 rgba(0,0,0,.15);color:var(--ink)}
+.goal-card.st-in_progress{border-top-color:var(--amber)}
+.goal-card.st-achieved{border-top-color:var(--green);background:#F2FAF4}
+.goal-card.sel{outline:3px solid var(--amber);outline-offset:2px}
+.goal-card.dim{opacity:.4}
+.gst{font-size:12px;border-radius:99px;padding:0 7px;font-weight:700;margin-left:4px;background:#EEE}
+.gst.in_progress{background:#FDE7C8;color:var(--amber)}.gst.achieved{background:#D8F0DF;color:var(--green)}
+.gc-title{font-weight:800;margin:6px 0 4px}
+.gc-po{font-size:13px;color:var(--muted)}
+.gc-foot{font-size:13px;margin-top:6px;font-weight:700}
+.goal-out{margin-top:12px}
+.goal-out .o{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+/* ③ 站會 */
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+table.grid{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+table.grid th,table.grid td{border:1.5px solid var(--ink);padding:6px 8px;vertical-align:top;text-align:left}
+table.grid th{background:#F3EFE6}
+td.grp{font-weight:800;white-space:nowrap;border-left:8px solid var(--c)}
+.su{display:block;margin:2px 0;border-radius:4px;padding:1px 5px}
+.su-done{background:#E4F4E8}
+.su-blk{background:#FDECEC;color:var(--red);font-weight:700}
+.legend{font-size:13px;color:var(--muted);margin-top:6px}
+/* ④ 看板 */
+.role{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:14px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col{background:#F6F3EC;border:2px solid var(--ink);border-radius:8px;padding:8px;min-height:230px;transition:background .15s}
+.col h4{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.col.c-review{background:#FFF8E1}.col.c-done{background:#EEF7F0}
+.col.over{background:#FFF3C4;outline:3px dashed var(--amber)}
+.col.c-done.over{background:#FDECEC;outline-color:var(--red)}
+.card{background:#fff;border:1.5px solid var(--ink);border-left:7px solid var(--c);border-radius:6px;padding:7px 8px;margin-bottom:8px;cursor:grab;font-size:14px;box-shadow:1px 2px 0 rgba(0,0,0,.12)}
+.card.rev{background:#FFF6D6}.card.blk{background:#FDECEC}.card.done{background:#F4FAF5}
+.card.dragging{opacity:.4}
+.card .ttl{font-weight:700}
+.card .meta{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:3px}
+.card .acts{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.card .res{font-size:12.5px;background:#F3F6FA;border-radius:4px;padding:2px 6px;margin-top:4px}
+/* ⑤ Backlog */
+.bl{background:#FFF8E5}
+.bl-form{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:6px;margin-bottom:10px}
+.bl-item{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--ink);border-left:7px solid var(--c);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:14px;flex-wrap:wrap}
+.bl-item .t{flex:1;min-width:160px}
+/* ⑥ Retro */
+.retro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.retro-row{border:2px solid var(--ink);border-radius:8px;padding:8px 10px;background:#fff}
+.retro-row h4{margin:0 0 4px}
+.retro-row ul{margin:0 0 8px;padding-left:20px;font-size:14px}
+.r-add{display:flex;gap:6px}
+.r-add input{flex:1}
+/* ⑦ AI 用量 */
+.ai-kpi2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ai-kpi2>div{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px;text-align:center}
+.ai-kpi2 .big{font-size:40px;font-weight:900;color:#B91C1C;line-height:1.1}
+.ai-kpi2 .lbl{font-size:13px;font-weight:700}
+.ai-cap{font-size:13px;font-weight:800;margin:4px 0}
+.ai-row{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.ai-track{height:14px;background:#F1E4E4;border-radius:99px;overflow:hidden;display:block}
+.ai-bar{display:block;height:100%;background:#B91C1C;border-radius:99px;transition:width .5s}
+.ai-v small{color:var(--muted)}
+/* ⑧ Increment */
+.inc-scroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.inc{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px}
+.inc h4{margin:0 0 2px;font-size:15px}
+.inc .dt{font-size:12.5px;color:var(--muted)}
+.gtag{display:inline-block;font-size:12px;font-weight:700;background:#FFF3C4;border:1.5px solid var(--amber);border-radius:99px;padding:0 8px;margin:5px 0}
+.gtag.none{background:#fff;border-style:dashed;color:var(--red);border-color:var(--red)}
+.inc .sum{font-size:14px}
+/* ⑨ 查詢 */
+.sr-input{width:100%;font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:8px;padding:8px 10px}
+.sr-item{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.sec-title{font-weight:800;margin:10px 0 4px}
+mark{background:var(--sticky);padding:0 1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+@media (max-width:1100px){.sec{grid-template-columns:1fr}.guide{position:static}.kpi-row{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.retro-grid{grid-template-columns:1fr}.inc-scroll{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.board{grid-template-columns:1fr 1fr}.bl-form{grid-template-columns:1fr 1fr}.bl-form .ti:first-child{grid-column:1/-1}}
+@media (max-width:640px){
+body{padding:0 10px 30px}.simbar{margin:0 -10px 12px;padding:6px 10px;flex-wrap:nowrap;gap:6px}.simbar nav{display:none}
+.simbar .tag{font-size:12.5px;padding:1px 8px}.simbar .reset{font-size:12px;padding:1px 6px;white-space:nowrap}
+.sec{scroll-margin-top:44px}
+.paper{padding:10px}.sp-head h1{font-size:22px}.kpi .n{font-size:32px}
+.inc-scroll{grid-template-columns:1fr}.board{grid-template-columns:1fr}.col{min-height:90px}
+.ai-row{grid-template-columns:78px minmax(0,1fr) 86px;font-size:13px}
+table.grid thead{display:none}table.grid,table.grid tbody,table.grid tr{display:block}
+table.grid tr{border:2px solid var(--ink);border-left:8px solid var(--c);margin-bottom:8px;background:#fff}
+table.grid td{display:block;border:0;border-top:1px solid #E3E3E3}
+table.grid td.grp{border:0;background:#F3EFE6}
+td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="simbar" role="banner">
+  <span class="tag">模擬教學｜假資料，不影響真看板</span>
+  <nav aria-label="跳到區塊"><a href="#s1">①總覽</a><a href="#s2">②目標</a><a href="#s3">③站會</a><a href="#s4">④看板</a><a href="#s5">⑤Backlog</a><a href="#s6">⑥回顧</a><a href="#s7">⑦AI用量</a><a href="#s8">⑧成果</a><a href="#s9">⑨查詢</a></nav>
+  <button class="btn reset" type="button" id="btn-reset">↺ 重設示範資料</button>
+</div>
+<div class="wrap">
+
+<div class="intro">
+  <h1>📋 Scrum 看板操作說明（可以真的點、真的拖）</h1>
+  <div>這一頁照真看板<b>由上到下</b>拆成 9 塊。每一塊左邊是說明，右邊是可以動手玩的模擬看板。</div>
+  <ol>
+    <li>先看左邊 <b>「這是什麼」</b>（一兩句白話）。</li>
+    <li>照著 <b>「👉 試試看」</b> 在右邊動手做一次。</li>
+    <li>資訊人員可看 <b>「對應真實資料來源」</b>：資料存在哪個 MongoDB collection、打哪支 API、用哪個 CLI 指令。</li>
+  </ol>
+  <div class="muted">資料只存在你這台電腦的瀏覽器（localStorage），不連資料庫、不打 API。玩亂了按右上角「↺ 重設示範資料」。</div>
+  <div class="diff"><b>⚠️ 跟真看板不一樣的地方（為了教學）</b>
+    <ul>
+      <li>③ 站會的「切換日期」是教學加的；真看板只顯示今天（要看別週用頁首 📅 Sprint 選單）。</li>
+      <li>④ 真看板叫「🔨 本週工作」，是分段清單＋「✔ 通過／↩ 退回」按鈕，<b>沒有拖拉</b>；這裡用四欄拖拉讓流程更好懂。</li>
+      <li>真看板中間還有「📧 Mail／💬 Teams 工作」區，這頁沒有放。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ① -->
+<section class="sec" id="s1">
+  <aside class="guide">
+    <h2><span class="g-num">1</span>頂部總覽</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>看板最上面：這週 Sprint 的名稱、目標、還剩幾天，加上 4 個大數字（完成／進行中／待審核／卡關）和燃盡圖。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>到 ④ 把一張卡片「✔ 核准」，再回來看「Sprint 完成」數字和燃盡圖有沒有變。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>整頁資料一次從 <code>GET /api/state</code> 拿（db_store.py <code>get_state</code>）；即時更新走 SSE <code>GET /api/events</code>。</li>
+      <li>Sprint 名稱、日期、目標 → collection <code>sprints</code>；改目標：<code>PATCH /api/sprints/current</code>。</li>
+      <li>4 個大數字 → collection <code>tasks</code> 依 <code>status</code> 計數。</li>
+      <li>燃盡圖 → scrum_calc.py <code>compute_burndown</code>（讀 <code>tasks</code> 與 <code>activity_logs</code>）。</li>
+      <li>CLI：<code>sprint-show</code>（印出目標、燃盡、站會、回顧）。</li>
+    </ul></div>
+  </aside>
+  <div class="paper" id="demo-head"></div>
+</section>
+
+<!-- ② -->
+<section class="sec" id="s2">
+  <aside class="guide">
+    <h2><span class="g-num">2</span>PO 目標</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>PO（Frank）這週交辦的大目標。每個目標下面掛著做出來的「成果」，一眼看出目標有沒有做到。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>點一張目標卡（例如 <b>G-02</b>），下面只會列出綁在它身上的成果，⑧ 成果區也會一起篩選。再點一次就取消。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>存在 <code>sprints.goals[]</code>（放在 Sprint 文件裡，不是獨立 collection）。</li>
+      <li>成果綁目標：collection <code>outcomes</code> 的 <code>goalId</code> 欄位。</li>
+      <li>API：<code>POST /api/sprints/{id}/goals</code>、<code>PATCH</code>／<code>DELETE /api/sprints/{id}/goals/{goal_id}</code>。</li>
+      <li>CLI：<code>goal-add --title … --po … --status planned|in_progress|achieved</code>、<code>goal-update --id G-01</code>、<code>goal-delete --id G-01</code>。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">🎯 PO 目標 <small>點目標看它的成果</small></h3><div class="goal-grid" id="goal-grid"></div><div class="goal-out" id="goal-out"></div></div>
+</section>
+
+<!-- ③ -->
+<section class="sec" id="s3">
+  <aside class="guide">
+    <h2><span class="g-num">3</span>每日站會</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>每個小組一列：昨天完成什麼、今天做什麼、有沒有卡關。最下面 👤 FRANK (U) 是使用者自己的工作。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>按上方「週一～週五」切換日期，看每組每天怎麼變。<b>週四</b>的 C 組有卡關（紅色 ⛔）。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>不是手寫的，是系統算的：scrum_calc.py <code>compute_standup</code>，讀 <code>tasks</code> 和 <code>activity_logs</code>（「審核通過」「完工」紀錄）。</li>
+      <li>放在 <code>GET /api/state</code> 回傳的 <code>standup</code> 欄位。</li>
+      <li>CLI：<code>sprint-show</code>。</li>
+      <li class="warn-note">⚠️ 真看板沒有切日期：只顯示今天（看舊 Sprint 時顯示最後一天）。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">🗣️ 每日站會</h3><div class="days" id="days"></div><div id="standup"></div>
+    <div class="legend">✅ 綠底＝完成　⛔ 紅底＝卡關　一般字＝今天要做</div></div>
+</section>
+
+<!-- ④ -->
+<section class="sec" id="s4">
+  <aside class="guide">
+    <h2><span class="g-num">4</span>任務看板</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>這週要做的工作卡。Agent 做完只能「送審」，<b>一定要人按「✔ 核准」才會變完成</b>。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>把「待做」的卡片拖到「審核」欄；再把一張拖到「完成」——會被擋下來，要按卡片上的「✔ 核准」。（手機用卡片上的 ◀ ▶）</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>collection <code>tasks</code>，欄位 <code>status</code>：todo／in_progress／review／blocked／done。</li>
+      <li>改狀態：<code>PATCH /api/tasks/{id}</code>。</li>
+      <li>核准：<code>POST /api/tasks/{id}/approve</code>（review→done，寫 <code>doneAt</code>）。退回：<code>POST /api/tasks/{id}/reject</code>（回到進行中，原因附在說明）。</li>
+      <li>CLI：組長送審 <code>task-status --id T-xxx --status review --result "一句話" --output &lt;檔&gt;</code>；人核准 <code>approve --id T-xxx</code>；退回 <code>reject --id T-xxx --note "…"</code>。</li>
+      <li class="warn-note">⚠️「只有人能設完成」是團隊規則（README 流程），程式沒有硬擋，CLI 仍收 <code>--status done</code>。</li>
+      <li class="warn-note">⚠️ 真看板沒有拖拉，用「✔ 通過／↩ 退回」按鈕。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">🔨 本週工作</h3>
+    <div class="role">我現在的身分：<button class="btn mini" type="button" data-role="agent">🤖 Agent（組長）</button><button class="btn mini" type="button" data-role="human">👤 人（Frank）</button><span class="muted" id="role-hint"></span></div>
+    <div class="board" id="board"></div><div class="eqv" id="eqv-board"></div></div>
+</section>
+
+<!-- ⑤ -->
+<section class="sec" id="s5">
+  <aside class="guide">
+    <h2><span class="g-num">5</span>待辦 Backlog</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>還沒排進這週的工作（排隊區），排越前面越先做。按「排進 Sprint」才會出現在 ④ 看板。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>輸入任務名稱、指派「B 組長」，按「＋ 新增」；再按它的「排進 Sprint」，到 ④「待做」欄找它。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>一樣是 collection <code>tasks</code>，差別是 <code>sprintId</code> 空白＝Backlog。</li>
+      <li>新增：<code>POST /api/tasks</code>；排進 Sprint：<code>PATCH /api/tasks/{id}</code> 帶 <code>{"sprintId":"current"}</code>；往上移：<code>POST /api/tasks/{id}/move-up</code>。</li>
+      <li>CLI：<code>task-add --title "…" --agent B-lead --priority P1 --size M</code>（不加 <code>--sprint</code> 就放 Backlog；<code>--sprint current</code> 直接排進本週）、<code>task-move-up --id T-xxx</code>。</li>
+    </ul></div>
+  </aside>
+  <div class="paper bl"><h3 class="bt">📥 Product Backlog <span class="cnt" id="bl-cnt">0</span><small>排越前面越先做</small></h3>
+    <form class="bl-form" id="bl-form" autocomplete="off">
+      <input class="ti" id="bl-title" placeholder="任務名稱，例如：整理會議紀錄" aria-label="任務名稱">
+      <select class="ti" id="bl-agent" aria-label="指派給">
+        <option value="A-lead">🤖 A 架構 組長</option><option value="B-lead" selected>🤖 B 簡報 組長</option><option value="C-lead">🤖 C 進度 組長</option><option value="D-lead">🤖 D 人資 組長</option><option value="E-lead">🤖 E 知識 組長</option><option value="FRANK">👤 FRANK（我自己）</option>
+      </select>
+      <select class="ti" id="bl-pri" aria-label="優先"><option>P0</option><option selected>P1</option><option>P2</option></select>
+      <select class="ti" id="bl-size" aria-label="大小"><option>S</option><option selected>M</option><option>L</option></select>
+      <button class="btn primary" type="submit">＋ 新增</button>
+    </form>
+    <div id="backlog"></div><div class="eqv" id="eqv-bl"></div></div>
+</section>
+
+<!-- ⑥ -->
+<section class="sec" id="s6">
+  <aside class="guide">
+    <h2><span class="g-num">6</span>回顧 Retro</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>每週五寫回顧：做得好的、要改進的、下週試試看的。下週照著改。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>在「🧪 下週試試」打一句話按「＋」，它會加在最後面（只會加，不會蓋掉舊的）。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>存在 <code>sprints.retro</code>（欄位 <code>good</code>／<code>improve</code>／<code>tryNext</code>，放在 Sprint 文件裡）。</li>
+      <li>API：<code>PATCH /api/sprints/current</code>（body 帶 <code>retro</code>）。</li>
+      <li>CLI：<code>sprint-retro --good "…" --improve "…" --try "…"</code>（附加，不覆蓋）。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">🔁 回顧 Retro <small>週五寫，下週照著改</small></h3><div class="retro-grid" id="retro"></div><div class="eqv" id="eqv-retro"></div></div>
+</section>
+
+<!-- ⑦ -->
+<section class="sec" id="s7">
+  <aside class="guide">
+    <h2><span class="g-num">7</span>AI 用量</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>AI 花了多少 credits：「今天」和「本月」兩個大數字，下面是今天用最多的前 5 名。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>按「🔄 模擬 5 分鐘後更新」，數字和紅色長條會變長（真看板每 5 分鐘自動更新）。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>collection <code>meta</code> 裡 <code>_id: "ai_usage"</code> 那份文件。</li>
+      <li>由 ai_usage.py 讀本機 Copilot 的 session-store.db（<code>assistant_usage_events</code> 表）算好寫進去；放在 <code>GET /api/state</code> 的 <code>aiUsage</code>。</li>
+      <li>CLI：<code>ai-usage</code>（立刻重算）。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">💳 AI 用量 <small>估算值</small><span class="spacer"></span><button class="btn mini" type="button" id="btn-ai">🔄 模擬 5 分鐘後更新</button></h3><div id="ai"></div></div>
+</section>
+
+<!-- ⑧ -->
+<section class="sec" id="s8">
+  <aside class="guide">
+    <h2><span class="g-num">8</span>成果 Increment</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>這週真正交出去的「成果」字卡：做了什麼、屬於哪個 PO 目標。沒綁目標會標「⚠️ 未綁定 PO 目標」。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>先在 ④ 核准一張卡，再按「＋ 彙整成果」，剛完成的工作會變成一張新成果卡。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>collection <code>outcomes</code>：編號 <code>O-YYYYMMDD-01</code>，<code>goalId</code> 綁目標、<code>taskIds</code> 綁工作。</li>
+      <li>API：<code>POST /api/outcomes</code>、<code>PATCH /api/outcomes/{id}</code>。</li>
+      <li>CLI：<code>outcome-add --title "…" --summary "…" --task T-xxx --goal G-01</code>、<code>outcome-pending</code>（列出還沒彙整的完工工作）、<code>outcome-auto</code>（自動彙整）。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">🏆 成果 Increment <span class="spacer"></span><button class="btn mini" type="button" id="btn-inc">＋ 彙整成果</button></h3><div id="inc-filter"></div><div class="inc-scroll" id="inc"></div><div class="eqv" id="eqv-inc"></div></div>
+</section>
+
+<!-- ⑨ -->
+<section class="sec" id="s9">
+  <aside class="guide">
+    <h2><span class="g-num">9</span>工作／成果查詢</h2>
+    <div class="g-blk g-what"><span class="g-lbl">這是什麼</span>用編號、標題或關鍵字，找出所有工作和成果（包含以前的）。</div>
+    <div class="g-blk g-try"><span class="g-lbl">👉 試試看</span>輸入「<b>T-903</b>」或「<b>簡報</b>」，下面會跳出符合的工作和成果。</div>
+    <div class="g-blk g-src"><span class="g-lbl">對應真實資料來源</span><ul>
+      <li>不另外打 API：前端直接在 <code>GET /api/state</code> 拿到的 <code>tasks</code>、<code>outcomes</code> 裡比對（scrum.js <code>searchResultsHtml</code>）。</li>
+      <li>工作比對：編號、標題、成果、負責人、狀態、說明、產出檔；成果比對：編號、標題、摘要、目標、工作編號。</li>
+    </ul></div>
+  </aside>
+  <div class="paper"><h3 class="bt">🔎 工作／成果 查詢 <small>全部歷史</small></h3>
+    <input class="sr-input" id="sr" type="search" placeholder="輸入編號、標題或關鍵字，例如 T-903、簡報" aria-label="查詢">
+    <div class="chips">快速試：<button class="linkbtn" type="button" data-q="T-903">T-903</button><button class="linkbtn" type="button" data-q="簡報">簡報</button><button class="linkbtn" type="button" data-q="G-01">G-01</button></div>
+    <div id="sr-out"></div></div>
+</section>
+
+<footer>模擬教學頁｜資料存在瀏覽器 localStorage（t066-*）｜真看板：本機 MongoDB（agent_dashboard）・SSE 即時同步</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  var PREFIX = 't066-';
+  var KEY = PREFIX + 'data';
+  var GROUP = { A: 'A 架構', B: 'B 簡報', C: 'C 進度', D: 'D 人資', E: 'E 知識', U: '👤 FRANK' };
+  var STATUS = { todo: '待做', in_progress: '進行中', review: '組長審核', blocked: '卡關', done: '已完成' };
+  var DAYS = [
+    { k: 'mon', l: '週一', d: '2026-01-05', s: '1/5（一）' },
+    { k: 'tue', l: '週二', d: '2026-01-06', s: '1/6（二）' },
+    { k: 'wed', l: '週三', d: '2026-01-07', s: '1/7（三）' },
+    { k: 'thu', l: '週四', d: '2026-01-08', s: '1/8（四）' },
+    { k: 'fri', l: '週五', d: '2026-01-09', s: '1/9（五）' }
+  ];
+  var DONE_BY_DAY = [0, 1, 1, 2, 2];
+
+  function seed() {
+    function t(id, g, title, status, extra) {
+      var o = { id: id, group: g, agentId: g === 'U' ? 'FRANK' : g + '-lead', title: title, status: status, sprint: 'current', priority: 'P1', size: 'M', result: '', goalId: '', doneAt: '' };
+      for (var k in extra) o[k] = extra[k];
+      return o;
+    }
+    return {
+      sprint: { id: 'S-DEMO01', range: '1/5（一）– 1/9（五）', goal: '把示範專案整理到可以對外展示' },
+      goals: [
+        { id: 'G-01', title: '架構文件補齊', po: '補上系統架構圖與資料表說明', status: 'in_progress' },
+        { id: 'G-02', title: '週會簡報自動化', po: '每週五前自動產出週會簡報', status: 'in_progress' },
+        { id: 'G-03', title: '知識庫可搜尋', po: '文章分類好、找得到', status: 'achieved' },
+        { id: 'G-04', title: '人資 FAQ 上線', po: '常見請假問題整理成 FAQ', status: 'planned' }
+      ],
+      tasks: [
+        t('T-901', 'A', '畫系統架構圖', 'done', { result: '架構圖 v1 完成', goalId: 'G-01', doneAt: '2026-01-06', size: 'L' }),
+        t('T-902', 'B', '準備週會簡報', 'in_progress', { goalId: 'G-02', priority: 'P0' }),
+        t('T-903', 'B', '簡報配色統一', 'review', { result: '10 頁簡報配色改好', goalId: 'G-02', size: 'S' }),
+        t('T-904', 'C', '更新專案進度表', 'todo', { size: 'S' }),
+        t('T-905', 'D', '整理請假規則 FAQ', 'todo', { goalId: 'G-04' }),
+        t('T-906', 'E', '知識庫文章分類', 'in_progress', { goalId: 'G-03' }),
+        t('T-907', 'C', '對外報表匯出', 'blocked', { result: '等資料權限開通' }),
+        t('T-908', 'U', '回覆主管會議通知', 'todo', { size: 'S', priority: 'P0' }),
+        t('T-909', 'A', '資料表說明文件', 'review', { result: '12 張表的欄位說明寫好', goalId: 'G-01' }),
+        t('T-910', 'E', '教學影片加字幕', 'done', { result: '3 支影片字幕完成', goalId: 'G-03', doneAt: '2026-01-07' }),
+        t('T-911', 'D', '新人訓練清單', 'todo', { sprint: '', priority: 'P2', goalId: 'G-04' }),
+        t('T-912', 'A', '監控告警規則', 'todo', { sprint: '', size: 'L' }),
+        t('T-913', 'B', '月報簡報範本', 'todo', { sprint: '', goalId: 'G-02' })
+      ],
+      outcomes: [
+        { id: 'O-20260106-01', title: '系統架構圖 v1', date: '2026-01-06', goalId: 'G-01', taskIds: ['T-901'], summary: '把 5 個子系統和資料流畫成一張圖。' },
+        { id: 'O-20260107-01', title: '教學影片字幕', date: '2026-01-07', goalId: 'G-03', taskIds: ['T-910'], summary: '3 支教學影片補上中文字幕，可用關鍵字找到。' },
+        { id: 'O-20260107-02', title: '簡報範本試做', date: '2026-01-07', goalId: 'G-02', taskIds: ['T-902'], summary: '先做出一版週會簡報範本給 PO 看。' },
+        { id: 'O-20260107-03', title: '會議紀錄整理', date: '2026-01-07', goalId: '', taskIds: [], summary: '把上週 3 場會議重點整理成一頁。' }
+      ],
+      retro: {
+        good: ['組長送審都有寫一句話成果，好審很多'],
+        improve: ['卡關太晚才講，要當天就寫進站會'],
+        tryNext: ['每天下班前看一次「等組長審核」']
+      },
+      ai: {
+        month: '2026-01', todayTurns: 42,
+        rows: [
+          { name: 'B 簡報 組長', today: 38, month: 412 },
+          { name: 'A 架構 組長', today: 31, month: 355 },
+          { name: '總管理者', today: 22, month: 290 },
+          { name: 'E 知識 組長', today: 15, month: 188 },
+          { name: 'C 進度 組長', today: 9, month: 130 },
+          { name: 'D 人資 組長', today: 4, month: 71 }
+        ]
+      },
+      standup: {
+        mon: { A: [['T-901 架構圖草稿'], ['T-901 畫系統架構圖'], []], B: [[], ['T-902 準備週會簡報'], []], C: [[], ['T-904 更新專案進度表'], []], D: [[], ['T-905 整理請假規則'], []], E: [[], ['T-906 知識庫文章分類'], []], U: [[], ['T-908 回覆主管會議通知'], []] },
+        tue: { A: [['✅ T-901 畫系統架構圖'], ['T-909 資料表說明文件'], []], B: [['T-902 簡報大綱'], ['T-902 準備週會簡報'], []], C: [['T-904 進度表欄位'], ['T-907 對外報表匯出'], []], D: [[], ['T-905 整理請假規則'], []], E: [['T-906 分類規則'], ['T-910 教學影片字幕'], []], U: [[], ['T-908 回覆主管會議通知'], []] },
+        wed: { A: [['T-909 欄位說明 6/12'], ['T-909 資料表說明文件'], []], B: [['T-902 簡報 8 頁'], ['T-903 簡報配色統一'], []], C: [['T-907 報表格式'], ['T-907 對外報表匯出'], []], D: [[], ['T-905 整理請假規則'], []], E: [['✅ T-910 教學影片字幕'], ['T-906 知識庫文章分類'], []], U: [['看過 T-901 架構圖'], ['T-908 回覆主管會議通知'], []] },
+        thu: { A: [['T-909 送審'], ['等 Frank 審核 T-909'], []], B: [['T-903 送審'], ['T-902 準備週會簡報'], []], C: [[], ['T-904 更新專案進度表'], ['⛔ T-907 等資料權限開通']], D: [[], ['T-905 整理請假規則'], []], E: [[], ['T-906 知識庫文章分類'], []], U: [[], ['審核 T-903、T-909'], []] },
+        fri: { A: [[], ['寫回顧 Retro'], []], B: [[], ['T-902 週會簡報定稿'], []], C: [[], ['T-904 更新專案進度表'], ['⛔ T-907 等資料權限開通']], D: [[], ['T-905 整理請假規則'], []], E: [[], ['T-906 知識庫文章分類'], []], U: [[], ['開週會、寫 Retro'], []] }
+      }
+    };
+  }
+
+  function lsGet(k, d) { try { var v = localStorage.getItem(PREFIX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) { /* 無痕模式寫不進去也照樣可玩 */ } }
+
+  var S = lsGet('data', null) || seed();
+  var ui = { day: lsGet('day', 2), role: lsGet('role', 'human'), goal: lsGet('goal', ''), q: '' };
+  function save() { lsSet('data', S); lsSet('day', ui.day); lsSet('role', ui.role); lsSet('goal', ui.goal); }
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function gcls(g) { return 'g' + String(g || 'x').toLowerCase(); }
+  function task(id) { for (var i = 0; i < S.tasks.length; i++) if (S.tasks[i].id === id) return S.tasks[i]; return null; }
+  function goal(id) { for (var i = 0; i < S.goals.length; i++) if (S.goals[i].id === id) return S.goals[i]; return null; }
+  function sprintTasks() { return S.tasks.filter(function (t) { return t.sprint === 'current'; }); }
+  var toastTimer;
+  function toast(msg, bad) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (bad ? ' bad' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = 'toast'; }, 3600);
+  }
+  function eqv(id, api, cli) {
+    $(id).innerHTML = '<b>真看板等同：</b>\nAPI  ' + esc(api) + (cli ? '\nCLI  ' + esc(cli) : '');
+  }
+
+  // ① 頂部總覽
+  function renderHead() {
+    var ts = sprintTasks();
+    var cnt = function (s) { return ts.filter(function (t) { return t.status === s; }).length; };
+    var done = cnt('done'), total = ts.length;
+    var achieved = S.goals.filter(function (g) { return g.status === 'achieved'; }).length;
+    var day = DAYS[ui.day];
+    $('demo-head').innerHTML =
+      '<div class="sp-head"><div><h1>Sprint 駕駛艙</h1>' +
+      '<div class="sp-tag">' + esc(S.sprint.id) + '｜' + esc(S.sprint.range) + '｜PO：Frank｜Scrum Master：總管理者</div>' +
+      '<div class="goal">🎯 Sprint 目標：' + esc(S.sprint.goal) + '</div>' +
+      '<div class="pills"><span class="pill">今天 ' + esc(day.s) + '・剩 ' + (5 - ui.day) + ' 天</span><span class="pill">完成 ' + done + '／' + total + '</span><span class="pill">PO 目標 ' + achieved + '／' + S.goals.length + ' 已達成</span></div></div>' +
+      '<div class="head-actions"><span class="pill conn">● 模擬資料（離線）</span><a class="btn primary" href="#s5">＋ 新增工作</a></div></div>' +
+      '<div class="kpi-row"><div class="kpis">' +
+      '<div class="kpi k-done"><div class="n" id="kpi-done">' + done + '</div><div class="l">Sprint 完成</div></div>' +
+      '<div class="kpi k-prog"><div class="n">' + cnt('in_progress') + '</div><div class="l">進行中</div></div>' +
+      '<div class="kpi k-rev"><div class="n">' + cnt('review') + '</div><div class="l">待組長審核 🔍</div></div>' +
+      '<div class="kpi k-blk"><div class="n">' + cnt('blocked') + '</div><div class="l">卡關 ⛔</div></div>' +
+      '</div><div class="box bd"><div class="cap">📉 燃盡圖 <span class="muted">剩下幾項沒做完</span></div>' + burndownSvg(total, done) + '</div></div>';
+  }
+
+  function burndownSvg(total, doneNow) {
+    var W = 340, H = 160, L = 28, R = 10, T = 24, B = 26;
+    var x = function (i) { return L + i * (W - L - R) / 4; };
+    var y = function (v) { return T + (H - T - B) * (1 - v / Math.max(total, 1)); };
+    var pts = [];
+    for (var i = 0; i <= ui.day; i++) {
+      var rem = i === ui.day ? total - doneNow : Math.max(total - doneNow, total - DONE_BY_DAY[i]);
+      pts.push([x(i), y(rem), rem]);
+    }
+    var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="燃盡圖">';
+    g += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#2B2B33" stroke-width="1.5"/>';
+    g += '<line x1="' + x(0) + '" y1="' + y(total) + '" x2="' + x(4) + '" y2="' + y(0) + '" stroke="#8D9099" stroke-dasharray="5 4" stroke-width="2"/>';
+    g += '<polyline fill="none" stroke="#C03936" stroke-width="3" points="' + pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '"/>';
+    pts.forEach(function (p) { g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#C03936"/><text x="' + p[0] + '" y="' + (p[1] - 7) + '" font-size="11" text-anchor="middle" fill="#2B2B33">' + p[2] + '</text>'; });
+    DAYS.forEach(function (d, i) { g += '<text x="' + x(i) + '" y="' + (H - 8) + '" font-size="11" text-anchor="middle" fill="#666674">' + d.l.slice(1) + '</text>'; });
+    g += '<text x="' + (W - R) + '" y="' + (T + 8) + '" font-size="10" text-anchor="end" fill="#8D9099">虛線＝理想　紅線＝實際</text>';
+    return g + '</svg>';
+  }
+
+  // ② PO 目標
+  function renderGoals() {
+    var GST = { planned: '規劃中', in_progress: '進行中', achieved: '已達成' };
+    $('goal-grid').innerHTML = S.goals.map(function (g) {
+      var n = S.outcomes.filter(function (o) { return o.goalId === g.id; }).length;
+      var cls = 'goal-card st-' + g.status + (ui.goal === g.id ? ' sel' : (ui.goal ? ' dim' : ''));
+      return '<button type="button" class="' + cls + '" data-goal="' + g.id + '" aria-pressed="' + (ui.goal === g.id) + '">' +
+        '<span class="tid">' + g.id + '</span><span class="gst ' + g.status + '">' + GST[g.status] + '</span>' +
+        '<div class="gc-title">' + esc(g.title) + '</div><div class="gc-po">💬 PO 交辦：' + esc(g.po) + '</div>' +
+        '<div class="gc-foot">📦 ' + n + ' 個成果</div></button>';
+    }).join('');
+    var out = $('goal-out');
+    if (!ui.goal) { out.innerHTML = '<div class="empty">↑ 點一張目標卡，這裡會列出它綁定的成果。</div>'; return; }
+    var g = goal(ui.goal);
+    var list = S.outcomes.filter(function (o) { return o.goalId === ui.goal; });
+    out.innerHTML = '<b>' + esc(g.id + ' ' + g.title) + ' 的成果（' + list.length + '）</b> <button class="linkbtn" type="button" data-act="clear-goal">清除篩選（看全部成果）</button>' +
+      (list.map(function (o) { return '<div class="o">📦 <span class="tid">' + o.id + '</span> <b>' + esc(o.title) + '</b>　<span class="muted">' + esc(o.summary) + '</span></div>'; }).join('') ||
+        '<div class="empty">這個目標還沒有成果。到 ④ 核准工作、再到 ⑧ 按「＋ 彙整成果」就會長出來。</div>');
+  }
+
+  // ③ 每日站會
+  function renderStandup() {
+    $('days').innerHTML = '<span class="muted">模擬日期：</span>' + DAYS.map(function (d, i) {
+      return '<button type="button" class="btn mini' + (i === ui.day ? ' on' : '') + '" data-day="' + i + '" aria-pressed="' + (i === ui.day) + '">' + d.l + ' ' + d.s.split('（')[0] + '</button>';
+    }).join('');
+    var data = S.standup[DAYS[ui.day].k];
+    var cell = function (arr, kind) {
+      if (!arr.length) return '<span class="muted">—</span>';
+      return arr.map(function (x) {
+        var c = kind === 'b' ? ' su-blk' : (kind === 'y' || x.indexOf('✅') === 0 ? ' su-done' : '');
+        var txt = kind === 'y' && x.indexOf('✅') !== 0 ? '✅ ' + x : x;
+        return '<span class="su' + c + '">' + esc(txt) + '</span>';
+      }).join('');
+    };
+    var rows = ['A', 'B', 'C', 'D', 'E', 'U'].map(function (g) {
+      var r = data[g] || [[], [], []];
+      return '<tr class="' + gcls(g) + '"><td class="grp">' + (g === 'U' ? '👤 FRANK (U)' : GROUP[g]) + '</td>' +
+        '<td data-l="昨天完成">' + cell(r[0], 'y') + '</td><td data-l="今天完成／要做">' + cell(r[1], 't') + '</td><td data-l="卡關">' + cell(r[2], 'b') + '</td></tr>';
+    }).join('');
+    $('standup').innerHTML = '<table class="grid"><thead><tr><th>小組</th><th>昨天完成</th><th>今天完成／要做</th><th>卡關</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  // ④ 任務看板
+  var COLS = [
+    { s: 'todo', l: '📌 待做', c: 'c-todo' },
+    { s: 'in_progress', l: '⚡ 進行中', c: 'c-prog' },
+    { s: 'review', l: '🔍 審核', c: 'c-review' },
+    { s: 'done', l: '✅ 完成', c: 'c-done' }
+  ];
+  function colOf(t) { return t.status === 'blocked' ? 'in_progress' : t.status; }
+
+  function cardHtml(t) {
+    var cls = 'card ' + gcls(t.group) + (t.status === 'review' ? ' rev' : t.status === 'blocked' ? ' blk' : t.status === 'done' ? ' done' : '');
+    var idx = COLS.map(function (c) { return c.s; }).indexOf(colOf(t));
+    var acts = '';
+    if (t.status === 'review') acts += '<button class="btn mini ok" type="button" data-act="approve" data-id="' + t.id + '">✔ 核准</button><button class="btn mini no" type="button" data-act="reject" data-id="' + t.id + '">↩ 退回</button>';
+    if (t.status === 'blocked') acts += '<button class="btn mini ok" type="button" data-act="unblock" data-id="' + t.id + '">▶ 核准續做</button>';
+    if (t.status !== 'done') {
+      if (idx > 0) acts += '<button class="btn mini" type="button" data-act="left" data-id="' + t.id + '" aria-label="往左移">◀</button>';
+      acts += '<button class="btn mini" type="button" data-act="right" data-id="' + t.id + '" aria-label="往右移">▶</button>';
+    }
+    return '<div class="' + cls + '" draggable="' + (t.status !== 'done') + '" data-card="' + t.id + '">' +
+      '<div class="ttl">' + esc(t.title) + '</div>' +
+      '<div class="meta"><span class="tid">' + t.id + '</span><span>' + (t.group === 'U' ? '👤 FRANK' : esc(GROUP[t.group]) + ' 組長') + '</span><span>' + t.priority + '・' + t.size + '</span>' +
+      (t.status === 'blocked' ? '<b style="color:var(--red)">⛔ 卡關</b>' : '') + (t.doneAt ? '<span>完成 ' + esc(t.doneAt.slice(5)) + '</span>' : '') + '</div>' +
+      (t.result ? '<div class="res">📝 ' + esc(t.result) + '</div>' : '') +
+      (acts ? '<div class="acts">' + acts + '</div>' : '') + '</div>';
+  }
+
+  function renderBoard() {
+    var ts = sprintTasks();
+    $('board').innerHTML = COLS.map(function (c) {
+      var list = ts.filter(function (t) { return colOf(t) === c.s; });
+      return '<div class="col ' + c.c + '" data-col="' + c.s + '"><h4>' + c.l + ' <span class="cnt">' + list.length + '</span></h4>' +
+        (list.map(cardHtml).join('') || '<div class="empty">（空）把卡片拖進來</div>') + '</div>';
+    }).join('');
+    document.querySelectorAll('[data-role]').forEach(function (b) {
+      var on = b.getAttribute('data-role') === ui.role;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    $('role-hint').textContent = ui.role === 'human' ? '人可以按「✔ 核准」把卡片變完成。' : 'Agent 只能送審，不能核准。';
+  }
+
+  function moveTo(id, to) {
+    var t = task(id);
+    if (!t || t.status === 'done') return;
+    var from = t.status;
+    if (to === 'done') {
+      if (from !== 'review') {
+        t.status = 'review';
+        if (!t.result) t.result = '（模擬）做好了，請審核';
+      }
+      save(); renderAll();
+      eqv('eqv-board', 'PATCH /api/tasks/' + id + '  {"status":"review"}', 'task-status --id ' + id + ' --status review --result "一句話成果" --output <產出檔>');
+      toast(ui.role === 'agent'
+        ? '🙅 Agent 不能直接設「完成」！已改成「送審」，要切到 👤 人 按 ✔ 核准。'
+        : '✋ 拖到「完成」不算數：卡片先放「審核」，請按卡片上的 ✔ 核准。', true);
+      return;
+    }
+    if (to === from || (to === 'in_progress' && from === 'blocked')) return;
+    t.status = to;
+    if (to === 'review' && !t.result) t.result = '（模擬）做好了，請審核';
+    save(); renderAll();
+    if (to === 'review') {
+      eqv('eqv-board', 'PATCH /api/tasks/' + id + '  {"status":"review"}', 'task-status --id ' + id + ' --status review --result "一句話成果" --output <產出檔>');
+      toast('📤 ' + id + ' 已送審。接下來由人按 ✔ 核准。');
+    } else {
+      eqv('eqv-board', 'PATCH /api/tasks/' + id + '  {"status":"' + to + '"}', 'task-status --id ' + id + ' --status ' + to);
+      toast('➡️ ' + id + ' 移到「' + STATUS[to] + '」');
+    }
+  }
+
+  function approve(id) {
+    var t = task(id);
+    if (!t) return;
+    if (ui.role !== 'human') { toast('🙅 只有人能核准。請先把身分切到「👤 人（Frank）」。', true); return; }
+    var wasBlocked = t.status === 'blocked';
+    t.status = wasBlocked ? 'in_progress' : 'done';
+    if (!wasBlocked) t.doneAt = DAYS[ui.day].d;
+    save(); renderAll();
+    eqv('eqv-board', 'POST /api/tasks/' + id + '/approve', 'approve --id ' + id);
+    toast(wasBlocked ? '▶ ' + id + ' 解除卡關，回到進行中。' : '🎉 ' + id + ' 核准完成！① 的「Sprint 完成」+1，可到 ⑧ 彙整成果。');
+  }
+
+  function reject(id) {
+    var t = task(id);
+    if (!t) return;
+    if (ui.role !== 'human') { toast('🙅 只有人能退回。請先把身分切到「👤 人（Frank）」。', true); return; }
+    t.status = 'in_progress';
+    t.result = '';
+    save(); renderAll();
+    eqv('eqv-board', 'POST /api/tasks/' + id + '/reject  {"note":"退回原因"}', 'reject --id ' + id + ' --note "退回原因"');
+    toast('↩ ' + id + ' 退回進行中，組長要再改。');
+  }
+
+  // ⑤ Backlog
+  function backlogTasks() { return S.tasks.filter(function (t) { return !t.sprint; }); }
+  function renderBacklog(flashId) {
+    var list = backlogTasks();
+    $('bl-cnt').textContent = list.length;
+    $('backlog').innerHTML = list.map(function (t, i) {
+      return '<div class="bl-item ' + gcls(t.group) + (t.id === flashId ? ' flash' : '') + '"><span class="tid">' + t.id + '</span><span class="t"><b>' + esc(t.title) + '</b><br><span class="muted" style="font-size:12px">' +
+        (t.group === 'U' ? '👤 FRANK' : esc(GROUP[t.group]) + ' 組長') + '・' + t.priority + '・' + t.size + '</span></span>' +
+        (i > 0 ? '<button class="btn mini" type="button" data-act="up" data-id="' + t.id + '" aria-label="往上移">↑</button>' : '') +
+        '<button class="btn mini" type="button" data-act="to-sprint" data-id="' + t.id + '">排進 Sprint</button></div>';
+    }).join('') || '<div class="empty">Backlog 是空的。用上面的框新增一筆。</div>';
+  }
+  function nextTaskId() {
+    var max = 0;
+    S.tasks.forEach(function (t) { var n = parseInt(String(t.id).replace(/\D/g, ''), 10); if (n > max) max = n; });
+    return 'T-' + (max + 1);
+  }
+  function addBacklog() {
+    var title = $('bl-title').value.trim();
+    if (!title) { toast('請先輸入任務名稱。', true); $('bl-title').focus(); return; }
+    var agent = $('bl-agent').value, pri = $('bl-pri').value, size = $('bl-size').value;
+    var id = nextTaskId();
+    S.tasks.push({ id: id, group: agent === 'FRANK' ? 'U' : agent.charAt(0), agentId: agent, title: title, status: 'todo', sprint: '', priority: pri, size: size, result: '', goalId: '', doneAt: '' });
+    $('bl-title').value = '';
+    save(); renderAll(id);
+    eqv('eqv-bl', 'POST /api/tasks  {"title":"' + title + '","agentId":"' + agent + '","priority":"' + pri + '","size":"' + size + '"}', 'task-add --title "' + title + '" --agent ' + agent + ' --priority ' + pri + ' --size ' + size);
+    toast('📥 ' + id + ' 放進 Backlog 了。按「排進 Sprint」就會到 ④。');
+  }
+  function moveUp(id) {
+    var bl = backlogTasks(), i = bl.map(function (t) { return t.id; }).indexOf(id);
+    if (i <= 0) return;
+    var a = S.tasks.indexOf(bl[i - 1]), b = S.tasks.indexOf(bl[i]);
+    S.tasks[a] = bl[i]; S.tasks[b] = bl[i - 1];
+    save(); renderAll(id);
+    eqv('eqv-bl', 'POST /api/tasks/' + id + '/move-up', 'task-move-up --id ' + id);
+  }
+  function toSprint(id) {
+    var t = task(id);
+    if (!t) return;
+    t.sprint = 'current'; t.status = 'todo';
+    save(); renderAll();
+    var card = document.querySelector('[data-card="' + id + '"]');
+    if (card) card.classList.add('flash');
+    eqv('eqv-bl', 'PATCH /api/tasks/' + id + '  {"sprintId":"current"}', 'task-status --id ' + id + ' --status todo --sprint current');
+    toast('📌 ' + id + ' 排進本週了，到 ④「待做」欄看看。');
+  }
+
+  // ⑥ Retro
+  var RETRO = [['good', '👍 做得好'], ['improve', '🔧 要改進'], ['tryNext', '🧪 下週試試']];
+  function renderRetro() {
+    $('retro').innerHTML = RETRO.map(function (r) {
+      return '<div class="retro-row"><h4>' + r[1] + ' <span class="cnt">' + S.retro[r[0]].length + '</span></h4><ul>' +
+        S.retro[r[0]].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<form class="r-add" data-retro="' + r[0] + '"><input class="ti" placeholder="寫一句話…" aria-label="' + r[1] + '"><button class="btn mini" type="submit" aria-label="新增' + r[1] + '">＋</button></form></div>';
+    }).join('');
+  }
+  function addRetro(kind, text) {
+    if (!text) { toast('請先輸入一句話。', true); return; }
+    S.retro[kind].push(text);
+    save(); renderRetro();
+    var flag = { good: '--good', improve: '--improve', tryNext: '--try' }[kind];
+    eqv('eqv-retro', 'PATCH /api/sprints/current  {"retro":{"' + kind + '":[…原本的…, "' + text + '"]}}', 'sprint-retro ' + flag + ' "' + text + '"');
+    toast('🔁 已加到最後面（不會蓋掉舊的）。');
+  }
+
+  // ⑦ AI 用量
+  function renderAi() {
+    var a = S.ai;
+    var today = a.rows.reduce(function (s, r) { return s + r.today; }, 0);
+    var month = a.rows.reduce(function (s, r) { return s + r.month; }, 0);
+    var top = a.rows.slice().sort(function (x, y) { return y.today - x.today || y.month - x.month; }).slice(0, 5);
+    var max = Math.max.apply(null, top.map(function (r) { return r.today; }).concat([1]));
+    $('ai').innerHTML = '<div class="ai-kpi2"><div><div class="big" id="ai-today">' + today + '</div><div class="lbl">今天（' + a.todayTurns + ' 次）</div></div>' +
+      '<div><div class="big">' + month + '</div><div class="lbl">本月（' + esc(a.month) + '）</div></div></div>' +
+      '<div class="ai-cap">前 5 名・今天 / 本月 credits</div>' +
+      top.map(function (r) {
+        return '<div class="ai-row"><span class="ai-nm">' + esc(r.name) + '</span><span class="ai-track"><span class="ai-bar" style="width:' + Math.round(r.today / max * 100) + '%"></span></span><span class="ai-v">' + r.today + '<small> / ' + r.month + '</small></span></div>';
+      }).join('');
+  }
+  function bumpAi() {
+    var add = 0;
+    S.ai.rows.forEach(function (r) { var n = Math.floor(Math.random() * 6); r.today += n; r.month += n; add += n; });
+    S.ai.todayTurns += 3 + Math.floor(Math.random() * 5);
+    save(); renderAi();
+    toast('🔄 更新完成：今天又多用了 ' + add + ' credits。');
+  }
+
+  // ⑧ Increment
+  function renderInc(flashId) {
+    var list = ui.goal ? S.outcomes.filter(function (o) { return o.goalId === ui.goal; }) : S.outcomes;
+    $('inc-filter').innerHTML = ui.goal
+      ? '<div style="margin-bottom:8px">🎯 只看 <b>' + esc(ui.goal) + '</b> 的成果　<button class="linkbtn" type="button" data-act="clear-goal">清除篩選（看全部成果）</button></div>' : '';
+    $('inc').innerHTML = list.map(function (o) {
+      var g = goal(o.goalId);
+      return '<div class="inc' + (o.id === flashId ? ' flash' : '') + '"><h4>📦 ' + esc(o.title) + '</h4><div class="dt"><span class="tid">' + o.id + '</span> ' + esc(o.date.slice(5).replace('-', '/')) + '・' + o.taskIds.length + ' 項 ' + esc(o.taskIds.join('、')) + '</div>' +
+        (g ? '<span class="gtag">🎯 ' + g.id + '｜' + esc(g.title) + '</span>' : '<span class="gtag none">⚠️ 未綁定 PO 目標</span>') +
+        '<div class="sum">' + esc(o.summary) + '</div></div>';
+    }).join('') || '<div class="empty">這個目標還沒有成果。</div>';
+  }
+  function addOutcome() {
+    var used = {};
+    S.outcomes.forEach(function (o) { o.taskIds.forEach(function (id) { used[id] = 1; }); });
+    var pend = S.tasks.filter(function (t) { return t.status === 'done' && !used[t.id]; });
+    if (!pend.length) { toast('沒有還沒彙整的完工工作。先到 ④ 按 ✔ 核准一張卡。', true); return; }
+    var day = DAYS[ui.day].d, prefix = 'O-' + day.replace(/-/g, '') + '-', max = 0;
+    S.outcomes.forEach(function (o) { if (o.id.indexOf(prefix) === 0) max = Math.max(max, parseInt(o.id.slice(prefix.length), 10)); });
+    var id = prefix + (max < 9 ? '0' : '') + (max + 1);
+    var t = pend[0];
+    var gid = ui.goal || t.goalId || '';
+    S.outcomes.unshift({ id: id, title: t.title, date: day, goalId: gid, taskIds: [t.id], summary: t.result || '完成「' + t.title + '」。' });
+    save(); renderAll(null, id);
+    eqv('eqv-inc', 'POST /api/outcomes  {"title":"' + t.title + '","taskIds":["' + t.id + '"]' + (gid ? ',"goalId":"' + gid + '"' : '') + '}', 'outcome-add --title "' + t.title + '" --summary "…" --task ' + t.id + (gid ? ' --goal ' + gid : ''));
+    toast('🏆 ' + t.id + ' 彙整成成果 ' + id + (gid ? '，綁到 ' + gid : '（沒綁目標）'));
+  }
+
+  // ⑨ 查詢
+  function hl(s, q) {
+    s = esc(s);
+    if (!q) return s;
+    var i = s.toLowerCase().indexOf(esc(q).toLowerCase());
+    return i < 0 ? s : s.slice(0, i) + '<mark>' + s.slice(i, i + esc(q).length) + '</mark>' + s.slice(i + esc(q).length);
+  }
+  function renderSearch() {
+    var q = ui.q.trim().toLowerCase(), out = $('sr-out');
+    if (!q) { out.innerHTML = '<div class="empty">輸入關鍵字（編號、標題、成果、負責人）。</div>'; return; }
+    var hit = function (arr) { return arr.some(function (x) { return String(x || '').toLowerCase().indexOf(q) >= 0; }); };
+    var ts = S.tasks.filter(function (t) { return hit([t.id, t.title, t.result, t.agentId, STATUS[t.status], t.status, t.goalId]); });
+    var os = S.outcomes.filter(function (o) { return hit([o.id, o.title, o.summary, o.goalId].concat(o.taskIds)); });
+    out.innerHTML = '<div class="sec-title">工作（' + ts.length + '）</div>' +
+      (ts.map(function (t) {
+        return '<div class="sr-item"><span class="tid">' + hl(t.id, ui.q.trim()) + '</span> <b>' + hl(t.title, ui.q.trim()) + '</b>　<span class="muted">' +
+          STATUS[t.status] + '・' + (t.sprint ? '本 Sprint' : 'Backlog') + '・' + esc(t.agentId) + (t.result ? '・' + hl(t.result, ui.q.trim()) : '') + '</span></div>';
+      }).join('') || '<div class="empty">沒有符合的工作</div>') +
+      '<div class="sec-title">成果（' + os.length + '）</div>' +
+      (os.map(function (o) {
+        return '<div class="sr-item">📦 <span class="tid">' + hl(o.id, ui.q.trim()) + '</span> <b>' + hl(o.title, ui.q.trim()) + '</b>　<span class="muted">' + hl(o.goalId || '未綁目標', ui.q.trim()) + '・' + hl(o.summary, ui.q.trim()) + '</span></div>';
+      }).join('') || '<div class="empty">沒有符合的成果</div>');
+  }
+
+  function renderAll(blFlash, incFlash) {
+    renderHead(); renderGoals(); renderStandup(); renderBoard(); renderBacklog(blFlash); renderRetro(); renderAi(); renderInc(incFlash); renderSearch();
+  }
+
+  // 事件
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('button, a');
+    if (!el) return;
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (el.hasAttribute('data-goal')) {
+      var g = el.getAttribute('data-goal');
+      ui.goal = ui.goal === g ? '' : g;
+      save(); renderGoals(); renderInc();
+      eqv('eqv-inc', 'GET /api/state  →  前端依 outcomes.goalId 篩選（不另外打 API）', '');
+      return;
+    }
+    if (el.hasAttribute('data-day')) { ui.day = +el.getAttribute('data-day'); save(); renderHead(); renderStandup(); return; }
+    if (el.hasAttribute('data-role')) { ui.role = el.getAttribute('data-role'); save(); renderBoard(); return; }
+    if (el.hasAttribute('data-q')) { ui.q = el.getAttribute('data-q'); $('sr').value = ui.q; renderSearch(); return; }
+    switch (act) {
+      case 'approve': case 'unblock': approve(id); break;
+      case 'reject': reject(id); break;
+      case 'left': case 'right': {
+        var t = task(id), order = COLS.map(function (c) { return c.s; }), i = order.indexOf(colOf(t));
+        var j = act === 'left' ? i - 1 : i + 1;
+        if (j >= 0 && j < order.length) moveTo(id, order[j]);
+        break;
+      }
+      case 'up': moveUp(id); break;
+      case 'to-sprint': toSprint(id); break;
+      case 'clear-goal': ui.goal = ''; save(); renderGoals(); renderInc(); break;
+    }
+  });
+  $('btn-reset').addEventListener('click', function () {
+    Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.removeItem(k); });
+    S = seed(); ui.day = 2; ui.role = 'human'; ui.goal = ''; ui.q = ''; $('sr').value = '';
+    ['eqv-board', 'eqv-bl', 'eqv-retro', 'eqv-inc'].forEach(function (x) { $(x).innerHTML = '操作後，這裡會顯示「真看板等同的 API／CLI」。'; });
+    save(); renderAll();
+    toast('↺ 示範資料已重設。');
+  });
+  $('btn-ai').addEventListener('click', bumpAi);
+  $('btn-inc').addEventListener('click', addOutcome);
+  $('bl-form').addEventListener('submit', function (e) { e.preventDefault(); addBacklog(); });
+  $('retro').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, inp = f.querySelector('input');
+    addRetro(f.getAttribute('data-retro'), inp.value.trim());
+  });
+  $('sr').addEventListener('input', function (e) { ui.q = e.target.value; renderSearch(); });
+
+  // 拖拉（HTML5 drag and drop）
+  var board = $('board');
+  board.addEventListener('dragstart', function (e) {
+    var c = e.target.closest && e.target.closest('[data-card]');
+    if (!c) return;
+    e.dataTransfer.setData('text/plain', c.getAttribute('data-card'));
+    e.dataTransfer.effectAllowed = 'move';
+    c.classList.add('dragging');
+  });
+  board.addEventListener('dragend', function (e) {
+    var c = e.target.closest && e.target.closest('[data-card]');
+    if (c) c.classList.remove('dragging');
+    board.querySelectorAll('.over').forEach(function (x) { x.classList.remove('over'); });
+  });
+  board.addEventListener('dragover', function (e) {
+    var col = e.target.closest('[data-col]');
+    if (!col) return;
+    e.preventDefault();
+    board.querySelectorAll('.over').forEach(function (x) { if (x !== col) x.classList.remove('over'); });
+    col.classList.add('over');
+  });
+  board.addEventListener('dragleave', function (e) {
+    var col = e.target.closest('[data-col]');
+    if (col && !col.contains(e.relatedTarget)) col.classList.remove('over');
+  });
+  board.addEventListener('drop', function (e) {
+    var col = e.target.closest('[data-col]');
+    if (!col) return;
+    e.preventDefault();
+    col.classList.remove('over');
+    moveTo(e.dataTransfer.getData('text/plain'), col.getAttribute('data-col'));
+  });
+
+  ['eqv-board', 'eqv-bl', 'eqv-retro', 'eqv-inc'].forEach(function (x) { $(x).innerHTML = '操作後，這裡會顯示「真看板等同的 API／CLI」。'; });
+  save();
+  renderAll();
+})();
+</script>
+</body>
+</html>
