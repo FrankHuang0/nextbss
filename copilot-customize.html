@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Copilot Customize 工具箱</title>
+  <script src="assets/site.js"></script><link rel="stylesheet" href="assets/style.css">
+  <style>
+  /* 本頁專用：筆記本速查表（⑦）＋手繪圖（⑧）。全部限定在 body.nt-page，不影響其他課程。 */
+  .nt-page{--n-desk:#E7E1D5;--n-paper:#FFFDF7;--n-rule:#DDE7F1;--n-margin:#EFA3A3;--n-ink:#2B2B33;--n-muted:#6B6B78;--n-teal:#17807C;--n-red:#D2423F;--n-hl:rgba(255,112,166,.32);
+    --n-sticky:#FFE679;--n-sticky-ink:#3A3320;--n-on:#fff;--n-shadow:rgba(60,48,30,.22);
+    --n-blue:#3F7FD0;--n-blue-bg:#EAF2FC;--n-green:#2F9459;--n-green-bg:#E8F6EC;--n-orange:#DB7A1F;--n-orange-bg:#FFF1E2;--n-purple:#7454C2;--n-purple-bg:#F2EDFC;
+    --n-code-line:#8FB4E3;--n-code-bg:#F5F9FF;--n-tline:#C9D3DE;
+    --n-sk-bg:#FFFFFF;--n-sk-ink:#1F2328;--n-sk-mut:#646B75;--n-sk-box:#FFFFFF;--n-sk-off:#F1F2F4;--n-sk-zone:#7D848E;--n-sk-q:#EAF1FC;
+    --n-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Cpath d='M0 6 Q7.5 0 15 6 T30 6' fill='none' stroke='%2317807C' stroke-width='2.6'/%3E%3C/svg%3E");
+    --n-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='58'%3E%3Crect x='6' y='20' width='62' height='18' rx='9' fill='none' stroke='%238D9099' stroke-width='4'/%3E%3Ccircle cx='57' cy='29' r='4' fill='%234C4741'/%3E%3C/svg%3E");
+    --n-sheet:linear-gradient(90deg,transparent 112px,var(--n-margin) 112px 114px,transparent 114px),repeating-linear-gradient(180deg,transparent 0 43px,var(--n-rule) 43px 44px),var(--n-paper);
+    background:var(--n-desk);color:var(--n-ink)}
+  [data-theme="dark"] .nt-page{--n-desk:#0E1013;--n-paper:var(--nb-sf);--n-rule:rgba(255,255,255,.07);--n-margin:rgba(239,140,140,.38);--n-ink:var(--nb-ink);--n-muted:var(--nb-mut);--n-teal:#5CC4BE;--n-red:#FF8682;--n-hl:rgba(255,112,166,.28);
+    --n-sticky:#5A5228;--n-sticky-ink:#F4EDC6;--n-on:#15171B;--n-shadow:rgba(0,0,0,.5);
+    --n-blue:#86B4EE;--n-blue-bg:#1B2533;--n-green:#74CC95;--n-green-bg:#16271E;--n-orange:#F0A55E;--n-orange-bg:#2D2216;--n-purple:#B09AF2;--n-purple-bg:#231F35;
+    --n-code-line:#4E6E99;--n-code-bg:#18202B;--n-tline:#3A414B;
+    --n-sk-bg:#1A1D22;--n-sk-ink:#E4E7EB;--n-sk-mut:#A3ABB5;--n-sk-box:#22262D;--n-sk-off:#2E333B;--n-sk-zone:#8A929C;--n-sk-q:#1D2A40;
+    --n-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Cpath d='M0 6 Q7.5 0 15 6 T30 6' fill='none' stroke='%235CC4BE' stroke-width='2.6'/%3E%3C/svg%3E");
+    --n-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='58'%3E%3Crect x='6' y='20' width='62' height='18' rx='9' fill='none' stroke='%236B707A' stroke-width='4'/%3E%3Ccircle cx='57' cy='29' r='4' fill='%23000'/%3E%3C/svg%3E")}
+  .nt-page .hand{font-family:"Ink Free","Segoe Print","Microsoft JhengHei",cursive}
+  .nt-page .kai{font-family:"DFKai-SB","標楷體","BiauKai","Kaiti TC",serif;font-weight:700}
+  .nt-page>header,.nt-page .lx-meta,.nt-page main{position:relative;box-sizing:border-box;max-width:1088px;margin-left:auto;margin-right:auto;background:var(--n-sheet)}
+  .nt-page>header::before,.nt-page .lx-meta::before,.nt-page main::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:80px;background:var(--n-ring) 0 0/80px 58px;background-repeat:no-repeat round;pointer-events:none}
+  .nt-page>header{margin-top:112px;padding:46px 300px 26px 150px;color:var(--n-ink);border-radius:16px 16px 0 0;border-bottom:0}
+  .nt-page>header p,.nt-page>header div{color:inherit;font-size:1.05rem;max-width:none}
+  .nt-page>header .kick{margin:0 0 4px;color:var(--n-muted);font-size:.95rem}
+  .nt-page>header h1{display:inline-block;margin:0 0 10px;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--n-teal);letter-spacing:.06em;line-height:1.3;padding-bottom:12px;background:var(--n-wave) left bottom/30px 10px repeat-x}
+  .nt-page>header .sub{margin:4px 0 16px;color:var(--n-muted)}
+  .nt-page .lx-meta{margin-top:0;padding:4px 52px 20px 150px}
+  .nt-page main{padding:18px 52px 56px 150px;border-radius:0 0 16px 16px;box-shadow:0 26px 30px -20px var(--n-shadow);margin-bottom:28px}
+  .nt-page .sticky{position:absolute;right:40px;top:40px;width:210px;box-sizing:border-box;padding:24px 18px 16px;background:var(--n-sticky);color:var(--n-sticky-ink);text-align:center;transform:rotate(2.5deg);box-shadow:0 10px 18px var(--n-shadow)}
+  .nt-page .sticky::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+  .nt-page .sticky b{display:block;font-size:1.05rem}
+  .nt-page .sticky .big{display:block;font-size:4.4rem;line-height:1.05;color:var(--n-red);font-weight:900}
+  .nt-page .sticky .big small{font-size:1.4rem;margin-left:4px;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .nt-page .sticky span:last-child{display:block;font-size:.95rem}
+  .nt-page .sum{position:relative;border:2.5px dashed var(--n-purple);border-radius:16px;background:color-mix(in srgb,var(--n-purple-bg) 70%,transparent);padding:12px 18px;margin:12px 0 18px;line-height:1.8}
+  .nt-page .sum .tag{display:inline-block;background:var(--n-purple);color:var(--n-on);font-weight:700;font-size:.9rem;border-radius:8px;padding:1px 10px;margin-right:10px;vertical-align:1px}
+  .nt-page .mk{background:linear-gradient(transparent 58%,var(--n-hl) 58%);padding:0 2px}
+  .nt-page .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0 4px}
+  .nt-page a.dl{display:inline-flex;align-items:center;gap:10px;background:var(--n-teal);color:var(--n-on);font-weight:700;font-size:1.08rem;text-decoration:none;padding:12px 24px;border-radius:14px 18px 12px 20px;box-shadow:3px 4px 0 var(--n-ink)}
+  .nt-page a.dl:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--n-ink)}
+  .nt-page a.dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .nt-page .dlrow small{color:var(--n-muted);font-size:.92rem}
+  /* 左側目錄選單 */
+  .nt-page .seg,.nt-page .ex,.nt-page>header{scroll-margin-top:72px}
+  .nt-page .side-toc{position:fixed;left:16px;top:var(--st-top,112px);z-index:60;width:240px;max-height:calc(100vh - var(--st-top,112px) - 16px);overflow:auto;box-sizing:border-box;padding:12px 10px 12px;background:var(--n-paper);color:var(--n-ink);border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px/16px 12px 18px 14px;box-shadow:4px 5px 0 var(--n-shadow);font-size:.93rem;line-height:1.35;scrollbar-width:thin}
+  .nt-page .st-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 8px;padding-bottom:6px;font-size:1.25rem;color:var(--n-teal);border-bottom:2px dashed var(--n-tline)}
+  .nt-page .st-h small{font:700 .85rem "Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--n-red)}
+  .nt-page .side-toc ol{list-style:none;margin:0;padding:0}
+  .nt-page .side-toc li{margin:0 0 2px}
+  .nt-page .side-toc li.st-gap{margin-top:8px;padding-top:8px;border-top:2px dashed var(--n-tline)}
+  .nt-page .side-toc a{display:flex;align-items:baseline;gap:8px;padding:6px 8px;border-radius:10px;color:var(--n-ink);text-decoration:none}
+  .nt-page .side-toc a b{flex:none;width:1.3em;text-align:center;color:var(--n-teal);font-size:1.15rem;font-weight:900}
+  .nt-page .side-toc a span{flex:1}
+  .nt-page .side-toc a em{flex:none;font-style:normal;font-size:.8rem;font-weight:700;color:var(--n-red)}
+  .nt-page .side-toc a.sub{padding:4px 8px 4px 37px;font-size:.84rem;color:var(--n-muted)}
+  .nt-page .side-toc a:hover{background:color-mix(in srgb,var(--n-teal) 10%,transparent);color:var(--n-teal)}
+  .nt-page .side-toc a.on{background:var(--n-teal);color:var(--n-on);font-weight:700}
+  .nt-page .side-toc a.on b,.nt-page .side-toc a.on em{color:var(--n-on)}
+  .nt-page .side-toc a.sub.on{background:color-mix(in srgb,var(--n-teal) 16%,transparent);color:var(--n-teal);box-shadow:inset 3px 0 0 var(--n-teal)}
+  .nt-page .side-toc a:focus-visible,.nt-page .st-btn:focus-visible{outline:3px solid var(--n-orange);outline-offset:2px}
+  .nt-page .st-btn{display:none;position:fixed;left:12px;bottom:16px;z-index:61;align-items:center;gap:6px;padding:10px 16px;border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px;background:var(--n-teal);color:var(--n-on);font:700 1rem "Noto Sans TC","Microsoft JhengHei",sans-serif;box-shadow:3px 4px 0 var(--n-shadow);cursor:pointer}
+  .nt-page .st-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+  @media(min-width:1240px){
+    .nt-page>header,.nt-page .lx-meta,.nt-page main{margin-left:max(292px,calc((100vw - 1088px)/2));margin-right:auto;max-width:min(1088px,calc(100vw - 316px))}
+  }
+  @media(max-width:1239px){
+    .nt-page .st-btn{display:inline-flex}
+    .nt-page .side-toc{top:auto;bottom:72px;left:12px;width:min(280px,calc(100vw - 24px));max-height:calc(100vh - 150px);transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .2s ease,visibility 0s .2s}
+    .nt-page .side-toc.open{transform:none;visibility:visible;transition:transform .2s ease}
+  }
+  @media(prefers-reduced-motion:reduce){.nt-page .side-toc{transition:none!important}}
+  @media print{.nt-page .side-toc,.nt-page .st-btn{display:none!important}}
+  /* 段落 */
+  .nt-page .seg{margin:0 0 20px;padding:24px 0 8px;border-top:2px dashed var(--n-tline)}
+  .nt-page .seg>h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px;font-size:1.75rem;color:var(--n-teal);font-weight:700;line-height:1.35}
+  .nt-page .seg>h2 .tt{padding-bottom:10px;background:var(--n-wave) left bottom/30px 10px repeat-x}
+  .nt-page .seg>h2 .sn{font-size:2.2rem;color:var(--n-red);font-weight:900;line-height:1}
+  .nt-page .seg>h2 .tm{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:.95rem;font-weight:700;color:var(--n-red);border:2px solid var(--n-red);border-radius:999px;padding:0 12px;white-space:nowrap}
+  .nt-page .ph{display:flex;align-items:center;gap:10px;margin:22px 0 8px;font-size:1.15rem;color:var(--n-ink);font-weight:700}
+  .nt-page .ph i{font-style:normal;display:inline-grid;place-items:center;min-width:2.6em;height:1.8em;border:2px solid var(--n-teal);color:var(--n-teal);border-radius:999px;font-size:.9rem}
+  .nt-page p,.nt-page li{line-height:1.8}
+  /* 色卡：藍＝事實／介面，綠＝做對時你會看到，橘＝卡住怎麼辦，紫＝規則／提醒 */
+  .nt-page .nc{--c:var(--n-blue);--bg:var(--n-blue-bg);position:relative;border:2.5px solid var(--c);background:var(--bg);border-radius:16px;padding:24px 20px 12px;margin:30px 0 18px}
+  .nt-page .nc.green{--c:var(--n-green);--bg:var(--n-green-bg)}.nt-page .nc.orange{--c:var(--n-orange);--bg:var(--n-orange-bg)}.nt-page .nc.purple{--c:var(--n-purple);--bg:var(--n-purple-bg)}
+  .nt-page .nc>h3:first-child,.nt-page .nc>h4:first-child{position:absolute;top:-17px;left:16px;margin:0;background:var(--c);color:var(--n-on);font-size:1rem;font-weight:700;padding:3px 14px;border-radius:10px;line-height:1.6}
+  .nt-page .nc>p:first-of-type{margin-top:0}.nt-page .nc>:last-child{margin-bottom:4px}
+  .nt-page .nc ul:not(.checks){padding-left:1.3em;margin:4px 0}
+  /* 步驟、檢核 */
+  .nt-page ol.steps{list-style:none;padding:0;margin:10px 0 16px;counter-reset:st}
+  .nt-page ol.steps>li{position:relative;counter-increment:st;padding:3px 0 14px 50px}
+  .nt-page ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--n-teal);color:var(--n-on);display:grid;place-items:center;font:900 1.2rem "Ink Free","Microsoft JhengHei",sans-serif}
+  .nt-page ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:2px;border-left:2px dashed var(--n-tline)}
+  .nt-page .see{display:block;margin-top:4px;padding:4px 12px;border-radius:8px;background:var(--n-green-bg);color:var(--n-ink);font-size:.95rem}
+  .nt-page .see b{color:var(--n-green);margin-right:6px}
+  .nt-page ul.checks{list-style:none;padding:0;margin:6px 0 10px}
+  .nt-page ul.checks>li{position:relative;padding:3px 0 3px 32px}
+  .nt-page ul.checks>li::before{content:"";position:absolute;left:2px;top:.5em;width:15px;height:15px;border:2px solid var(--n-green);border-radius:4px}
+  .nt-page ul.checks.ok>li::before{content:"✓";border:0;top:.1em;color:var(--n-green);font-weight:900;font-size:1.15rem}
+  .nt-page ul.checks.warn>li::before{content:"!";border:0;top:.35em;width:20px;height:20px;border-radius:50%;background:var(--n-orange);color:var(--n-on);display:grid;place-items:center;font-weight:900;font-size:.8rem}
+  .nt-page .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+  .nt-page .two h4{margin:4px 0 0;font-size:1rem}
+  /* 流程 */
+  .nt-page .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:12px 0 14px;padding:0}
+  .nt-page .flow .st{--fc:var(--n-purple);flex:1 1 130px;border:2px solid var(--fc);background:var(--n-paper);border-radius:12px;padding:8px 12px;text-align:center;line-height:1.5}
+  .nt-page .flow .st:nth-of-type(2){--fc:var(--n-blue)}.nt-page .flow .st:nth-of-type(3){--fc:var(--n-green)}.nt-page .flow .st:nth-of-type(4){--fc:var(--n-orange)}
+  .nt-page .flow .st b{display:block;color:var(--fc);font-size:1.05rem}
+  .nt-page .flow .st small{color:var(--n-muted);font-size:.9rem}
+  .nt-page .flow .ar{align-self:center;color:var(--n-muted);font-weight:700}
+  /* 提示詞：⑦ 虛線程式框 */
+  .nt-page .prompt{border:2px dashed var(--n-code-line);background:var(--n-code-bg);border-radius:12px;margin:10px 0 16px}
+  .nt-page .prompt-h{background:transparent;border-bottom:1.5px dashed var(--n-code-line);padding:6px 14px}
+  .nt-page .prompt-h b{color:var(--n-blue)}.nt-page .prompt-h small{color:var(--n-muted)}
+  .nt-page .prompt-h button{background:var(--n-blue);color:var(--n-on)}
+  .nt-page .prompt pre{background:transparent;color:var(--n-ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:1rem;line-height:1.75;padding:10px 16px;margin:0}
+  /* 練習框 */
+  .nt-page .ex{position:relative;margin:40px 0 22px;padding:30px 22px 14px;background:var(--n-paper)}
+  .nt-page .ex::before{content:"";position:absolute;inset:0;border:2.6px solid var(--n-ink);border-radius:16px 22px 14px 24px/22px 14px 24px 16px;pointer-events:none}
+  .nt-page .ex>h3:first-child{position:absolute;top:-24px;left:18px;margin:0;background:var(--n-paper);padding:0 12px;display:flex;align-items:baseline;gap:10px;font-size:1.15rem;color:var(--n-ink)}
+  .nt-page .ex>h3 .no{color:var(--n-red);font-size:1.05rem}.nt-page .ex>h3 .no b{font-size:2rem;margin-left:4px}
+  .nt-page .ex .nc{margin-top:28px}
+  /* 參考答案 */
+  .nt-page details.ref{border:2px dashed var(--n-teal);border-radius:12px;background:transparent;margin:10px 0 8px}
+  .nt-page details.ref>summary{color:var(--n-teal)}
+  .nt-page details.ref[open]>summary{border-bottom:2px dashed var(--n-teal)}
+  .nt-page .ref .ref-b p,.nt-page .ref .ref-b li{margin:2px 0}
+  /* 表格 */
+  .nt-page .tbl{width:100%;border-collapse:collapse;background:var(--n-paper);font-size:.98rem}
+  .nt-page .tbl th,.nt-page .tbl td{border:1.5px solid var(--n-tline);padding:7px 12px;text-align:left;vertical-align:top;line-height:1.65}
+  .nt-page .tbl th{background:var(--n-blue-bg);color:var(--n-ink);white-space:nowrap}
+  .nt-page .tbl.help th{background:var(--n-orange-bg)}
+  .nt-page .x .tbl.help,.nt-page .x .tbl.wide{min-width:640px}
+  .nt-page .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:0}
+  .nt-page .dot.g{background:#2F9459}.nt-page .dot.y{background:#E2B007}.nt-page .dot.r{background:#D2423F}
+  .nt-page .note{color:var(--n-muted);font-size:.92rem}
+  .nt-page .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0 16px}
+  .nt-page .duo>div{border:2px solid var(--n-tline);border-radius:14px;padding:12px 16px;background:var(--n-paper)}
+  .nt-page .duo>div.good{border-color:var(--n-teal)}
+  .nt-page .duo h4{margin:0 0 6px;font-size:1rem}.nt-page .duo .good h4{color:var(--n-teal)}
+  .nt-page .duo p{margin:4px 0}
+  .nt-page .cite{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--n-blue);color:var(--n-on);font-size:.75rem;font-weight:700;vertical-align:.15em;margin-left:2px}
+  .nt-page .case{background:var(--n-paper)}
+  .nt-page .mock{margin-top:12px}
+  .nt-page .mock figcaption b{color:var(--n-red)}
+  /* ⑧ 手繪圖 */
+  .nt-page .sk{margin:14px 0 18px;padding:12px 12px 6px;background:var(--n-sk-bg);border-radius:14px;border:1.5px solid var(--n-tline)}
+  .nt-page .sk-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .nt-page .sk-canvas{position:relative;min-width:720px}
+  .nt-page .sk-canvas>svg{display:block;width:100%;height:auto}
+  .nt-page .sk-canvas>svg.wires{position:absolute;left:0;top:0;height:100%;pointer-events:none;overflow:visible}
+  .nt-page svg.wires path{fill:none;stroke-linecap:round;filter:url(#nt-rough-l)}
+  .nt-page .sk text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;fill:var(--n-sk-ink)}
+  .nt-page .sk .tb{font-size:23px;font-weight:700}.nt-page .sk .ts{font-size:17px;fill:var(--n-sk-mut)}.nt-page .sk .tm{font-size:18px;paint-order:stroke;stroke:var(--n-sk-bg);stroke-width:6px;stroke-linejoin:round}
+  .nt-page .sk .th{font-family:"Ink Free","Microsoft JhengHei",sans-serif;font-weight:700}
+  .nt-page .sk .fr{fill:var(--n-sk-box);stroke:var(--n-sk-ink);stroke-width:2.6;filter:url(#nt-rough)}
+  .nt-page .sk .fr.off{fill:var(--n-sk-off);stroke:#8C939C}
+  .nt-page .sk .zn{fill:none;stroke:var(--n-sk-zone);stroke-width:2.4;stroke-dasharray:9 7;filter:url(#nt-rough)}
+  .nt-page .sk .lb{fill:var(--n-sk-bg)}
+  .nt-page .sk .ln{fill:none;stroke:var(--n-sk-ink);stroke-width:2.2}
+  .nt-page .sk .ic{fill:none;stroke:var(--n-sk-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nt-page .sk .q{fill:var(--n-sk-q);stroke:#2F6FDB;stroke-width:1.5}
+  .nt-page .sk .soft{fill:var(--n-sk-off);stroke:none}
+  .nt-page .sk .dash{fill:none;stroke:var(--n-sk-mut);stroke-width:1.8;stroke-dasharray:6 5}
+  .nt-page .sk .red{fill:#D63B3B}.nt-page .sk .blue{fill:#2F6FDB}.nt-page .sk .green{fill:#2E9A55}.nt-page .sk .orange{fill:#DD7716}.nt-page .sk .mut{fill:var(--n-sk-mut)}.nt-page .sk .w{fill:#fff}
+  [data-theme="dark"] .nt-page .sk .red{fill:#FF7B78}[data-theme="dark"] .nt-page .sk .blue{fill:#7FAEF2}[data-theme="dark"] .nt-page .sk .green{fill:#6CCB8F}[data-theme="dark"] .nt-page .sk .orange{fill:#F2A65E}
+  .nt-page .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 10px;padding:8px 14px;border:2px solid var(--n-tline);border-radius:12px;font-size:.92rem;color:var(--n-sk-ink)}
+  .nt-page .legend b{font-family:"Ink Free","Microsoft JhengHei",sans-serif;margin-right:4px}
+  .nt-page .legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .nt-page .legend svg{width:44px;height:16px;flex:none;overflow:visible}
+  .nt-page .sk figcaption{font-size:.95rem;color:var(--n-sk-ink);padding:6px 4px 4px}
+.nt-page .sk figcaption .note{display:inline-block;margin-top:10px}
+  .nt-page .sk .hint{display:none;font-size:.85rem;color:var(--n-sk-mut);margin:0 0 6px}
+  .nt-page .nums{list-style:none;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+  .nt-page .nums li{position:relative;padding-left:34px}
+  .nt-page .nums li i{position:absolute;left:0;top:.25em;width:24px;height:24px;border-radius:50%;color:#fff;font:900 .9rem "Ink Free","Microsoft JhengHei",sans-serif;font-style:normal;display:grid;place-items:center}
+  .nt-page .nums li.full{grid-column:1/-1}
+  .nt-page .nums i.b{background:#2F6FDB}.nt-page .nums i.g{background:#2E9A55}.nt-page .nums i.o{background:#DD7716}.nt-page .nums i.r{background:#D63B3B}.nt-page .nums i.k{background:var(--n-sk-ink);color:var(--n-sk-bg)}
+  .nt-page .recap{border:0;background:transparent}
+  .nt-page .recap h2::before{display:none}
+  @media(max-width:860px){.nt-page>header{padding-right:52px}.nt-page .sticky{position:static;transform:none;width:auto;margin:16px 0 4px;display:flex;align-items:center;justify-content:center;gap:4px 16px;flex-wrap:wrap;padding:12px 16px}.nt-page .sticky::before{display:none}.nt-page .sticky .big{font-size:2.6rem}}
+  @media(max-width:760px){
+    .nt-page{--n-sheet:linear-gradient(90deg,transparent 10px,var(--n-margin) 10px 12px,transparent 12px),repeating-linear-gradient(180deg,transparent 0 43px,var(--n-rule) 43px 44px),var(--n-paper)}
+    .nt-page>header::before,.nt-page .lx-meta::before,.nt-page main::before{display:none}
+    .nt-page>header,.nt-page .lx-meta,.nt-page main{margin-left:8px;margin-right:8px}
+    .nt-page>header{margin-top:80px;padding:28px 16px 18px 26px}
+    .nt-page .lx-meta{padding:2px 12px 14px 22px}
+    .nt-page main{padding:14px 14px 40px 24px}
+    .nt-page .two,.nt-page .duo,.nt-page .nums{grid-template-columns:1fr}
+    .nt-page .seg>h2{font-size:1.45rem}
+    .nt-page .ex{padding:30px 14px 12px}.nt-page .nc{padding:24px 14px 10px}
+    .nt-page ol.steps>li{padding-left:44px}
+    .nt-page .sk .hint{display:block}
+  }
+  .nt-page figure.ill{margin:18px auto 22px;max-width:50%}
+  @media (max-width:720px){.nt-page figure.ill{max-width:100%}}
+  .nt-page figure.ill img,.nt-page figure.ill video{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--n-tline);background:var(--n-paper)}
+  .nt-page figure.ill figcaption{margin-top:6px;color:var(--n-muted);font-size:.92rem;text-align:center}
+  .nt-page figure.ill.shot img{border-color:var(--n-code-line)}
+  /* 本課專用（Copilot Customize 工具箱）：市集示意 .cz-mock、分類熱門 .cz-top、本單位常用 .cz-local、目錄樹 .cz-dir、小測驗 .cz-quiz、下一步 .cz-next、參考 .cz-refs */
+  .nt-page .cz-mock{margin:12px 0 16px;padding:12px 14px 10px;background:var(--n-sk-bg);border:2px solid var(--n-tline);border-radius:14px;color:var(--n-sk-ink)}
+  .nt-page .cz-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px;border-bottom:2px dashed var(--n-tline)}
+  .nt-page .cz-tabs span{padding:2px 10px;border:1.5px solid var(--n-tline);border-radius:999px;font-size:.82rem;color:var(--n-sk-mut);background:var(--n-sk-box)}
+  .nt-page .cz-tabs span.on{border-color:var(--n-teal);background:var(--n-teal);color:var(--n-on);font-weight:700}
+  .nt-page .cz-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+  .nt-page .cz-item{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px;border:1.5px solid var(--n-tline);border-radius:10px;background:var(--n-sk-box);min-width:0}
+  .nt-page .cz-item b{font-size:1.02rem}
+  .nt-page .cz-item small{color:var(--n-sk-mut);font-size:.84rem;line-height:1.5;padding-right:78px}
+  .nt-page .cz-ty{align-self:flex-start;padding:0 7px;border:1.5px solid currentColor;border-radius:6px;font-size:.72rem;font-weight:700}
+  .nt-page .cz-ty.mcp{color:var(--n-blue)}.nt-page .cz-ty.plg{color:var(--n-purple)}
+  .nt-page .cz-btn{position:absolute;right:12px;bottom:12px;padding:2px 10px;border-radius:8px;background:var(--n-teal);color:var(--n-on);font-size:.8rem;font-weight:700}
+  .nt-page .cz-btn.alt{background:transparent;color:var(--n-teal);border:1.5px solid var(--n-teal)}
+  .nt-page .cz-mock figcaption{margin:6px 0 0}
+  .nt-page .cz-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 8px}
+  .nt-page .cz-cat{--c:var(--n-blue);border:2px solid var(--c);border-radius:14px;background:var(--n-paper);padding:10px 14px 8px;min-width:0}
+  .nt-page .cz-cat.c-plan{--c:var(--n-blue)}.nt-page .cz-cat.c-build{--c:var(--n-teal)}.nt-page .cz-cat.c-review{--c:var(--n-purple)}.nt-page .cz-cat.c-test{--c:var(--n-orange)}.nt-page .cz-cat.c-ship{--c:var(--n-green)}
+  .nt-page .cz-cat.c-monitor{--c:var(--n-red)}.nt-page .cz-cat.c-design{--c:var(--n-purple)}.nt-page .cz-cat.c-know{--c:var(--n-teal)}.nt-page .cz-cat.c-data{--c:var(--n-blue)}.nt-page .cz-cat.c-comm{--c:var(--n-orange)}
+  .nt-page .cz-cat h4{margin:0 0 6px;color:var(--c);font-size:1.05rem}
+  .nt-page .cz-cat h4 small{margin-left:8px;color:var(--n-muted);font-weight:400;font-size:.82rem}
+  .nt-page .cz-cat ol{margin:0;padding:0 0 0 1.5em}
+  .nt-page .cz-cat li{padding:2px 0;border-bottom:1px dashed var(--n-tline);font-size:.95rem;line-height:1.55}
+  .nt-page .cz-cat li b{font-weight:700}
+  .nt-page .cz-cat li i{float:right;font-style:normal;color:var(--n-muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+  .nt-page .cz-cat li i::before{content:"★ "}
+  .nt-page .cz-cat p{margin:6px 0 0;font-size:.9rem;color:var(--n-muted);line-height:1.6}
+  .nt-page .cz-local{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 8px}
+  .nt-page .cz-tool{border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px;background:var(--n-paper);padding:12px 16px 10px;box-shadow:3px 4px 0 var(--n-shadow);min-width:0}
+  .nt-page .cz-tool h4{margin:0 0 8px;color:var(--n-teal);font-size:1.15rem}
+  .nt-page .cz-tool h4 small{margin-left:8px;padding:0 8px;border:1.5px solid var(--n-tline);border-radius:999px;color:var(--n-muted);font-weight:400;font-size:.78rem;vertical-align:2px}
+  .nt-page .cz-tool dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+  .nt-page .cz-tool dt{font-weight:700;color:var(--n-ink);font-size:.88rem;white-space:nowrap;padding-top:1px}
+  .nt-page .cz-tool dd{margin:0;font-size:.93rem;line-height:1.65;min-width:0;overflow-wrap:anywhere}
+  .nt-page .cz-tool.warn{border-color:var(--n-red)}
+  .nt-page .cz-tool.warn h4{color:var(--n-red)}
+  .nt-page .cz-tool.warn h4 small{border-color:var(--n-red);color:var(--n-red);font-weight:700}
+  .nt-page .cz-tool .warn-t{color:var(--n-red)}
+  .nt-page .cz-dir pre{margin:8px 0 12px;padding:10px 14px;background:var(--n-code-bg);border:1.5px solid var(--n-code-line);border-radius:10px;font-size:.88rem;line-height:1.6;overflow-x:auto;color:var(--n-ink)}
+  .nt-page ol.cz-quiz{margin:8px 0 12px;padding-left:1.6em}
+  .nt-page ol.cz-quiz li{margin:0 0 8px;line-height:1.7}
+  .nt-page ol.cz-quiz li span{display:block;color:var(--n-muted);font-size:.92rem}
+  .nt-page .cz-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+  .nt-page .cz-next a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:2.4px solid var(--n-ink);border-radius:14px 18px 12px 16px;background:var(--n-paper);color:var(--n-ink);text-decoration:none;box-shadow:3px 4px 0 var(--n-shadow)}
+  .nt-page .cz-next a:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--n-shadow);border-color:var(--n-teal)}
+  .nt-page .cz-next a:focus-visible{outline:3px solid var(--n-orange);outline-offset:2px}
+  .nt-page .cz-next small{color:var(--n-red);font-weight:700;font-size:.85rem}
+  .nt-page .cz-next b{color:var(--n-teal);font-size:1.08rem}
+  .nt-page .cz-next span{color:var(--n-muted);font-size:.92rem;line-height:1.6}
+  .nt-page ol.cz-refs{margin:8px 0;padding-left:1.6em}
+  .nt-page ol.cz-refs li{margin:0 0 6px;line-height:1.7;overflow-wrap:anywhere}
+  @media(max-width:760px){.nt-page .cz-top,.nt-page .cz-next,.nt-page .cz-items,.nt-page .cz-local{grid-template-columns:1fr}.nt-page .cz-tool dl{grid-template-columns:1fr;gap:2px}.nt-page .cz-tool dd{margin-bottom:6px}}
+  .tbl th.mac-nw{white-space:nowrap}.tbl tr td:first-child>b{white-space:nowrap}
+</style>
+</head>
+<body class="nt-page">
+  <button type="button" class="st-btn" aria-controls="side-toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目錄</button>
+  <nav class="side-toc" id="side-toc" aria-label="本課目錄">
+    <p class="st-h kai">目錄<small>50 分</small></p>
+    <ol>
+      <li><a href="#top"><b class="hand">↑</b><span>開頭</span></a></li>
+      <li><a href="#goal"><b class="hand">★</b><span>學完你會</span><em>2 分</em></a></li>
+      <li><a href="#s1"><b class="hand">1</b><span>設計理念：7 種工具</span><em>10 分</em></a><a class="sub" href="#pick">怎麼選：一張判斷表</a><a class="sub" href="#ex1">練習 1　配對題</a></li>
+      <li><a href="#s2"><b class="hand">2</b><span>市集分類與熱門前 5</span><em>15 分</em></a><a class="sub" href="#top5">10 類熱門前 5</a><a class="sub" href="#local4">本單位常用 4 工具</a><a class="sub" href="#ex2">練習 2　找出你的 3 個工具</a></li>
+      <li><a href="#s3"><b class="hand">3</b><span>怎麼找到需要的工具</span><em>8 分</em></a><a class="sub" href="#safe">安裝前 5 個檢查</a></li>
+      <li><a href="#s4"><b class="hand">4</b><span>自己做工具</span><em>12 分</em></a><a class="sub" href="#mk-skill">做一個 Skill</a><a class="sub" href="#mk-plugin">打包成 Plugin</a><a class="sub" href="#ex3">練習 3　做你的第一個 Skill</a></li>
+      <li class="st-gap"><a href="#faq"><b class="hand">?</b><span>常見問題</span><em>查表</em></a></li>
+      <li><a href="#check"><b class="hand">☑</b><span>自我檢核</span><em>3 分</em></a></li>
+      <li><a href="#recap"><b class="hand">✓</b><span>重點回顧與下一步</span></a></li>
+      <li><a href="#refs"><b class="hand">§</b><span>參考資料</span></a></li>
+    </ol>
+  </nav>
+  <header id="top">
+    <p class="kick">第 3 級 · 進階 · 自學</p>
+    <h1 class="kai">Copilot<br>Customize 工具箱</h1>
+    <p class="sub">4 段，先懂 Copilot 可以「裝」哪 7 種工具、各管什麼，再看市集 10 個分類的熱門工具，學會自己找、安全地裝，最後自己做一個。</p>
+    <p class="sum"><span class="tag">一句話</span>Customize 就是幫 Copilot <span class="mk">加規則、加技能、加連線</span>：常講的話寫成規則，常做的事做成 Skill，要連外部系統就裝 MCP。</p>
+    <aside class="sticky" aria-label="本課長度"><b class="hand">本課長度</b><span class="big hand">50<small>分</small></span><span>4 段 · 3 個練習</span></aside>
+  </header>
+  <main>
+    <section class="seg" id="goal">
+      <h2 class="kai"><span class="sn hand">★</span><span class="tt">學完你會</span><small class="tm">2 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>不用背工具名稱，只要知道<span class="mk">遇到什麼需求，該去哪一類找</span>。</p>
+      <ul class="checks ok">
+        <li>說得出 7 種工具（Instructions、Prompt、Agent、Skill、MCP、Hook、Plugin）各管什麼、什麼時候用。</li>
+        <li>看懂 Customize 市集：10 個分類頁籤、Connect 和 Install 兩種按鈕的差別。</li>
+        <li>用 4 個入口找到工具，安裝前做 5 個檢查。</li>
+        <li>自己寫一個 Skill，知道怎麼打包成 Plugin 分享給同事。</li>
+      </ul>
+      <div class="nc blue">
+        <h3>先認識 3 個詞</h3>
+        <ul>
+          <li><b>Customize（自訂）</b>：Copilot app 左邊選單的一頁，可以瀏覽、安裝、管理所有擴充工具。</li>
+          <li><b>上下文</b>：AI 在一個對話裡「看得到的所有內容」。工具裝越多、規則寫越長，佔掉的上下文越多。</li>
+          <li><b>市集（Marketplace）</b>：放工具的貨架。Copilot 內建一個叫 awesome-copilot 的市集，公司也可以自己開一個。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seg" id="s1">
+      <h2 class="kai"><span class="sn hand">1</span><span class="tt">設計理念：7 種工具</span><small class="tm">第 1 段 · 10 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>Copilot 很聰明，但<span class="mk">不認識你的公司、你的習慣、你的系統</span>；Customize 就是把這些「告訴它」或「接給它」。</p>
+
+      <h3 class="ph"><i>看</i>7 種工具一張表</h3>
+      <div class="x"><table class="tbl wide">
+        <tr><th>工具</th><th>它是什麼</th><th>什麼時候載入</th><th>放哪裡（例）</th></tr>
+        <tr><td><b>Instructions</b><br>規則</td><td>一份「每次都要遵守」的說明，例如用繁體中文、程式風格。</td><td>每次對話<b>自動</b>載入</td><td><code>.github/copilot-instructions.md</code>、<code>AGENTS.md</code></td></tr>
+        <tr><td><b>Prompt file</b><br>提示詞檔</td><td>存起來的固定提示詞，打 <code>/名稱</code> 叫出來。</td><td>你<b>手動</b>叫用</td><td><code>.github/prompts/*.prompt.md</code></td></tr>
+        <tr><td><b>Custom agent</b><br>自訂角色</td><td>一個有專長、有限定工具的 AI 角色，例如「審稿員」。</td><td>你<b>選</b>它，或主 AI 派工給它</td><td><code>.github/agents/*.agent.md</code></td></tr>
+        <tr><td><b>Skill</b><br>技能</td><td>一套做事方法：步驟、範本、腳本放在一個資料夾。</td><td><b>需要時</b>才載入（看說明決定）</td><td><code>.github/skills/名稱/SKILL.md</code></td></tr>
+        <tr><td><b>MCP server</b><br>連線</td><td>讓 AI 連上外部系統：資料庫、GitHub、Figma、瀏覽器…</td><td>啟動後提供工具，AI 自己決定用不用</td><td><code>.mcp.json</code>、<code>~/.copilot/mcp-config.json</code></td></tr>
+        <tr><td><b>Hook</b><br>關卡</td><td>在固定時間點<b>一定會跑</b>的程式，例如存檔前檢查。</td><td>事件發生時<b>強制</b>執行</td><td><code>.github/hooks/*.json</code></td></tr>
+        <tr><td><b>Plugin</b><br>套件</td><td>把上面幾種打包在一起，一鍵安裝、一起更新。</td><td>依裡面裝了什麼而定</td><td>從市集安裝</td></tr>
+      </table></div>
+      <p class="note">整理自 GitHub 官方〈Customization cheat sheet〉與〈Comparing customizations〉，見文末參考資料 1、2。VS Code 已把 Prompt file 標為舊做法，建議改用 Skill（參考資料 9）。</p>
+
+      <div class="duo">
+        <div><h4>設計理念 ①：用到才載入</h4><p>Skill 平常只讓 AI 看到「名稱＋一句說明」，真的需要時才讀全文。</p><p>所以可以裝很多 Skill，不會一開始就塞爆上下文。官方叫它 <b>progressive disclosure（逐步揭露）</b>。</p></div>
+        <div class="good"><h4>設計理念 ②：規則不等於強制</h4><p>Instructions 寫「不准刪檔」，AI 大多會遵守，但<b>不保證</b>。</p><p>一定要做到的事（例如提交前跑檢查），要用 <b>Hook</b> 寫成程式強制執行。</p></div>
+      </div>
+
+      <div class="nc green">
+        <h3>本課講師正在用的例子</h3>
+        <ul>
+          <li><b>Skill</b>：<code>/kb</code> 查公司知識庫再回答；<code>write-as-me</code> 用我的語氣擬 mail。</li>
+          <li><b>MCP</b>：DBHub 連資料庫查資料；MongoDB 連工作看板。</li>
+          <li><b>Instructions</b>：「我是新手，說明儘量簡單清楚」，每個對話自動帶上。</li>
+        </ul>
+      </div>
+
+      <h3 class="ph" id="pick"><i>選</i>怎麼選：一張判斷表</h3>
+      <div class="x"><table class="tbl wide">
+        <tr><th>你想要……</th><th>用這個</th><th>例子</th></tr>
+        <tr><td>每次都要遵守的習慣</td><td><b>Instructions</b></td><td>回答用繁體中文、表格優先、程式碼要加註解。</td></tr>
+        <tr><td>一套固定的做事步驟，偶爾才用</td><td><b>Skill</b></td><td>做月報：讀資料 → 套範本 → 轉 PDF。</td></tr>
+        <tr><td>一個專門角色，只能用特定工具</td><td><b>Custom agent</b></td><td>「審稿員」只能讀檔、不能改檔。</td></tr>
+        <tr><td>連到外部系統拿資料、做動作</td><td><b>MCP server</b></td><td>查資料庫、開 GitHub issue、操作瀏覽器。</td></tr>
+        <tr><td>某件事<b>絕對</b>要發生或絕對不能發生</td><td><b>Hook</b></td><td>每次改完程式自動跑格式檢查。</td></tr>
+        <tr><td>把上面一整組分享給同事</td><td><b>Plugin</b></td><td>「部門報告包」＝3 個 Skill＋1 個審稿 agent。</td></tr>
+      </table></div>
+
+      <div class="ex" id="ex1">
+        <h3><span class="no hand">練習<b>1</b></span>配對題：該用哪一種？</h3>
+        <ol>
+          <li>希望 AI 每次回答都附上資料來源。</li>
+          <li>每月要做一次「客訴統計簡報」，步驟固定。</li>
+          <li>想讓 AI 直接查 Jira 上的工作單。</li>
+          <li>AI 改完程式後，一定要自動跑單元測試。</li>
+        </ol>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>1. Instructions：每次都要遵守的習慣。</p><p>2. Skill：固定步驟、偶爾才用，用到才載入。</p><p>3. MCP server：要連外部系統（可在市集 Plan 類找 Atlassian）。</p><p>4. Hook：「一定要」的事用程式強制，不能只靠規則。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s2">
+      <h2 class="kai"><span class="sn hand">2</span><span class="tt">市集分類與熱門前 5</span><small class="tm">第 2 段 · 15 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>市集照<span class="mk">軟體開發的流程</span>分成 10 類：先規劃、再開發、審查、測試、上線、監控，另外還有設計、知識、資料、溝通。</p>
+
+      <h3 class="ph"><i>看</i>Customize 市集長這樣</h3>
+      <figure class="cz-mock" aria-labelledby="mock-cap">
+        <div class="cz-tabs" aria-hidden="true"><span class="on">All</span><span>Plan</span><span>Build</span><span>Review</span><span>Test</span><span>Ship</span><span>Monitor</span><span>Design</span><span>Knowledge</span><span>Data</span><span>Communication</span></div>
+        <div class="cz-items">
+          <div class="cz-item"><span class="cz-ty mcp">MCP Server</span><b>Cloudflare</b><small>GitHub verified · 連 Cloudflare 服務</small><span class="cz-btn">Connect</span></div>
+          <div class="cz-item"><span class="cz-ty mcp">MCP Server</span><b>Semgrep</b><small>GitHub verified · 掃程式碼漏洞</small><span class="cz-btn">Connect</span></div>
+          <div class="cz-item"><span class="cz-ty plg">Plugin</span><b>agent-council</b><small>多個 agent 一起討論</small><span class="cz-btn alt">Install</span></div>
+          <div class="cz-item"><span class="cz-ty plg">Plugin</span><b>ai-ready</b><small>檢查專案是否適合 AI 協作</small><span class="cz-btn alt">Install</span></div>
+        </div>
+        <figcaption id="mock-cap" class="note">示意圖，依 Copilot app Customize 頁重畫。上排是分類頁籤；每張卡左上角標類型。</figcaption>
+      </figure>
+
+      <div class="duo">
+        <div><h4>Connect（連線）</h4><p>GitHub 驗證過的 MCP 服務。按下去會要你登入那個服務的帳號，例如 Slack、Cloudflare。</p></div>
+        <div class="good"><h4>Install（安裝）</h4><p>其他 Plugin 和 MCP server。按下去把檔案裝到你的電腦，裡面可能有 Skill、agent、MCP。</p></div>
+      </div>
+
+      <div class="nc purple">
+        <h3>熱門排名怎麼來的（請先看）</h3>
+        <ul>
+          <li><b>依據</b>：GitHub 星星數（stars），<b>資料日期 2026-12-08</b>。市集本身<b>沒有公開安裝次數</b>，所以用星星數代替。</li>
+          <li><b>範圍</b>：GitHub MCP Registry 1,141 個 MCP server ＋ awesome-copilot 等市集 215 個 Plugin。</li>
+          <li><b>分類是本課自行歸類</b>：官方沒有公布每個工具屬於哪一類，本課依工具用途歸到 10 類，可能和 app 畫面不完全一樣。</li>
+          <li>已排除遊戲引擎、特定國家法規、加密貨幣類工具。Azure 和 Fabric 放在同一個 repo（microsoft/mcp），所以星星數相同。</li>
+          <li>Slack、Cloudflare、Semgrep 這類 <b>GitHub verified 連線</b>不在 Registry、沒有星星數，所以沒列入排名。</li>
+        </ul>
+      </div>
+
+      <h3 class="ph" id="top5"><i>看</i>10 類熱門前 5（＊＝Plugin，其他是 MCP server）</h3>
+      <div class="cz-top">
+        <div class="cz-cat c-plan"><h4>Plan 規劃<small>工作單、專案、待辦</small></h4><ol>
+          <li><b>Notion</b><i>4,742</i></li><li><b>Azure DevOps</b><i>2,108</i></li><li><b>Atlassian Rovo</b><i>1,208</i></li><li><b>Todoist</b><i>570</i></li><li><b>monday.com</b><i>440</i></li></ol>
+          <p>例：叫 AI 直接讀 Jira 單、開新任務。</p></div>
+        <div class="cz-cat c-build"><h4>Build 開發<small>寫程式、操作電腦</small></h4><ol>
+          <li><b>GitHub</b><i>35,055</i></li><li><b>Serena</b><i>32,040</i></li><li><b>modern-web-guidance＊</b><i>29,585</i></li><li><b>Desktop Commander</b><i>10,564</i></li><li><b>dotnet＊</b><i>6,500</i></li></ol>
+          <p>例：叫 AI 開 PR、看 issue、理解大型程式。</p></div>
+        <div class="cz-cat c-review"><h4>Review 審查<small>程式品質、資安</small></h4><ol>
+          <li><b>MegaLinter＊</b><i>2,670</i></li><li><b>SonarQube</b><i>698</i></li><li><b>CrowdStrike Falcon</b><i>291</i></li><li><b>SQL Server Rules</b><i>243</i></li><li><b>Sonatype</b><i>72</i></li></ol>
+          <p>例：改完程式自動跑品質掃描。</p></div>
+        <div class="cz-cat c-test"><h4>Test 測試<small>自動操作網頁、API</small></h4><ol>
+          <li><b>Chrome DevTools</b><i>61,749</i></li><li><b>Playwright</b><i>40,696</i></li><li><b>Skyvern</b><i>23,628</i></li><li><b>dotnet-test＊</b><i>6,500</i></li><li><b>Postman</b><i>337</i></li></ol>
+          <p>例：叫 AI 打開網頁、點按鈕、截圖檢查。</p></div>
+        <div class="cz-cat c-ship"><h4>Ship 上線<small>雲端、部署</small></h4><ol>
+          <li><b>Azure</b><i>3,920</i></li><li><b>AWS（aws-core＊）</b><i>3,783</i></li><li><b>Supabase</b><i>3,038</i></li><li><b>Terraform</b><i>1,564</i></li><li><b>WinApp CLI＊</b><i>1,410</i></li></ol>
+          <p>例：叫 AI 查雲端資源、寫部署設定。</p></div>
+        <div class="cz-cat c-monitor"><h4>Monitor 監控<small>系統狀態、錯誤</small></h4><ol>
+          <li><b>Netdata</b><i>81,814</i></li><li><b>dotnet-diag＊</b><i>6,500</i></li><li><b>Sentry</b><i>989</i></li><li><b>Dynatrace</b><i>191</i></li><li><b>Logfire</b><i>161</i></li></ol>
+          <p>例：問 AI「昨晚錯誤為什麼變多」。</p></div>
+        <div class="cz-cat c-design"><h4>Design 設計<small>畫圖、介面</small></h4><ol>
+          <li><b>draw.io</b><i>5,954</i></li><li><b>Appllama</b><i>5,858</i></li><li><b>Figma</b><i>2,489</i></li><li><b>TerraVision</b><i>1,705</i></li><li><b>Feima Design</b><i>1,240</i></li></ol>
+          <p>例：一句話叫 AI 畫流程圖。</p></div>
+        <div class="cz-cat c-know"><h4>Knowledge 知識<small>文件、記憶</small></h4><ol>
+          <li><b>MarkItDown</b><i>200,262</i></li><li><b>Context7</b><i>66,053</i></li><li><b>Anarlog＊</b><i>10,092</i></li><li><b>Basic Memory</b><i>4,875</i></li><li><b>Memanto</b><i>2,510</i></li></ol>
+          <p>例：把 Word、PDF 轉成 AI 讀得懂的文字。</p></div>
+        <div class="cz-cat c-data"><h4>Data 資料<small>資料庫、網頁擷取</small></h4><ol>
+          <li><b>Apify</b><i>19,717</i></li><li><b>Firecrawl</b><i>8,016</i></li><li><b>DBHub</b><i>4,084</i></li><li><b>Microsoft Fabric</b><i>3,920</i></li><li><b>Bright Data</b><i>2,803</i></li></ol>
+          <p>例：用中文問資料庫，AI 自己寫 SQL。</p></div>
+        <div class="cz-cat c-comm"><h4>Communication 溝通<small>信件、訊息</small></h4><ol>
+          <li><b>WorkIQ＊</b><i>1,075</i></li><li><b>Zapier</b><i>469</i></li><li><b>Nitrosend</b><i>171</i></li><li><b>LMCP</b><i>85</i></li><li><b>Telegram（非官方）</b><i>77</i></li></ol>
+          <p>例：叫 AI 整理 Outlook、Teams 的訊息。</p></div>
+      </div>
+      <p class="note">數字是 GitHub stars（2026-12-08）。同一個 repo 底下有很多工具時（例如 dotnet 系列），星星數是整個 repo 的，不代表單一工具。星星多＝很多人關注，不等於適合你的工作。</p>
+
+      <h3 class="ph" id="local4"><i>用</i>本單位常用 4 個工具（必學）</h3>
+      <p>熱門榜是全世界的排名。下面 4 個是<b>我們單位每天在用</b>的工具，不管排第幾都要會。都是 MCP server，設定方式在第 1 段的表格（<code>~/.copilot/mcp-config.json</code>）。</p>
+      <div class="cz-local">
+        <article class="cz-tool">
+          <h4>DBHub<small>Data · 資料庫</small></h4>
+          <dl>
+            <dt>是什麼</dt><dd>用中文問資料庫，AI 自己寫 SQL 去查。官方版 <a href="https://github.com/bytebase/dbhub">bytebase/dbhub</a>（4,084★）支援 PostgreSQL、MySQL、SQL Server、Oracle、SQLite 等，<b>不支援 Informix</b>，所以本單位用的是<b>自建的 Informix 版</b>，在 Copilot 裡一樣叫 dbhub。</dd>
+            <dt>何時用</dt><dd>查線上業務資料（例如代碼表、門號狀態）、確認某張表有哪些欄位。</dd>
+            <dt>怎麼接</dt><dd>本單位版本：向管理者拿設定檔，加進 mcp-config.json。官方版：<code>npx @bytebase/dbhub@latest --dsn "連線字串"</code>。</dd>
+            <dt>注意</dt><dd>它有 <code>execute</code>（可寫入）工具，<b>線上庫只准查、不准改</b>；查大表一定限筆數（Informix 用 <code>FIRST 10</code>）；帳密不要寫進 repo。</dd>
+          </dl>
+        </article>
+        <article class="cz-tool">
+          <h4>MongoDB<small>Data · 資料庫</small></h4>
+          <dl>
+            <dt>是什麼</dt><dd>MongoDB 官方的 MCP（<a href="https://github.com/mongodb-js/mongodb-mcp-server">mongodb-js/mongodb-mcp-server</a>，1,170★）。讓 AI 列出集合、看欄位、查資料。</dd>
+            <dt>何時用</dt><dd>本單位的知識庫、工作看板資料都放在本機 MongoDB，想直接問「某任務現在什麼狀態」時用。</dd>
+            <dt>怎麼接</dt><dd><code>npx -y mongodb-mcp-server@latest --readOnly</code>，連線字串放在環境變數 <code>MDB_MCP_CONNECTION_STRING</code>。</dd>
+            <dt>注意</dt><dd><b>一定加 <code>--readOnly</code></b>，避免 AI 誤刪資料；連線字串含帳密，只放環境變數。</dd>
+          </dl>
+        </article>
+        <article class="cz-tool">
+          <h4>Playwright<small>Test · 操作網頁</small></h4>
+          <dl>
+            <dt>是什麼</dt><dd>微軟官方（<a href="https://github.com/microsoft/playwright-mcp">microsoft/playwright-mcp</a>，40,696★）。讓 AI 開瀏覽器、點按鈕、填表、截圖。</dd>
+            <dt>何時用</dt><dd>網頁改版後叫 AI 打開檢查、截桌機／手機畫面；重複的網頁操作。本課的截圖就是這樣做的。</dd>
+            <dt>怎麼接</dt><dd><code>npx -y @playwright/mcp@latest</code>；要用 Edge 加 <code>--browser msedge</code>。</dd>
+            <dt>注意</dt><dd>它會<b>真的按下送出</b>，正式系統請用測試帳號；不要叫它幫你輸入密碼；想每次都用乾淨瀏覽器加 <code>--isolated</code>。</dd>
+          </dl>
+        </article>
+        <article class="cz-tool warn">
+          <h4>NotebookLM<small>Knowledge · 非官方</small></h4>
+          <dl>
+            <dt>是什麼</dt><dd>讓 AI 去問你在 Google NotebookLM 建好的筆記本，回答附出處。<b>不是 Google 官方工具</b>，是第三方作者做的（<a href="https://github.com/PleasePrompto/notebooklm-mcp">PleasePrompto/notebooklm-mcp</a>，3,453★）。</dd>
+            <dt>何時用</dt><dd>已經把規格書、會議資料放進 NotebookLM，想讓 AI 寫東西時引用裡面的內容。</dd>
+            <dt>怎麼接</dt><dd><code>npx -y notebooklm-mcp@latest</code>；第一次會開 Chrome 讓你登入 Google，之後沿用這個登入。</dd>
+            <dt>注意</dt><dd><b class="warn-t">帳號風險：</b>它是<b>用程式模擬人操作瀏覽器</b>，不是官方 API，Google 有可能把帳號判定為異常而限制。請用<b>專用帳號</b>、不要用主要帳號；登入資料存在本機 Chrome 設定檔，別人拿到電腦就能用；<b>機密資料不要放進 NotebookLM</b>。</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="note">星星數同樣取於 2026-12-08。本單位自建的 Informix 版 dbhub 沒有公開在 GitHub。</p>
+
+      <div class="ex" id="ex2">
+        <h3><span class="no hand">練習<b>2</b></span>找出你的 3 個工具</h3>
+        <ul class="checks">
+          <li>寫下你這週最花時間的 3 件事，例如「整理會議記錄」「查資料庫」「做簡報」。</li>
+          <li>每件事對到上面一個分類。</li>
+          <li>打開 Customize，點那個分類頁籤，找一個看起來合用的工具，記下名字（先不要裝）。</li>
+        </ul>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>整理會議記錄 → Knowledge（MarkItDown 把檔案轉文字）或 Communication（WorkIQ 讀 Teams）。</p><p>查資料庫 → Data（本單位用 dbhub 查 Informix、MongoDB 查知識庫）。</p><p>做簡報、畫圖 → Design（draw.io）。</p><p>找到後先別急著裝，第 3 段教你裝之前要檢查什麼。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="s3">
+      <h2 class="kai"><span class="sn hand">3</span><span class="tt">怎麼找到需要的工具</span><small class="tm">第 3 段 · 8 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>先<span class="mk">用需求找，不要用名字找</span>；找到後做完 5 個檢查再裝。</p>
+
+      <h3 class="ph"><i>看</i>4 個入口</h3>
+      <div class="x"><table class="tbl wide">
+        <tr><th>入口</th><th>怎麼用</th><th>適合</th></tr>
+        <tr><td><b>① App 的 Customize 頁</b></td><td>點分類頁籤、打關鍵字搜尋；勾 <b>GitHub verified</b> 只看驗證過的；切到 <b>Installed</b> 看已裝的。</td><td>最直覺，新手先用這個。</td></tr>
+        <tr><td><b>② 直接問 AI</b></td><td>在對話打 <code>/af 我想……</code>（Agent Finder），或用下面的提示詞，讓 AI 幫你找、幫你比較。</td><td>不知道關鍵字時。</td></tr>
+        <tr><td><b>③ 指令（CLI）</b></td><td><code>copilot plugin marketplace browse awesome-copilot</code> 看市集；對話中打 <code>/mcp</code> 看已連的 MCP；<code>gh skill search 關鍵字</code> 找 Skill。</td><td>習慣打指令的人。</td></tr>
+        <tr><td><b>④ 網站</b></td><td><a href="https://github.com/mcp">github.com/mcp</a>（MCP 目錄）、<a href="https://awesome-copilot.github.com/">awesome-copilot</a>（Plugin、Skill、agent 大全）。</td><td>想先看說明、比較星星數。</td></tr>
+      </table></div>
+
+      <div class="prompt"><div class="prompt-h"><b>可以直接問 AI</b><small>把【】換成你的內容</small></div><pre>我想讓 Copilot 幫我【這件事，例：每週整理 Teams 會議記錄成週報】。
+請幫我在 Copilot Customize 市集找 3 個合適的工具（MCP server、Plugin 或 Skill），每個列出：
+1. 名稱和類型、它能做什麼
+2. 是不是 GitHub verified、GitHub 星星數、最近更新日期
+3. 需要哪些權限、會不會碰到公司資料
+4. 你推薦哪一個，為什麼
+不確定的資訊請標「待確認」，不要猜。</pre></div>
+
+      <h3 class="ph" id="safe"><i>查</i>安裝前 5 個檢查</h3>
+      <ol class="steps">
+        <li><b>是誰做的？</b>官方（GitHub、Microsoft、該服務原廠）或有 GitHub verified 標記的優先。</li>
+        <li><b>有人在用、有人在修嗎？</b>看星星數和<b>最近更新日期</b>；一年沒更新的要小心。</li>
+        <li><b>授權可以用嗎？</b>看 License（MIT、Apache 通常沒問題；沒寫授權的先問）。</li>
+        <li><b>要什麼權限？</b>能不能刪檔、跑指令、連網路？Skill 裡如果預先允許跑 shell，只裝你信任的。</li>
+        <li><b>會碰到公司資料嗎？</b>資料會不會傳到外部服務？碰到客戶資料、個資的，先問資安窗口。</li>
+      </ol>
+      <div class="nc orange">
+        <h3>裝錯了怎麼辦</h3>
+        <ul>
+          <li>Customize 切到 <b>Installed</b>，找到它，停用或移除。</li>
+          <li>指令：<code>copilot plugin uninstall 名稱</code>；MCP 在對話打 <code>/mcp</code> 管理。</li>
+          <li>工具裝太多會佔上下文，<b>用不到的就關掉</b>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seg" id="s4">
+      <h2 class="kai"><span class="sn hand">4</span><span class="tt">自己做工具</span><small class="tm">第 4 段 · 12 分</small></h2>
+      <p class="sum"><span class="tag">一句話</span>你<span class="mk">對 AI 講過 3 次以上的事</span>，就值得做成工具：習慣寫成 Instructions，做法寫成 Skill，要分享就打包成 Plugin。</p>
+
+      <div class="flow" aria-label="由簡到難">
+        <div class="st"><b>Instructions</b><small>一個檔，寫規則</small></div><span class="ar" aria-hidden="true">→</span>
+        <div class="st"><b>Skill</b><small>一個資料夾，寫做法</small></div><span class="ar" aria-hidden="true">→</span>
+        <div class="st"><b>Custom agent</b><small>一個檔，定角色</small></div><span class="ar" aria-hidden="true">→</span>
+        <div class="st"><b>Plugin</b><small>打包分享</small></div>
+      </div>
+
+      <h3 class="ph"><i>做</i>① Instructions：最簡單，一個檔</h3>
+      <p>在專案根目錄建 <code>AGENTS.md</code>（或 <code>.github/copilot-instructions.md</code>），寫幾條規則就好，不用特別格式。</p>
+      <div class="prompt"><div class="prompt-h"><b>AGENTS.md 範例</b><small>改成你的規則</small></div><pre class="cmd"># 工作規則
+- 一律用繁體中文、台灣用語回答。
+- 先講結論，再分點說明；能用表格就用表格。
+- 不確定的事寫「待確認」，不要猜。
+- 改檔案前先備份。</pre></div>
+
+      <h3 class="ph" id="mk-skill"><i>做</i>② Skill：一個資料夾＋一個 SKILL.md</h3>
+      <div class="cz-dir" aria-label="Skill 資料夾結構"><pre>.github/skills/
+└─ weekly-report/        ← 資料夾名稱 = name
+   ├─ SKILL.md           ← 必要：說明＋步驟
+   ├─ references/        ← 選用：範本、參考資料
+   └─ scripts/           ← 選用：要跑的程式</pre></div>
+      <div class="prompt"><div class="prompt-h"><b>SKILL.md 範例</b><small>上面 --- 之間是給 AI 看的「名片」</small></div><pre class="cmd">---
+name: weekly-report
+description: 把本週工作清單整理成部門週報。使用者說「做週報」「整理本週進度」時使用。
+---
+# 週報產生
+
+1. 讀使用者給的工作清單（或看板匯出檔）。
+2. 依「完成／進行中／卡關」分三段，每項一行。
+3. 卡關項目寫原因和需要誰協助。
+4. 開頭放 3 行摘要，結尾放「下週重點」。
+5. 數字和人名只用資料裡有的，沒有就寫「待補」。</pre></div>
+      <div class="nc purple">
+        <h3>SKILL.md 的 3 條規則</h3>
+        <ul>
+          <li><b>name</b>：小寫英文、數字、連字號，最多 64 字元，<b>要和資料夾名稱一樣</b>。</li>
+          <li><b>description</b>：寫「做什麼＋什麼時候用」，最多 1,024 字元。AI 就是看這句決定要不要用，<b>寫得越具體越好</b>。</li>
+          <li>全文建議 500 行以內；太長就把細節拆到 <code>references/</code>。可以用 <code>skills-ref validate ./weekly-report</code> 檢查格式。</li>
+        </ul>
+      </div>
+      <p class="note">Skill 也可以放個人資料夾 <code>~/.copilot/skills/</code>，所有專案都能用。規格見參考資料 5、10。</p>
+
+      <h3 class="ph"><i>做</i>③ Custom agent：定一個角色</h3>
+      <div class="prompt"><div class="prompt-h"><b>reviewer.agent.md 範例</b><small>放在 .github/agents/；tools 限定能用的工具</small></div><pre class="cmd">---
+name: reviewer
+description: 審稿員。檢查文件的錯字、數字前後是否一致、結論有沒有佐證。只讀不改。
+tools: ["read", "search"]
+---
+你是審稿員。只回報問題清單，每條寫：位置、問題、建議改法。
+不要直接修改檔案。</pre></div>
+
+      <h3 class="ph" id="mk-plugin"><i>做</i>④ Plugin：打包分享給同事</h3>
+      <div class="cz-dir" aria-label="Plugin 資料夾結構"><pre>my-team-kit/
+├─ plugin.json           ← 必要：名稱、說明、版本
+├─ skills/
+│  └─ weekly-report/SKILL.md
+└─ agents/
+   └─ reviewer.agent.md</pre></div>
+      <div class="prompt"><div class="prompt-h"><b>plugin.json 範例</b><small>格式參考 awesome-copilot 市集</small></div><pre class="cmd">{
+  "name": "my-team-kit",
+  "description": "部門常用工具包：週報 Skill＋審稿 agent",
+  "version": "1.0.0",
+  "author": { "name": "你的名字" },
+  "license": "MIT",
+  "keywords": ["report", "review"]
+}</pre></div>
+      <ol class="steps">
+        <li><b>自己先試</b>：<code>copilot plugin install ./my-team-kit</code>，再用 <code>copilot plugin list</code> 確認有裝到。</li>
+        <li><b>開一個公司內部市集</b>：建一個 repo，放 <code>.github/plugin/marketplace.json</code> 列出你的 Plugin（可用 GitHub 的 plugin-marketplace-starter 範本）。</li>
+        <li><b>同事加入市集</b>：<code>copilot plugin marketplace add 你的帳號/repo名稱</code>，之後就能在市集裡看到、安裝。</li>
+        <li><b>只分享 Skill</b> 也可以：<code>gh skill publish</code> 檢查格式並發布到 GitHub repo。</li>
+      </ol>
+
+      <div class="nc green">
+        <h3>偷懶的做法：讓工具幫你寫</h3>
+        <ul>
+          <li><b>VS Code</b>：命令面板 <b>Chat: New Custom Agent</b>；<b>Chat: Open Customizations</b> 裡按 <b>New Skill</b>。</li>
+          <li><b>Copilot CLI</b>：打 <code>/agent</code> 再按 <code>N</code>，用一句話描述，它幫你產生 agent 檔。</li>
+          <li><b>直接請 AI</b>：用下面的提示詞，把你常做的事變成 Skill。</li>
+        </ul>
+      </div>
+      <div class="prompt"><div class="prompt-h"><b>請 AI 幫你做 Skill</b><small>把【】換成你的內容</small></div><pre>我常常請你做這件事：【例：把會議錄音逐字稿整理成會議記錄】。
+平常我會這樣交代：【貼一次你平常打的指令】。
+請幫我做成一個 Copilot Skill：
+1. 放在 ~/.copilot/skills/【英文小寫名稱】/SKILL.md
+2. description 寫清楚「做什麼＋我說哪些話時要用」
+3. 步驟用編號寫，每步一件事；不確定的寫「待確認」
+做好後，給我一句測試用的話，讓我確認它會被叫起來。</pre></div>
+
+      <div class="ex" id="ex3">
+        <h3><span class="no hand">練習<b>3</b></span>做你的第一個 Skill</h3>
+        <ul class="checks">
+          <li>挑一件你上週對 AI 講過 3 次以上的事。</li>
+          <li>用上面的提示詞請 AI 做成 Skill。</li>
+          <li>開一個<b>新對話</b>，用平常的說法提出需求，看 AI 有沒有自動用上這個 Skill。</li>
+        </ul>
+        <details class="ref"><summary>參考答案（做完再點開）</summary>
+          <div class="ref-b"><p>成功時，AI 會說它載入了你的 Skill，並照你寫的步驟做。</p><p>沒被叫起來：通常是 <b>description 寫得太模糊</b>。把你常說的話（例如「整理會議記錄」「做會議摘要」）直接寫進 description 再試一次。</p><p>name 和資料夾名稱不一樣，Skill 也可能不會出現。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="seg" id="faq">
+      <h2 class="kai"><span class="sn hand">?</span><span class="tt">常見問題</span><small class="tm">隨時查</small></h2>
+      <div class="x"><table class="tbl help">
+        <tr><th>問題</th><th>回答</th></tr>
+        <tr><td>Skill 和 Instructions 差在哪？</td><td>Instructions 每次都載入，適合短短的習慣；Skill 需要時才載入，適合長長的做事步驟。</td></tr>
+        <tr><td>裝很多工具會變慢嗎？</td><td>會佔上下文。Skill 平時只佔一句說明，影響小；MCP 工具一多，AI 選工具會變慢、變不準。用不到的就關掉。</td></tr>
+        <tr><td>公司資料可以用外部 MCP 嗎？</td><td>要看資料會不會傳到外部服務。碰到客戶資料、個資、機密，先問資安窗口；能用公司內部或本機的版本優先。</td></tr>
+        <tr><td>Prompt file 還能用嗎？</td><td>還能用。VS Code 已建議改用 Skill，新做的工具直接做成 Skill 比較好。</td></tr>
+        <tr><td>星星數高就一定好嗎？</td><td>不一定。星星多代表很多人關注；還要看最近有沒有更新、合不合你的工作，以及第 3 段的 5 個檢查。</td></tr>
+        <tr><td>Connect 和 Install 差在哪？</td><td>Connect 是連到 GitHub 驗證過的線上服務（要登入那個服務）；Install 是把工具檔案裝到你的電腦。</td></tr>
+      </table></div>
+    </section>
+
+    <section class="seg" id="check">
+      <h2 class="kai"><span class="sn hand">☑</span><span class="tt">自我檢核</span><small class="tm">3 分</small></h2>
+      <p>5 題選擇題，想好答案再點開。</p>
+      <ol class="cz-quiz">
+        <li>希望每次回答都用繁體中文，該用？<span>A. Skill　B. Instructions　C. Hook</span></li>
+        <li>哪一種工具「用到才載入」，平常不太佔上下文？<span>A. Skill　B. Instructions　C. MCP server</span></li>
+        <li>想讓 AI 查公司資料庫，市集要去哪一類找？<span>A. Design　B. Monitor　C. Data</span></li>
+        <li>本課「熱門前 5」的依據是？<span>A. 安裝次數　B. GitHub 星星數（2026-12-08）　C. 官方推薦</span></li>
+        <li>SKILL.md 的 name 有什麼規定？<span>A. 可用中文　B. 要和資料夾名稱一樣　C. 沒有規定</span></li>
+      </ol>
+      <details class="ref"><summary>答案</summary>
+        <div class="ref-b"><p>1. B　2. A　3. C　4. B（市集沒有公開安裝次數）　5. B</p></div>
+      </details>
+    </section>
+
+    <section class="seg recap" id="recap">
+      <h2 class="kai"><span class="sn hand">✓</span><span class="tt">重點回顧與下一步</span></h2>
+      <ul>
+        <li>7 種工具：Instructions 每次遵守、Prompt 手動叫用、Agent 是角色、Skill 用到才載入、MCP 連外部、Hook 強制執行、Plugin 打包。</li>
+        <li>規則不等於強制；一定要做到的事用 Hook。</li>
+        <li>市集 10 類照開發流程排：Plan、Build、Review、Test、Ship、Monitor，加上 Design、Knowledge、Data、Communication。</li>
+        <li>找工具先從需求找；裝之前做 5 個檢查：誰做的、有沒有更新、授權、權限、公司資料。</li>
+        <li>講過 3 次的事就做成工具：先寫 Instructions，再做 Skill，要分享就打包成 Plugin。</li>
+      </ul>
+      <h3 class="ph"><i>→</i>下一步：依你的需要選一個</h3>
+      <div class="cz-next">
+        <a href="context-engineering.html"><small>想懂背後原理</small><b>上下文工程</b><span>為什麼工具裝太多會變慢、規則要怎麼寫才有效。</span></a>
+        <a href="multi-agent-collab.html"><small>想讓多個 AI 分工</small><b>多 Agent 協作模式</b><span>Custom agent 進階用法：總管、組長、執行 agent 怎麼分工。</span></a>
+        <a href="copilot-desktop-basics.html"><small>還不熟 app</small><b>Copilot 桌面版基礎</b><span>先把 app 的基本操作學熟，再回來裝工具。</span></a>
+      </div>
+    </section>
+
+    <section class="seg" id="refs">
+      <h2 class="kai"><span class="sn hand">§</span><span class="tt">參考資料</span><small class="tm">2026-12 查閱</small></h2>
+      <ol class="cz-refs">
+        <li><a href="https://docs.github.com/en/copilot/reference/customization-cheat-sheet">GitHub Docs：Customization cheat sheet</a></li>
+        <li><a href="https://docs.github.com/en/copilot/concepts/customizations/comparing-customizations">GitHub Docs：Comparing customizations</a></li>
+        <li><a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app">GitHub Docs：Customize the GitHub Copilot app</a></li>
+        <li><a href="https://docs.github.com/en/copilot/concepts/customizations/custom-agents">GitHub Docs：Custom agents</a></li>
+        <li><a href="https://docs.github.com/en/copilot/concepts/customizations/agent-skills">GitHub Docs：Agent skills</a></li>
+        <li><a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">GitHub Docs：MCP</a>、<a href="https://docs.github.com/en/copilot/concepts/customizations/hooks">Hooks</a>、<a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugins</a></li>
+        <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">GitHub Docs：Finding and installing plugins</a></li>
+        <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating">GitHub Docs：Creating plugins</a>、<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/create-and-share-plugin-marketplaces">Create and share plugin marketplaces</a></li>
+        <li><a href="https://code.visualstudio.com/docs/agent-customization/migrate-customizations">VS Code Docs：Migrate customizations</a></li>
+        <li><a href="https://agentskills.io/specification">Agent Skills 規格（agentskills.io）</a></li>
+        <li><a href="https://github.com/mcp">GitHub MCP Registry</a>、<a href="https://github.com/github/awesome-copilot">github/awesome-copilot</a>：本課熱門排名資料來源（stars 取於 2026-12-08）</li>
+        <li>本單位常用：<a href="https://github.com/bytebase/dbhub">bytebase/dbhub</a>、<a href="https://github.com/mongodb-js/mongodb-mcp-server">mongodb-js/mongodb-mcp-server</a>、<a href="https://github.com/microsoft/playwright-mcp">microsoft/playwright-mcp</a>、<a href="https://github.com/PleasePrompto/notebooklm-mcp">PleasePrompto/notebooklm-mcp</a>（非官方）</li>
+      </ol>
+    </section>
+  </main>
+
+
+  <script>
+  (function(){
+    var nav=document.getElementById('side-toc'),btn=document.querySelector('.st-btn');if(!nav)return;
+    var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')),items=[];
+    links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)items.push({a:a,t:t,sub:a.classList.contains('sub')});});
+    function narrow(){return getComputedStyle(btn).display!=='none';}
+    function setOpen(v){nav.classList.toggle('open',v);btn.setAttribute('aria-expanded',v?'true':'false');}
+    btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!nav.classList.contains('open'));});
+    nav.addEventListener('click',function(e){if(e.target.closest('a')&&narrow())setOpen(false);});
+    document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target))setOpen(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);btn.focus();}});
+    var tick=0;
+    function spy(){
+      tick=0;nav.style.setProperty('--st-top',narrow()?'':Math.max(72,112-scrollY)+'px');var line=innerHeight*.3,main=null,sub=null;
+      items.forEach(function(it){var r=it.t.getBoundingClientRect();
+        if(it.sub){if(r.top<=line&&r.bottom>line)sub=it;}else if(r.top<=line)main=it;});
+      if(!main)main=items[0];
+      if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)main=items[items.length-1],sub=null;
+      items.forEach(function(it){var on=it===main||it===sub;it.a.classList.toggle('on',on);if(on)it.a.setAttribute('aria-current','true');else it.a.removeAttribute('aria-current');});
+      var a=(sub||main).a,nt=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();
+      if(ar.top<nt.top+40||ar.bottom>nt.bottom-10)nav.scrollTop+=ar.top-nt.top-nav.clientHeight/2;
+    }
+    addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(spy);},{passive:true});
+    addEventListener('resize',spy);spy();
+  })();
+  </script>
+  <script src="assets/nav.js"></script><script src="assets/lesson.js"></script>
+</body>
+</html>
