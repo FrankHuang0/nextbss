@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>48 秒課程導覽影片｜AI 業務助理</title><script src="assets/site.js"></script><link rel="stylesheet" href="assets/style.css">
+<style>
+.intro-wrap{max-width:960px;margin:0 auto}
+.video-box{background:#0f172a;border-radius:14px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,.18);aspect-ratio:16/9}
+.video-box video{width:100%;height:100%;display:block;object-fit:contain;background:#0f172a}
+.video-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+.video-actions .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none}
+.video-actions .btn-primary{background:var(--p);color:var(--on-p)}
+.video-actions .btn-primary:hover{background:var(--p2)}
+.video-actions .btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.video-actions .btn-ghost:hover{border-color:var(--p);color:var(--pt)}
+.chap-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.chap-list li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--tint2)}
+.chap-list button{all:unset;cursor:pointer;display:block;width:100%}
+.chap-list .ts{display:inline-block;font-size:.8rem;font-weight:700;color:var(--pt);margin-right:6px}
+.chap-list strong{color:var(--ink)}
+.chap-list small{display:block;margin-top:4px;color:var(--mut);font-size:.86rem;line-height:1.45}
+.chap-list li:hover{border-color:var(--p)}
+</style></head><body>
+<header><h1>48 秒課程導覽影片</h1><p>由助教小晴帶你快速看懂 AI 業務助理課程入口網：從第 1 級入門、第 2 級商業簡報、雙人偶語音導讀，到第 3 級 Agent 協作與第 4 級開發團隊專題。</p>
+<div class="stats"><span>🎬 片長 48 秒</span><span>📺 Full HD 1080p</span><span>🎙 助教小晴導覽</span></div></header>
+<main class="intro-wrap">
+<section class="card">
+  <div class="video-box">
+    <video id="introVideo" controls playsinline preload="metadata" poster="assets/video/portal-intro.webp">
+      <source src="assets/video/portal-intro.mp4" type="video/mp4">
+      你的瀏覽器不支援影片播放，請改用下方「下載 MP4」連結觀看。
+    </video>
+  </div>
+  <div class="video-actions">
+    <a class="btn btn-primary" href="index.html">← 回課程入口網</a>
+    <a class="btn btn-ghost" href="notebooklm-basics.html">從第 1 級入門開始 →</a>
+    <a class="btn btn-ghost" href="assets/video/portal-intro.mp4" download="AI課程入口網導覽-助教小晴.mp4">⬇ 下載 MP4（6 MB）</a>
+  </div>
+</section>
+<section class="card" style="margin-top:20px">
+  <h2>章節速跳（點一下直接跳到該段）</h2>
+  <ul class="chap-list">
+    <li><button type="button" data-seek="0"><span class="ts">0:00</span><strong>入口網總覽</strong><small>助教小晴開場介紹企業 AI 實戰課程入口網</small></button></li>
+    <li><button type="button" data-seek="8"><span class="ts">0:08</span><strong>Lv.1 入門 × Lv.2 商業簡報</strong><small>NotebookLM 入門、五大業務情境與顧問級簡報</small></button></li>
+    <li><button type="button" data-seek="16"><span class="ts">0:16</span><strong>雙人偶語音導讀</strong><small>小貓與機器人一問一答導讀，附練習包與測驗</small></button></li>
+    <li><button type="button" data-seek="24"><span class="ts">0:24</span><strong>Lv.3 Agent 實作</strong><small>Copilot 工具箱、多 AI 分身平行作業與團隊儀表板</small></button></li>
+    <li><button type="button" data-seek="32"><span class="ts">0:32</span><strong>Lv.4 開發團隊專題</strong><small>30 秒建知識庫、頁面功能逆向與大型專案重構</small></button></li>
+    <li><button type="button" data-seek="40"><span class="ts">0:40</span><strong>Lv.5 結業實戰</strong><small>挑選第一個工作場景，開始動手練習</small></button></li>
+  </ul>
+</section>
+</main>
+<script>
+const v=document.getElementById('introVideo');
+document.querySelectorAll('[data-seek]').forEach(btn=>{
+  btn.addEventListener('click',()=>{v.currentTime=Number(btn.dataset.seek);v.play();});
+});
+</script>
+<script src="assets/nav.js"></script></body></html>
