@@ -1,628 +1,294 @@
 <!doctype html>
-<!--
-DESIGN CONTRACT
-THESIS: Two genuinely distinct visual worlds — Warm Editorial Magazine (linen paper, serif display, vermilion ink) and Dark Technical Instrument (obsidian-slate grid, geometric sans, cyan precision) — switchable live on a single uncluttered course portal. Refuses generic gradient+emoji card walls and duplicated hero paths.
-OWN-WORLD: Magazine (#f6f3ec ground, #fffdf9 paper, #b83b2a vermilion, Noto Serif TC display) vs Tech (#0c1017 obsidian grid, #131924 graphite, #38bdf8 cyan, monospace metadata). Both use 1px hairlines, crisp bespoke SVG line icons, and zero thick side-tab borders.
-STORY: Visitors immediately see where to start, pick their role to filter 22 courses into a focused path, track completed lessons, and toggle their preferred visual style anytime.
-FIRST VIEWPORT: Sticky top nav with live 2-style pill toggle; asymmetric 2-column hero with clear headline, 2 primary CTAs on left, and progress/new-course/changelog rail on right; 5-step roadmap and interactive role filter directly below.
-FORM: Editorial catalog & precision technical index (dual-world toggleable portal), built on nextbss/index.html + assets/portal.css + assets/portal.js without disturbing subpages.
--->
-<html lang="zh-Hant" data-portal-style="magazine">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 業務助理｜課程入口</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <script>
 (function(){
-  var v=['classic','magazine','tech','rs-01-editorial','rs-02-swiss','rs-03-bento','rs-04-command','rs-05-sticker','rs-06-corporate','rs-07-notebook','rs-08-sketch'];
   try{
     var qs=new URLSearchParams(location.search).get('style');
-    var s=(qs&&v.indexOf(qs)>=0)?qs:localStorage.getItem('nextbss-portal-style');
-    if(s&&v.indexOf(s)>=0){
-      if(qs) localStorage.setItem('nextbss-portal-style',s);
-      if(s==='classic'){ location.replace('index-classic.html'); return; }
-      document.documentElement.dataset.portalStyle=s;
-    }
+    var map={classic:'index-classic.html',gonna:'portal-gonna.html',eelin:'portal-eelin.html'};
+    var s=qs||localStorage.getItem('nextbss-portal-style');
+    if(qs && (qs==='lcs'||map[qs])) localStorage.setItem('nextbss-portal-style',qs);
+    if(s && map[s]){ location.replace(map[s]); return; }
   }catch(_){}
 })();
 </script>
-<script src="assets/site.js"></script>
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/portal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-0:#050d17;--navy-1:#0a1929;--navy-2:#102a45;--cobalt:#1d4ed8;--cyan:#38bdf8;
+  --paper:#ffffff;--mist:#f4f7fb;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#dbe3ee;
+  --ok:#059669;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;overflow-x:hidden}
+
+/* 頂部浮動列（致敬匯安特：左幾何標誌、右搜尋／深藍主鈕／風格選單） */
+.lcs-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(20px,calc(50% - 620px));background:rgba(5,13,23,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(148,163,184,.16)}
+.lcs-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:900;letter-spacing:.06em;font-size:1.05rem;white-space:nowrap}
+.lcs-mark{width:28px;height:28px;border:2px solid var(--cyan);display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-size:.78rem;color:var(--cyan);font-weight:700}
+.lcs-nav-r{display:flex;align-items:center;gap:10px;min-width:0}
+.lcs-nav-r a.nav-cta{background:var(--cobalt);color:#fff;text-decoration:none;padding:8px 16px;border-radius:4px;font-size:.86rem;font-weight:700;white-space:nowrap;transition:background .15s}
+.lcs-nav-r a.nav-cta:hover{background:#2563eb}
+.lcs-nav-r select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:4px;padding:7px 10px;font:600 .84rem/1.2 inherit;cursor:pointer;min-width:0;max-width:190px}
+.lcs-nav-r select option{background:var(--navy-1);color:#fff}
+
+/* 全屏深夜藍動能 Hero（致敬匯安特：空心描邊背景字＋巨型居中主標＋底部滾動滑鼠） */
+.lcs-hero{position:relative;min-height:84vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 64px;color:#fff;background:
+  radial-gradient(900px 420px at 78% 28%,rgba(56,189,248,.22),transparent 65%),
+  radial-gradient(640px 360px at 18% 76%,rgba(29,78,216,.3),transparent 68%),
+  linear-gradient(135deg,#040b14 0%,#0b1f36 52%,#091626 100%);
+  overflow:hidden}
+.lcs-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(56,189,248,.09) 48%,transparent 54%);pointer-events:none}
+.lcs-eyebrow{font-family:"Space Grotesk",sans-serif;font-size:.9rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.lcs-stage-title{position:relative;z-index:2;width:100%;max-width:1240px;display:flex;align-items:center;justify-content:center;gap:24px;margin:0 0 18px}
+.lcs-outline{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.8rem,4.5vw,4.2rem);font-weight:700;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);user-select:none;white-space:nowrap}
+.lcs-hero h1{margin:0;font-size:clamp(2.4rem,5.4vw,4.4rem);font-weight:900;letter-spacing:.04em;line-height:1.1;white-space:nowrap}
+.lcs-sub{position:relative;z-index:2;max-width:56ch;color:#cbd5e1;font-size:1.05rem;margin:0 0 30px}
+.lcs-hero-btns{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.lcs-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:4px;font-weight:700;font-size:.94rem;text-decoration:none;transition:transform .15s,background .15s}
+.lcs-btn.pri{background:var(--cobalt);color:#fff}
+.lcs-btn.pri:hover{background:#2563eb;transform:translateY(-1px)}
+.lcs-btn.sec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.lcs-btn.sec:hover{border-color:var(--cyan);color:var(--cyan)}
+.lcs-mouse{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:22px;height:36px;border:2px solid rgba(255,255,255,.45);border-radius:12px;display:grid;place-items:start center;padding-top:6px;text-decoration:none}
+.lcs-mouse::after{content:"";width:3px;height:7px;border-radius:2px;background:var(--cyan)}
+
+/* 四欄工業規格指標帶 */
+.lcs-metrics{background:var(--navy-1);color:#fff;border-top:1px solid rgba(148,163,184,.16);border-bottom:1px solid rgba(148,163,184,.16)}
+.lcs-metrics-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.lcs-m{padding:24px 20px;border-right:1px solid rgba(148,163,184,.14)}
+.lcs-m:last-child{border-right:0}
+.lcs-m small{display:block;color:#94a3b8;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.lcs-m strong{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-size:1.7rem;color:#fff;display:block;line-height:1.2}
+.lcs-m span{font-size:.84rem;color:var(--cyan)}
+
+/* 工業型錄主體（潔白底＋編號規格卡片） */
+.lcs-main{max-width:1240px;margin:0 auto;padding:56px 20px 72px}
+.lcs-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:32px}
+.lcs-roles{display:flex;flex-wrap:wrap;gap:8px}
+.lcs-roles button{background:var(--mist);color:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:600 .86rem/1.2 inherit;cursor:pointer;transition:.15s}
+.lcs-roles button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.lcs-roles button[aria-pressed="true"]{background:var(--navy-1);color:#fff;border-color:var(--navy-1)}
+.lcs-search{padding:9px 14px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:.9rem;min-width:220px;flex:0 1 280px}
+.lcs-search:focus{outline:2px solid var(--cobalt);outline-offset:1px}
+.lcs-role-info{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin:-18px 0 32px;color:var(--ink-2);font-size:.92rem}
+.lcs-role-info b{color:var(--cobalt)}
+
+.lcs-stage{margin-bottom:48px}
+.lcs-stage[hidden]{display:none}
+.lcs-stage-hd{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:baseline;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lcs-stage-code{font-family:"Space Grotesk",sans-serif;font-size:2rem;font-weight:700;color:var(--cobalt);line-height:1}
+.lcs-stage-hd h2{margin:0 0 4px;font-size:1.35rem;font-weight:900}
+.lcs-stage-hd p{margin:0;color:var(--muted);font-size:.88rem}
+
+.lcs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px}
+.lcs-card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--navy-2);padding:20px;transition:transform .16s,border-color .16s,box-shadow .16s}
+.lcs-card:hover{transform:translateY(-3px);border-top-color:var(--cobalt);box-shadow:0 12px 28px rgba(15,23,42,.08)}
+.lcs-card.is-done{border-top-color:var(--ok)}
+.lcs-card[hidden]{display:none}
+.lcs-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.lcs-num{font-family:"Space Grotesk",sans-serif;font-size:.84rem;font-weight:700;color:var(--cobalt);letter-spacing:.08em}
+.lcs-badge{font-size:.74rem;font-weight:700;padding:2px 8px;background:#eff6ff;color:var(--cobalt);border-radius:3px}
+.lcs-card a.card-link{text-decoration:none;color:inherit;flex:1;display:flex;flex-direction:column}
+.lcs-card a.card-link::after{content:"";position:absolute;inset:0}
+.lcs-card h3{margin:0 0 8px;font-size:1.06rem;font-weight:700;line-height:1.4}
+.lcs-card:hover h3{color:var(--cobalt)}
+.lcs-card p{margin:0 0 16px;font-size:.88rem;color:var(--ink-2);line-height:1.6}
+.lcs-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted)}
+.done-btn{position:relative;z-index:2;background:var(--mist);color:var(--ink-2);border:1px solid var(--line);border-radius:3px;padding:4px 10px;font:600 .76rem/1.2 inherit;cursor:pointer}
+.done-btn[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* 底部深藍現場課與師資帶 */
+.lcs-dark-band{background:var(--navy-1);color:#e2e8f0;padding:56px 20px}
+.lcs-dark-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.lcs-box{background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2);padding:26px;border-radius:4px}
+.lcs-box h2{margin:0 0 14px;color:#fff;font-size:1.25rem}
+.lcs-box p,.lcs-box li{font-size:.9rem;color:#cbd5e1}
+.lcs-box a{color:var(--cyan)}
+.lcs-sched{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.lcs-sched li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 12px;background:rgba(255,255,255,.04);border-left:3px solid var(--cyan)}
+.lcs-sched time{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--cyan);font-size:.84rem}
+
+.lcs-footer{background:var(--navy-0);color:#94a3b8;text-align:center;padding:24px 20px;font-size:.84rem}
+.lcs-footer a{color:var(--cyan);text-decoration:none}
+
+@media(max-width:900px){
+  .lcs-outline{display:none}
+  .lcs-metrics-in{grid-template-columns:repeat(2,1fr)}
+  .lcs-dark-in{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .lcs-nav{flex-wrap:wrap;padding:12px 14px}
+  .lcs-nav-r{width:100%}
+  .lcs-nav-r select{flex:1;max-width:none}
+  .lcs-hero{min-height:76vh;padding:132px 16px 56px}
+  .lcs-hero h1{white-space:normal;font-size:2.1rem}
+  .lcs-metrics-in{grid-template-columns:1fr 1fr}
+  .lcs-stage-hd{grid-template-columns:1fr;gap:4px}
+  .lcs-sched li{grid-template-columns:1fr;gap:2px}
+}
+</style>
 </head>
-<body class="portal-page">
-
-<header class="portal-hero">
-  <div class="hero-inner">
-    <div>
-      <h1>AI 業務助理課程專區</h1>
-      <p class="hero-lead">從 NotebookLM 入門、五大業務情境實戰，到 AI 簡報、多 Agent 協作與知識庫專題。依角色篩選路線，邊學邊練。</p>
-      <div class="hero-actions">
-        <a class="p-btn primary" href="notebooklm-basics.html">第一次來？從這裡開始 →</a>
-        <a class="p-btn ghost" href="portal-intro.html">▶ 48 秒課程導覽影片</a>
-      </div>
-    </div>
-
-    <aside class="hero-aside" aria-label="學習進度與最新動態">
-      <div class="aside-row">
-        <div style="width:100%">
-          <div style="display:flex;justify-content:space-between;align-items:baseline">
-            <span class="progress-label">個人學習進度（存於本機）</span>
-            <span class="progress-num" id="progress-num">0 / 22 堂</span>
-          </div>
-          <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
-        </div>
-      </div>
-      <div class="aside-row">
-        <div class="aside-links">
-          <a class="aside-link" href="copilot-customize.html">
-            <span>Copilot Customize 工具箱｜幫 Copilot 裝工具</span>
-            <span class="aside-tag">NEW</span>
-          </a>
-          <a class="aside-link" href="portal-intro.html">
-            <span>48 秒導覽影片（助教小晴介紹全圖）</span>
-            <span class="aside-tag sec">導覽</span>
-          </a>
-          <a class="aside-link" href="changelog.html">
-            <span>教材修改歷程與版本紀錄</span>
-            <span class="aside-tag">歷程</span>
-          </a>
-        </div>
-      </div>
-    </aside>
+<body>
+<nav class="lcs-nav" aria-label="主導覽">
+  <a class="lcs-brand" href="#top"><span class="lcs-mark">AI</span>AI 業務助理</a>
+  <div class="lcs-nav-r">
+    <span id="switcher-slot"></span>
+    <a class="nav-cta" href="notebooklm-basics.html">開始入門</a>
   </div>
+</nav>
+
+<header class="lcs-hero" id="top">
+  <div class="lcs-eyebrow">AI WORKFLOW &amp; KNOWLEDGE PORTAL</div>
+  <div class="lcs-stage-title">
+    <span class="lcs-outline" aria-hidden="true">WORKFLOW</span>
+    <h1>AI 業務助理課程專區</h1>
+    <span class="lcs-outline" aria-hidden="true">COPILOT</span>
+  </div>
+  <p class="lcs-sub">從 NotebookLM 入門、五大業務情境實戰，到 AI 簡報、多 Agent 協作與知識庫專題。依角色篩選規格化路線，邊學邊練。</p>
+  <div class="lcs-hero-btns">
+    <a class="lcs-btn pri" href="notebooklm-basics.html">第一次來？從這裡開始 →</a>
+    <a class="lcs-btn sec" href="portal-intro.html">▶ 48 秒課程導覽影片</a>
+    <a class="lcs-btn sec" href="changelog.html">教材修改歷程</a>
+  </div>
+  <a class="lcs-mouse" href="#catalog" aria-label="捲動至課程型錄"></a>
 </header>
 
-<main class="portal-main">
-
-  <section class="roadmap-bar" id="map" aria-labelledby="map-h">
-    <div class="roadmap-head">
-      <h2 id="map-h">學習地圖</h2>
-      <span>4 級漸進 ＋ 結業實作 · 現場課 2 小時 · 標有「人偶導讀」的課程可按 ▶ 用聽的學</span>
-    </div>
-    <ol class="roadmap-steps">
-      <li><a href="#lv1"><span class="step-num">LV.01</span><strong>入門</strong><small>會用 NotebookLM</small></a></li>
-      <li><a href="#lv2"><span class="step-num">LV.02</span><strong>應用</strong><small>5 大業務情境與 AI 簡報</small></a></li>
-      <li><a href="#lv3"><span class="step-num">LV.03</span><strong>進階</strong><small>Copilot、人偶導讀、平行作業與報告</small></a></li>
-      <li><a href="#lv4"><span class="step-num">LV.04</span><strong>專題</strong><small>知識庫、功能逆向與重構</small></a></li>
-      <li><a href="#lv5"><span class="step-num">DONE</span><strong>結業</strong><small>選定第一個工作情境</small></a></li>
-    </ol>
-  </section>
-
-  <div class="filter-bar" role="region" aria-label="依角色篩選與搜尋課程">
-    <div class="role-pills" role="group" aria-label="角色路線篩選">
-      <button type="button" data-role-filter="all" aria-pressed="true">全部課程</button>
-      <button type="button" data-role-filter="sales" aria-pressed="false">業務同仁</button>
-      <button type="button" data-role-filter="slides" aria-pressed="false">要做簡報／報告</button>
-      <button type="button" data-role-filter="tools" aria-pressed="false">AI 工具／看板</button>
-      <button type="button" data-role-filter="dev" aria-pressed="false">開發／系統分析</button>
-      <button type="button" data-role-filter="duo" aria-pressed="false">▶ 人偶導讀</button>
-    </div>
-    <div class="search-wrap">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <input type="search" id="course-search" placeholder="搜尋課程名稱、工具或關鍵字…" aria-label="搜尋課程">
-    </div>
+<section class="lcs-metrics" aria-label="課程總覽數據">
+  <div class="lcs-metrics-in">
+    <div class="lcs-m"><small>COURSES</small><strong>22 堂</strong><span>完整實戰教材</span></div>
+    <div class="lcs-m"><small>LEARNING MAP</small><strong>4 級＋結業</strong><span>由淺入深循序演進</span></div>
+    <div class="lcs-m"><small>WORKSHOP</small><strong>2 小時</strong><span>20＋90＋10 現場實作</span></div>
+    <div class="lcs-m"><small>PROGRESS</small><strong id="progress-num">0 / 22</strong><span>個人學習進度（存於本機）</span></div>
   </div>
+</section>
 
-  <div class="role-summary" aria-live="polite">
-    <span id="role-summary-text"><b>全部課程</b>：依第 1～4 級與結業循序瀏覽，或點上方角色快速篩選。</span>
-    <span class="count-badge" id="role-count">顯示 22 / 22 堂課程</span>
+<main class="lcs-main" id="catalog">
+  <div class="lcs-toolbar">
+    <div class="lcs-roles" id="role-bar" role="group" aria-label="依角色篩選"></div>
+    <input class="lcs-search" id="search-input" type="search" placeholder="搜尋課程關鍵字（如：簡報、Scrum、知識庫）" aria-label="搜尋課程">
   </div>
-
-  <div class="empty-state" id="empty-state" hidden>
-    <p>找不到符合條件的課程，換個關鍵字或重置篩選試試看。</p>
-    <button type="button" id="reset-filters">顯示全部課程</button>
+  <div class="lcs-role-info">
+    <div id="role-desc"></div>
+    <div id="visible-count"></div>
   </div>
+  <div id="stages-root"></div>
+</main>
 
-  <!-- 第 1 級 -->
-  <section class="stage" id="lv1" data-filterable>
-    <div class="stage-h">
-      <span class="lv">第 1 級</span>
-      <h2>入門：先會用工具</h2>
-      <p>對象：全員 · 課前自學約 65 分；現場課再用 20 分帶一次</p>
-    </div>
-    <div class="course-grid">
-      <article class="course-card" data-lesson="notebooklm-basics.html" data-roles="sales slides dev">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-            <span class="course-num">01</span>
-          </div>
-          <div class="course-badges"><span class="c-badge">必學起點</span></div>
-        </div>
-        <a class="course-link" href="notebooklm-basics.html">
-          <h3>NotebookLM 入門｜基礎操作與介面</h3>
-          <p>手把手 6 段：建筆記本、加來源、提問查證、一鍵產出、資料安全；附練習包下載。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 60 分（課前自學） · 全員</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="card.html" data-roles="sales slides dev">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span>
-            <span class="course-num">02</span>
-          </div>
-        </div>
-        <a class="course-link" href="card.html">
-          <h3>上手步驟卡｜一頁式速查</h3>
-          <p>5 步驟、提示詞公式與注意事項，可列印存成 PDF。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 5 分 · 全員</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 第 2 級 -->
-  <section class="stage" id="lv2" data-filterable>
-    <div class="stage-h">
-      <span class="lv">第 2 級</span>
-      <h2>應用：用在業務情境</h2>
-      <p>對象：業務同仁 · 現場課約 90 分；要做簡報再加自學約 60 分</p>
-    </div>
-    <div class="case" data-step="0" data-note="第 2 級的情境教材與練習都圍繞同一個虛構客戶：從首次拜訪一路走到高層會談，學完就是一套完整的客戶經營流程。"></div>
-    <div class="course-grid">
-      <article class="course-card" data-lesson="notebooklm-ai-training.html" data-roles="sales slides duo">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
-            <span class="course-num">03</span>
-          </div>
-          <div class="course-badges"><span class="c-badge duo">▶ 人偶導讀</span></div>
-        </div>
-        <a class="course-link" href="notebooklm-ai-training.html">
-          <h3>NotebookLM 業務助理｜5 大業務情境實戰</h3>
-          <p>會議紀錄、競品研究、產品知識庫、提案簡報、財報解讀。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 30 分 · 業務同仁</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="practice.html" data-roles="sales">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-            <span class="course-num">04</span>
-          </div>
-        </div>
-        <a class="course-link" href="practice.html">
-          <h3>實作練習包｜範例資料與提示詞</h3>
-          <p>5 情境虛構範例＋提示詞＋完成標準＋參考輸出，一鍵複製直接練習。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">每題 10 分 · 業務同仁</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="quiz.html" data-roles="sales">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-            <span class="course-num">05</span>
-          </div>
-        </div>
-        <a class="course-link" href="quiz.html">
-          <h3>情境題暖身測驗｜10 題</h3>
-          <p>找錯、判斷、情境應用，交卷後逐題解析並附複習連結。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 10 分 · 全員</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="ai-presentation-workflow.html" data-roles="slides">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-            <span class="course-num">06</span>
-          </div>
-        </div>
-        <a class="course-link" href="ai-presentation-workflow.html">
-          <h3>AI 簡報工作流｜從資料到決策簡報</h3>
-          <p>先確認資料安全，再用 AI 整理有出處的大綱、寫成簡報故事（Gemini），最後套公司範本。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 60 分（自學） · 簡報製作</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 第 3 級 -->
-  <section class="stage" id="lv3" data-filterable>
-    <div class="stage-h">
-      <span class="lv">第 3 級</span>
-      <h2>進階：AI 做規劃、導讀、平行作業與報告</h2>
-      <p>對象：需要做規劃、文件與報告者 · 約 509 分（自學）</p>
-    </div>
-    <div class="course-grid">
-      <article class="course-card" data-lesson="copilot-desktop-basics.html" data-roles="dev tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
-            <span class="course-num">07</span>
-          </div>
-        </div>
-        <a class="course-link" href="copilot-desktop-basics.html">
-          <h3>Copilot 桌面版入門｜會動手的 AI 助理</h3>
-          <p>專案、工作階段、3 種模式；用五年演進規劃與知識庫建置兩案例，學會先規劃再動工。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 60 分 · 規劃／文件</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="copilot-customize.html" data-roles="dev tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-            <span class="course-num">08</span>
-          </div>
-          <div class="course-badges"><span class="c-badge">NEW</span></div>
-        </div>
-        <a class="course-link" href="copilot-customize.html">
-          <h3>Copilot Customize 工具箱｜幫 Copilot 裝工具</h3>
-          <p>分清 Instructions、Prompt、Agent、Skill、MCP、Hook、Plugin 7 種工具，並親手做第一個 Skill。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 50 分 · 全員進階</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="duo-narrated-deck.html" data-roles="slides tools duo">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span>
-            <span class="course-num">09</span>
-          </div>
-          <div class="course-badges"><span class="c-badge duo">▶ 人偶導讀</span></div>
-        </div>
-        <a class="course-link" href="duo-narrated-deck.html">
-          <h3>人偶導讀簡報｜讓教材自己講</h3>
-          <p>用 duo-narrated-deck Skill 替教材加上小貓問、機器人答語音導讀，3 道審核關卡與完整下載。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 45 分 · 教材製作</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="agent-parallel-workflow.html" data-roles="tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-            <span class="course-num">10</span>
-          </div>
-        </div>
-        <a class="course-link" href="agent-parallel-workflow.html">
-          <h3>AI 分身平行作業｜一次交辦一批工作</h3>
-          <p>用 /plan 先規劃、/fleet 讓多個 AI 分身同時處理 8 張練習客訴單，附 12 則可複製提示詞。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 60 分 · 批次處理</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="report-styles.html" data-roles="slides tools duo">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></span>
-            <span class="course-num">11</span>
-          </div>
-          <div class="course-badges"><span class="c-badge duo">▶ 人偶導讀</span></div>
-        </div>
-        <a class="course-link" href="report-styles.html">
-          <h3>工作報告風格包｜內容像顧問、外觀有設計</h3>
-          <p>用 report-styles Skill 先寫有結論的故事線，從 8 種設計風格挑一套，跑完 4 道交付檢查。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 60 分 · 月報／提案</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="multi-agent-collab.html" data-roles="dev tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <span class="course-num">12</span>
-          </div>
-        </div>
-        <a class="course-link" href="multi-agent-collab.html">
-          <h3>多 Agent 協作模式｜工作儀表板的前導課</h3>
-          <p>三層分工（總管理者、組長、執行 agent）、派工單、3 種回報時機與 Scrum 看板實務管理。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 54 分 · 多 Agent 導入</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="ai-team-dashboard.html" data-roles="dev tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
-            <span class="course-num">13</span>
-          </div>
-        </div>
-        <a class="course-link" href="ai-team-dashboard.html">
-          <h3>AI 團隊協作與工作儀表板｜架構與技術</h3>
-          <p>拆解 Scrum 工作看板：CLI 寫 MongoDB、FastAPI SSE 即時推送、燃盡圖計算、部署與安全。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 70 分 · 資訊人員</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="ai-secretary.html" data-roles="tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
-            <span class="course-num">14</span>
-          </div>
-        </div>
-        <a class="course-link" href="ai-secretary.html">
-          <h3>AI 個人秘書｜幫您接住每一件工作</h3>
-          <p>自動將信件與 Teams 通知轉成會議、協辦、其它工作卡，可自做或派給 AI，成果每日自動彙整。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 65 分 · 科長、處長</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="scrum-basics.html" data-roles="sales tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
-            <span class="course-num">15</span>
-          </div>
-        </div>
-        <a class="course-link" href="scrum-basics.html">
-          <h3>Scrum 入門｜一週一個衝刺</h3>
-          <p>用業務日常看懂 Sprint、三角色、三清單、四會議與燃盡圖，週一定目標、週五看成果。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 45 分 · 全員</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="scrum-board-simulator.html" data-roles="tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></span>
-            <span class="course-num">16</span>
-          </div>
-          <div class="course-badges"><span class="c-badge">互動模擬</span></div>
-        </div>
-        <a class="course-link" href="scrum-board-simulator.html">
-          <h3>Scrum 看板操作模擬｜動手點點看</h3>
-          <p>照真看板 9 大區塊實際點按與拖曳，全假資料免安裝，不影響正式看板。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">互動練習 · 免安裝 · 全員</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 第 4 級 -->
-  <section class="stage" id="lv4" data-filterable>
-    <div class="stage-h">
-      <span class="lv">第 4 級</span>
-      <h2>專題：知識庫、功能逆向與重構</h2>
-      <p>對象：開發／系統分析、規劃人員 · 約 240 分（自學）</p>
-    </div>
-    <div class="course-grid">
-      <article class="course-card" data-lesson="mobile-order-kb.html" data-roles="dev duo">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
-            <span class="course-num">17</span>
-          </div>
-          <div class="course-badges"><span class="c-badge duo">▶ 人偶導讀</span></div>
-        </div>
-        <a class="course-link" href="mobile-order-kb.html">
-          <h3>知識庫分享｜行動訂單業務知識庫</h3>
-          <p>11,000 行源碼到 30 秒找到答案：AI + MongoDB + MCP 實例。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 20 分 · 開發／系統分析</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="kb-project-analysis.html" data-roles="dev slides">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-            <span class="course-num">18</span>
-          </div>
-        </div>
-        <a class="course-link" href="kb-project-analysis.html">
-          <h3>知識庫應用｜專案分析：以專利分析為例</h3>
-          <p>文獻進知識庫，AI 寫規劃書與示範報告再交專家審查，含 6 階段分工與 4 則提示詞。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 40 分 · 規劃／分析</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="page-spec-reengineering.html" data-roles="dev">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
-            <span class="course-num">19</span>
-          </div>
-        </div>
-        <a class="course-link" href="page-spec-reengineering.html">
-          <h3>網頁功能 Reengineering｜知識庫產出規格書</h3>
-          <p>七大準則、6 步流程、規則盤點與寫作規範，附信用查核完整範例與 7 則提示詞。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 60 分 · 開發／系統分析</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="large-refactor.html" data-roles="dev">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-            <span class="course-num">20</span>
-          </div>
-        </div>
-        <a class="course-link" href="large-refactor.html">
-          <h3>大型專案重構｜用 Superpowers 讓 AI 照 SOP 做事</h3>
-          <p>7 站流水線、先紅後綠、沒證據不說完成；結合 Doxygen 靜態分析舊程式與 9 則提示詞。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 75 分 · 開發／系統分析</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-
-      <article class="course-card" data-lesson="context-engineering.html" data-roles="dev">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-            <span class="course-num">21</span>
-          </div>
-        </div>
-        <a class="course-link" href="context-engineering.html">
-          <h3>Context Engineering｜給 AI 剛好需要的材料</h3>
-          <p>9 章學會整理上下文，從 C++ 轉 Java 實例到 LLM Wiki、GraphRAG 的分工比較。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 45 分 · 開發／系統分析</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 結業 -->
-  <section class="stage" id="lv5" data-filterable>
-    <div class="stage-h">
-      <span class="lv">結業</span>
-      <h2>選定我的第一個情境</h2>
-      <p>對象：全員 · 約 10 分</p>
-    </div>
-    <div class="course-grid">
-      <article class="course-card" data-lesson="wrapup.html" data-roles="sales slides dev tools">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-            <span class="course-num">22</span>
-          </div>
-          <div class="course-badges"><span class="c-badge">結業必看</span></div>
-        </div>
-        <a class="course-link" href="wrapup.html">
-          <h3>課後總結｜我的第一個情境</h3>
-          <p>8 週導入建議、課後資源與滿意度問卷。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">約 10 分 · 全員</span>
-          <button type="button" class="done-btn" aria-pressed="false">標記完成</button>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 2 小時現場課程 -->
-  <section class="stage" id="live">
-    <div class="stage-h">
-      <span class="lv">現場課</span>
-      <h2>2 小時現場課程</h2>
-      <p>涵蓋第 1、2 級與結業（AI 簡報工作流為自學）；第 3、4 級為延伸自學專題，不在 2 小時現場課內。</p>
-    </div>
-    <div class="info-grid">
-      <div class="info-panel">
-        <h3>學習目標</h3>
-        <p>課程結束時，你能夠：</p>
-        <ol>
-          <li>30 分鐘內用 NotebookLM 把一份會議紀錄整理成摘要＋待辦表（含負責人與期限）。</li>
-          <li>建立產品知識庫，並能查證 AI 回答的來源引用。</li>
-          <li>說出哪些資料可以、哪些不可以貼入 AI 工具。</li>
-          <li>選定 1 個工作情境，並排定下週要實際使用的時間。</li>
-        </ol>
-      </div>
-      <div class="info-panel">
-        <h3>上課前準備</h3>
-        <ul class="check">
-          <li>✔ 筆電（建議）或手機，連上網路</li>
-          <li>✔ 可登入 <a href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer">notebooklm.google.com</a> 的 Google 帳號（課前先試登入）</li>
-          <li>✔ 開啟 <a href="practice.html">實作練習頁</a> 備用</li>
-          <li>✔ 一份已<b>去識別化</b>的自有資料（選配）</li>
-        </ul>
-        <p class="safety-note"><b>資料安全提醒：</b>客戶名稱、聯絡人、金額等機敏資訊，請先改成代號再貼入。</p>
-      </div>
-    </div>
-    <div class="info-panel schedule-panel">
-      <h3>課程流程（節奏：10 分講 / 10 分做）</h3>
-      <ul class="schedule-list">
-        <li><time>0:00–0:15</time><b>開場：學習目標、資料安全、NotebookLM 介紹</b></li>
-        <li><time>0:15–0:30</time><b>情境 1 會議紀錄：示範 5 分 ＋ 實作 10 分（必練）</b></li>
-        <li><time>0:30–0:50</time><b>情境 3 產品知識庫：示範 5 分 ＋ 實作 10 分（必練，含 AI 出錯查證）</b></li>
-        <li><time>0:50–1:00</time><b>情境題暖身測驗</b></li>
-        <li><time>1:00–1:25</time><b>情境 2／4／5 精選示範（選練）</b></li>
-        <li><time>1:25–1:45</time><b>學員分享 3 位＋知識庫經驗分享</b></li>
-        <li><time>1:45–2:00</time><b>Q&amp;A、選定我的第一個情境、問卷</b></li>
+<section class="lcs-dark-band">
+  <div class="lcs-dark-in">
+    <div class="lcs-box">
+      <h2>2 小時現場課流程與課前準備</h2>
+      <p>建議先完成「第 1 級：NotebookLM 入門」（約 60 分）並攜帶筆電與 1 份去識別化公開資料。</p>
+      <ul class="lcs-sched">
+        <li><time>00–20 分</time><span>第 1 級回顧：快速確認操作與資料安全紅線</span></li>
+        <li><time>20–110 分</time><span>第 2 級實戰：以「台鴻精工」案例完成五大業務情境</span></li>
+        <li><time>110–120 分</time><span>結業收尾：選定第一個落地情境與 8 週導入計畫</span></li>
       </ul>
     </div>
-  </section>
-
-  <!-- 講師區 -->
-  <section class="stage" id="teacher">
-    <div class="stage-h">
-      <span class="lv">講師區</span>
-      <h2>講師資源</h2>
-      <p>給授課講師與小老師使用</p>
+    <div class="lcs-box">
+      <h2>關於講師與教材更新</h2>
+      <p>本專區為內部 AI 業務助理實戰教材，涵蓋業務情境、簡報設計、Copilot 工具箱、多 Agent 協作與技術知識庫專題。</p>
+      <p>最新上架：<a href="copilot-customize.html">Copilot Customize 工具箱｜幫 Copilot 裝工具</a>（第 3 級，約 50 分）。</p>
+      <p>標有「▶ 人偶導讀」的課程，點進去按 ▶ 即可用聽的跟著學完。</p>
     </div>
-    <div class="course-grid">
-      <article class="course-card">
-        <div class="course-top">
-          <div class="course-meta-left">
-            <span class="course-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></span>
-            <span class="course-num">STAFF</span>
-          </div>
-        </div>
-        <a class="course-link" href="teacher.html">
-          <h3>講師流程表｜現場節奏與卡關排除</h3>
-          <p>2 小時時間軸、50 人支援機制與常見問題處理。</p>
-        </a>
-        <div class="course-foot">
-          <span class="course-time">講師專用</span>
-        </div>
-      </article>
-    </div>
-  </section>
+  </div>
+</section>
 
-</main>
-<script src="assets/nav.js"></script>
-<script src="assets/portal.js"></script>
+<footer class="lcs-footer">
+  AI 業務助理課程專區 · <a href="portal-intro.html">48 秒導覽</a> · <a href="changelog.html">修改歷程</a> · <a href="wrapup.html">課後總結</a>
+</footer>
+
+<script src="assets/portal-data.js"></script>
+<script>
+(function(){
+  var D = window.PORTAL_DATA;
+  D.mountSwitcher(document.getElementById('switcher-slot'));
+
+  var done = D.loadDone();
+  var activeRole = 'all';
+  var roleBar = document.getElementById('role-bar');
+  var searchEl = document.getElementById('search-input');
+  var stagesRoot = document.getElementById('stages-root');
+  var roleDesc = document.getElementById('role-desc');
+  var visibleCount = document.getElementById('visible-count');
+  var progressNum = document.getElementById('progress-num');
+
+  D.ROLES.forEach(function(r){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = r.label;
+    b.setAttribute('aria-pressed', String(r.id === activeRole));
+    b.addEventListener('click', function(){
+      activeRole = r.id;
+      roleBar.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+    roleBar.appendChild(b);
+  });
+
+  function syncProgress(){
+    var n = D.COURSES.filter(function(c){ return done.has(c.id); }).length;
+    progressNum.textContent = n + ' / ' + D.COURSES.length;
+  }
+
+  function render(){
+    var q = (searchEl.value || '').trim().toLowerCase();
+    var rMeta = D.ROLES.find(function(x){ return x.id === activeRole; }) || D.ROLES[0];
+    roleDesc.innerHTML = '<b>' + rMeta.label + '</b>：' + rMeta.desc;
+    stagesRoot.innerHTML = '';
+    var shown = 0;
+
+    D.STAGES.forEach(function(st){
+      var list = D.COURSES.filter(function(c){
+        if (c.stage !== st.id) return false;
+        if (activeRole !== 'all' && c.roles.indexOf(activeRole) < 0) return false;
+        if (q && (c.title + ' ' + c.desc + ' ' + c.time).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+      if (!list.length) return;
+      shown += list.length;
+
+      var sec = document.createElement('section');
+      sec.className = 'lcs-stage';
+      sec.id = st.id;
+      sec.innerHTML =
+        '<div class="lcs-stage-hd"><div class="lcs-stage-code">' + st.code + '</div><div><h2>' + st.tag + ' · ' + st.name + '</h2><p>' + st.meta + '</p></div></div>' +
+        '<div class="lcs-grid"></div>';
+      var grid = sec.querySelector('.lcs-grid');
+
+      list.forEach(function(c){
+        var isDone = done.has(c.id);
+        var art = document.createElement('article');
+        art.className = 'lcs-card' + (isDone ? ' is-done' : '');
+        art.innerHTML =
+          '<div class="lcs-card-top"><span class="lcs-num">UNIT ' + c.num + '</span>' + (c.badge ? '<span class="lcs-badge">' + c.badge + '</span>' : '') + '</div>' +
+          '<a class="card-link" href="' + c.href + '"><h3>' + c.title + '</h3><p>' + c.desc + '</p></a>' +
+          '<div class="lcs-foot"><span>' + c.time + '</span><button type="button" class="done-btn" aria-pressed="' + isDone + '">' + (isDone ? '✓ 已完成' : '標記完成') + '</button></div>';
+        art.querySelector('.done-btn').addEventListener('click', function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (done.has(c.id)) done.delete(c.id); else done.add(c.id);
+          D.saveDone(done); syncProgress(); render();
+        });
+        grid.appendChild(art);
+      });
+      stagesRoot.appendChild(sec);
+    });
+
+    visibleCount.textContent = '顯示 ' + shown + ' / ' + D.COURSES.length + ' 堂';
+    if (!shown) stagesRoot.innerHTML = '<p style="text-align:center;color:#64748b;padding:40px 0">找不到符合條件的課程，請清空搜尋字詞再試。</p>';
+  }
+
+  searchEl.addEventListener('input', render);
+  syncProgress();
+  render();
+})();
+</script>
 </body>
 </html>
-
-

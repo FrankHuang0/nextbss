@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 業務助理｜極簡藝廊風</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;--soft:#f8f8f8;--ink:#111111;--ink-2:#4a4a4a;--muted:#888888;--line:#e8e8e8;--ok:#15803d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--white);color:var(--ink);line-height:1.65;overflow-x:hidden}
+
+/* 極簡純白畫廊頂列（致敬伊林娛樂：極致留白＋細緻字距） */
+.e-nav{max-width:1200px;margin:0 auto;padding:24px 24px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.e-brand{text-decoration:none;color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.e-links{display:flex;align-items:center;gap:24px}
+.e-links a{text-decoration:none;color:var(--ink-2);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;transition:color .15s}
+.e-links a:hover{color:var(--ink)}
+.e-nav select{background:var(--white);color:var(--ink);border:1px solid #d4d4d4;border-radius:0;padding:7px 12px;font:500 .82rem/1.2 inherit;cursor:pointer;max-width:190px}
+
+/* 內縮巨幅電影畫框輪播（致敬伊林娛樂：四周大留白畫框＋5 幕主視覺切換＋底部細進度條） */
+.e-frame-wrap{max-width:1200px;margin:0 auto;padding:4px 24px 48px}
+.e-stage{position:relative;min-height:420px;display:grid;grid-template-columns:1.1fr .9fr;align-items:stretch;background:#141414;color:#fff;overflow:hidden}
+.e-stage-copy{padding:52px clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.e-act-no{font-family:"Cormorant Garamond",serif;font-size:1rem;letter-spacing:.26em;color:rgba(255,255,255,.6)}
+.e-stage h1{font-family:"Cormorant Garamond","Noto Sans TC",serif;font-size:clamp(1.85rem,3vw,2.65rem);font-weight:500;line-height:1.25;margin:14px 0 12px;letter-spacing:.03em;text-wrap:balance}
+.e-stage p{margin:0 0 28px;color:rgba(255,255,255,.78);font-size:.96rem;max-width:42ch;font-weight:300}
+.e-stage-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.e-stage-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:1px solid #fff;color:#fff;text-decoration:none;font-size:.86rem;letter-spacing:.08em;transition:background .15s,color .15s}
+.e-stage-cta:hover{background:#fff;color:#111}
+.e-stage-sub{color:rgba(255,255,255,.75);text-decoration:none;font-size:.84rem;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+.e-stage-sub:hover{color:#fff;border-color:#fff}
+
+.e-stage-art{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;background:linear-gradient(145deg,#262626 0%,#121212 100%);border-left:1px solid rgba(255,255,255,.1)}
+.e-big-num{position:absolute;top:16px;right:28px;font-family:"Cormorant Garamond",serif;font-size:clamp(5.5rem,11vw,9.5rem);line-height:.9;font-weight:700;color:rgba(255,255,255,.09);user-select:none}
+.e-art-quote{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.22);padding-top:16px;font-size:.86rem;color:rgba(255,255,255,.72);letter-spacing:.04em}
+.e-art-quote strong{display:block;color:#fff;font-size:1rem;margin-bottom:4px;font-weight:500}
+
+.e-ctrl{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px}
+.e-dots{display:flex;align-items:center;gap:8px}
+.e-dots button{width:36px;height:3px;border:0;padding:0;background:#d8d8d8;cursor:pointer;transform-origin:left center;transition:background .15s,transform .15s}
+.e-dots button[aria-current="true"]{background:var(--ink);transform:scaleX(1.35)}
+.e-arrows{display:flex;align-items:center;gap:8px}
+.e-arrows button{width:34px;height:34px;border:1px solid #d4d4d4;background:#fff;color:var(--ink);cursor:pointer;font-size:.95rem}
+.e-arrows button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 極簡策展目錄（單欄細線條列，完全不同於卡片牆） */
+.e-index{max-width:1200px;margin:0 auto;padding:8px 24px 72px}
+.e-index-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--ink);margin-bottom:18px}
+.e-index-hd h2{font-family:"Cormorant Garamond","Noto Sans TC",serif;margin:0;font-size:1.75rem;font-weight:500;letter-spacing:.06em}
+.e-index-meta{font-size:.84rem;color:var(--muted)}
+.e-filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.e-role-tabs{display:flex;flex-wrap:wrap;gap:14px}
+.e-role-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 2px;font:500 .86rem/1.2 inherit;color:var(--muted);cursor:pointer;letter-spacing:.04em}
+.e-role-tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.e-search{border:0;border-bottom:1px solid #ccc;padding:7px 4px;font:inherit;font-size:.88rem;min-width:220px;background:transparent}
+.e-search:focus{outline:none;border-bottom-color:var(--ink)}
+
+.e-row-list{border-top:1px solid var(--line)}
+.e-row{display:grid;grid-template-columns:56px 112px 1fr auto auto;align-items:center;gap:16px;padding:18px 8px;border-bottom:1px solid var(--line);transition:background .15s}
+.e-row:hover{background:var(--soft)}
+.e-row-no{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--muted);font-weight:700}
+.e-row-stage{font-size:.76rem;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:3px 8px;text-align:center;white-space:nowrap}
+.e-row-main{text-decoration:none;color:inherit;display:block;min-width:0}
+.e-row-main h3{margin:0 0 3px;font-size:1rem;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.e-row-main h3 small{font-size:.72rem;color:var(--ink);border:1px solid var(--ink);padding:1px 6px;font-weight:500}
+.e-row-main p{margin:0;font-size:.84rem;color:var(--ink-2);font-weight:300}
+.e-row-time{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.done-btn{background:#fff;border:1px solid #cfcfcf;color:var(--ink-2);padding:5px 12px;font:500 .76rem/1.2 inherit;cursor:pointer;white-space:nowrap}
+.done-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* 頁尾極簡資訊條 */
+.e-bottom{max-width:1200px;margin:0 auto;padding:28px 24px 48px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;font-size:.85rem;color:var(--ink-2)}
+.e-bottom h4{margin:0 0 8px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.e-bottom a{color:var(--ink);text-underline-offset:3px}
+
+@media(max-width:860px){
+  .e-links{display:none}
+  .e-stage{grid-template-columns:1fr}
+  .e-stage-art{border-left:0;border-top:1px solid rgba(255,255,255,.12);min-height:140px}
+  .e-row{grid-template-columns:40px 1fr auto;gap:10px}
+  .e-row-stage,.e-row-time{display:none}
+  .e-bottom{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav class="e-nav" aria-label="主導覽">
+  <a class="e-brand" href="#top">AI PORTAL</a>
+  <div class="e-links">
+    <a href="#directory">課程索引</a>
+    <a href="portal-intro.html">導覽影片</a>
+    <a href="changelog.html">修改歷程</a>
+    <a href="wrapup.html">課後總結</a>
+  </div>
+  <span id="switcher-slot"></span>
+</nav>
+
+<section class="e-frame-wrap" id="top" aria-label="精選五幕導覽">
+  <div class="e-stage" id="hero-stage">
+    <div class="e-stage-copy">
+      <div>
+        <div class="e-act-no" id="act-no">ACT 01 / 05</div>
+        <h1 id="act-title">NotebookLM 入門與安全紅線</h1>
+        <p id="act-desc">從零開始建立第一個知識庫，掌握三階段課前準備與公開資料去識別化原則，60 分鐘穩穩起步。</p>
+      </div>
+      <div class="e-stage-actions">
+        <a class="e-stage-cta" id="act-cta" href="notebooklm-basics.html">進入本階段課程 →</a>
+        <a class="e-stage-sub" href="portal-intro.html">觀看 48 秒導覽影片</a>
+      </div>
+    </div>
+    <div class="e-stage-art">
+      <div class="e-big-num" id="act-big">01</div>
+      <div class="e-art-quote">
+        <strong id="act-meta">第 1 級 · 3 堂課</strong>
+        <span id="act-hint">適合所有人、第一次接觸 AI 業務助理的同仁</span>
+      </div>
+    </div>
+  </div>
+  <div class="e-ctrl">
+    <div class="e-dots" id="act-dots" aria-label="切換精選階段"></div>
+    <div class="e-arrows">
+      <button type="button" id="act-prev" aria-label="上一幕">←</button>
+      <button type="button" id="act-next" aria-label="下一幕">→</button>
+    </div>
+  </div>
+</section>
+
+<main class="e-index" id="directory">
+  <div class="e-index-hd">
+    <h2>COURSE ARCHIVE · 全 22 堂課程索引</h2>
+    <div class="e-index-meta" id="progress-meta">已完成 0 / 22 堂 · <span id="visible-count">顯示 22 堂</span></div>
+  </div>
+  <div class="e-filters">
+    <div class="e-role-tabs" id="role-bar" role="group" aria-label="角色篩選"></div>
+    <input class="e-search" id="search-input" type="search" placeholder="關鍵字篩選…" aria-label="搜尋課程">
+  </div>
+  <div class="e-row-list" id="rows-root"></div>
+</main>
+
+<footer class="e-bottom">
+  <div>
+    <h4>2-HOUR LIVE WORKSHOP</h4>
+    00–20 分回顧入門與安全紅線；20–110 分台鴻精工五大情境實戰；110–120 分收尾與 8 週導入計畫。
+  </div>
+  <div>
+    <h4>QUICK LINKS</h4>
+    <a href="notebooklm-basics.html">從第 1 課開始</a> · <a href="copilot-customize.html">最新：Customize 工具箱</a> · <a href="changelog.html">修改歷程</a>
+  </div>
+  <div>
+    <h4>STUDY TIP</h4>
+    標有「▶ 人偶導讀」的課程皆可語音伴讀；右側「完成」按鈕會自動記錄進度於本機。
+  </div>
+</footer>
+
+<script src="assets/portal-data.js"></script>
+<script>
+(function(){
+  var D = window.PORTAL_DATA;
+  D.mountSwitcher(document.getElementById('switcher-slot'));
+
+  var ACTS = [
+    { no:'01', title:'NotebookLM 入門與安全紅線', desc:'從零開始建立第一個知識庫，掌握 4 大功能與公開資料去識別化原則，60 分鐘穩穩起步。', href:'notebooklm-basics.html', meta:'第 1 級 · 3 堂課', hint:'所有人、第一次來訪必看', bg:'linear-gradient(145deg,#232323 0%,#101010 100%)' },
+    { no:'02', title:'五大業務情境與高品味 AI 簡報', desc:'以台鴻精工真實案例串起簡報、訪談、文件整理、報表與郵件，並學會避開 AI 罐頭味。', href:'business-scenarios.html', meta:'第 2 級 · 8 堂課', hint:'業務、PM、主管核心主菜', bg:'linear-gradient(145deg,#2b2623 0%,#141210 100%)' },
+    { no:'03', title:'Copilot CLI 與 Customize 工具箱', desc:'把重複工作變成一句指令：導入 Agent、Skill、MCP 與多 Agent 協作看板。', href:'copilot-customize.html', meta:'第 3 級 · 5 堂課', hint:'想讓產出速度倍增的進階學習者', bg:'linear-gradient(145deg,#1d242b 0%,#0f1318 100%)' },
+    { no:'04', title:'技術知識庫與三層記憶架構', desc:'深入 nextBSS 知識庫 4 條源碼鏈、多 Agent Scrum 看板與 AI 團隊治理設計。', href:'ai-team-dashboard.html', meta:'第 4 級 · 5 堂課', hint:'工程師、架構師與技術主管', bg:'linear-gradient(145deg,#202824 0%,#101512 100%)' },
+    { no:'05', title:'課後總結與 8 週導入藍圖', desc:'挑出第一個高報酬落地情境，把課堂成果轉化為團隊長期可複製的工作標準。', href:'wrapup.html', meta:'結業 · 1 堂課', hint:'完成實戰後的收尾與行動計畫', bg:'linear-gradient(145deg,#2a2328 0%,#141013 100%)' }
+  ];
+
+  var actIdx = 0;
+  var dotsEl = document.getElementById('act-dots');
+  ACTS.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', '第 ' + (i + 1) + ' 幕');
+    b.addEventListener('click', function(){ showAct(i); });
+    dotsEl.appendChild(b);
+  });
+
+  function showAct(i){
+    actIdx = (i + ACTS.length) % ACTS.length;
+    var a = ACTS[actIdx];
+    document.getElementById('act-no').textContent = 'ACT ' + a.no + ' / 05';
+    document.getElementById('act-title').textContent = a.title;
+    document.getElementById('act-desc').textContent = a.desc;
+    document.getElementById('act-cta').href = a.href;
+    document.getElementById('act-big').textContent = a.no;
+    document.getElementById('act-meta').textContent = a.meta;
+    document.getElementById('act-hint').textContent = a.hint;
+    document.querySelector('.e-stage-art').style.background = a.bg;
+    dotsEl.querySelectorAll('button').forEach(function(b, idx){ b.setAttribute('aria-current', String(idx === actIdx)); });
+  }
+  document.getElementById('act-prev').addEventListener('click', function(){ showAct(actIdx - 1); });
+  document.getElementById('act-next').addEventListener('click', function(){ showAct(actIdx + 1); });
+  showAct(0);
+
+  var done = D.loadDone();
+  var activeRole = 'all';
+  var roleBar = document.getElementById('role-bar');
+  var searchEl = document.getElementById('search-input');
+  var rowsRoot = document.getElementById('rows-root');
+  var stageMap = {};
+  D.STAGES.forEach(function(s){ stageMap[s.id] = s.tag; });
+
+  D.ROLES.forEach(function(r){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = r.label;
+    b.setAttribute('aria-pressed', String(r.id === activeRole));
+    b.addEventListener('click', function(){
+      activeRole = r.id;
+      roleBar.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+    roleBar.appendChild(b);
+  });
+
+  function render(){
+    var q = (searchEl.value || '').trim().toLowerCase();
+    var list = D.COURSES.filter(function(c){
+      if (activeRole !== 'all' && c.roles.indexOf(activeRole) < 0) return false;
+      if (q && (c.title + ' ' + c.desc + ' ' + c.time).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var nDone = D.COURSES.filter(function(c){ return done.has(c.id); }).length;
+    document.getElementById('progress-meta').innerHTML = '已完成 ' + nDone + ' / ' + D.COURSES.length + ' 堂 · <span>顯示 ' + list.length + ' 堂</span>';
+    rowsRoot.innerHTML = '';
+
+    list.forEach(function(c){
+      var isDone = done.has(c.id);
+      var row = document.createElement('div');
+      row.className = 'e-row';
+      row.innerHTML =
+        '<div class="e-row-no">' + c.num + '</div>' +
+        '<div class="e-row-stage">' + stageMap[c.stage] + '</div>' +
+        '<a class="e-row-main" href="' + c.href + '"><h3>' + c.title + (c.badge ? '<small>' + c.badge + '</small>' : '') + '</h3><p>' + c.desc + '</p></a>' +
+        '<div class="e-row-time">' + c.time + '</div>' +
+        '<button type="button" class="done-btn" aria-pressed="' + isDone + '">' + (isDone ? '✓ 完成' : '標記') + '</button>';
+      row.querySelector('.done-btn').addEventListener('click', function(){
+        if (done.has(c.id)) done.delete(c.id); else done.add(c.id);
+        D.saveDone(done); render();
+      });
+      rowsRoot.appendChild(row);
+    });
+    if (!list.length) rowsRoot.innerHTML = '<p style="text-align:center;color:#888;padding:40px 0">查無符合條件的課程。</p>';
+  }
+
+  searchEl.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>
